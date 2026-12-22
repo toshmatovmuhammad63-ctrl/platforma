@@ -1,0 +1,26 @@
+/* Platforma sozlamalari va kurslar ro‘yxati.
+   Platforma nomini o‘zgartirish uchun faqat «nomi» qatorini tahrirlang.
+   Yangi kurs qo‘shish: kurslar ro‘yxatiga bitta yozuv qo‘shing va
+   data/<kurs-id>.js faylida PLATFORMA.mazmun['<kurs-id>'] = {...} yozing. */
+window.PLATFORMA = {
+  nomi: 'Informatika platformasi',
+  shior: 'O‘qing. O‘ylang. Bajaring.',
+  muallif: 'Toshmatov Muhammad, Toshkent viloyati Ohangaron shahar 5-maktab informatika o‘qituvchisi, AI mutaxassisi',
+  kurslar: [
+    { id: 'kompyuter-savodxonligi', nomi: 'Kompyuter savodxonligi', belgi: 'kompyuter', rang: '#0f766e',
+      tavsif: 'Axborot, kompyuter qismlari, fayllar, ofis dasturlari va internet xavfsizligi.' },
+    { id: 'web', nomi: 'Web dasturlash', belgi: 'web', rang: '#dc2626',
+      tavsif: 'HTML va CSS yordamida o‘z veb-sahifangizni yarating.' },
+    { id: 'python', nomi: 'Python', belgi: 'python', rang: '#2563eb',
+      tavsif: 'Eng mashhur dasturlash tillaridan biri bilan tanishamiz.' },
+    { id: 'suniy-intellekt', nomi: 'Sun’iy intellekt', belgi: 'ai', rang: '#7c3aed',
+      tavsif: 'Sun’iy intellekt nima, qanday ishlaydi va undan to‘g‘ri foydalanish.' },
+    { id: 'kichiklar', nomi: 'Kichiklar uchun', belgi: 'kichik', rang: '#65a30d',
+      tavsif: 'Kichik o‘quvchilar uchun kompyuter bilan birinchi tanishuv: o‘yin va rasmlar bilan.' },
+    { id: 'scratch-logo', nomi: 'Scratch va LOGO', belgi: 'bloklar', rang: '#d97706',
+      tavsif: 'Toshbaqa buyruqlari va Scratch bloklari bilan algoritm tuzishni o‘rganamiz.' },
+    { id: 'tez-yozish', nomi: 'Tez yozish', belgi: 'klaviatura', rang: '#475569',
+      tavsif: 'O‘n barmoq bilan klaviaturada tez va xatosiz yozish mashqlari.' }
+  ],
+  mazmun: {}
+};

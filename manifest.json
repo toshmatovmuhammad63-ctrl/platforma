@@ -1,0 +1,15 @@
+{
+  "name": "Informatika platformasi",
+  "short_name": "Informatika",
+  "description": "Informatika darslari va amaliyotlari. Internetsiz ham ishlaydi.",
+  "lang": "uz",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f6",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "rasm/belgi-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "rasm/belgi-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

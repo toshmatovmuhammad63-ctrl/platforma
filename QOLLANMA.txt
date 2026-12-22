@@ -1,0 +1,21 @@
+INFORMATIKA PLATFORMASI — qisqa qo‘llanma
+
+Ochish: index.html ni brauzerda oching (GitHub Pages ga joylansa, internetsiz ham ishlaydi).
+
+Platforma nomini o‘zgartirish: data/katalog.js faylida «nomi:» qatorini tahrirlang.
+
+Yangi mavzu qo‘shish: data/kompyuter-savodxonligi.js faylida kerakli bo‘limning
+«mavzular» ro‘yxatiga yangi yozuv qo‘shing (boshqa mavzulardan nusxa olib o‘zgartiring):
+  dars — qadamlar (s: sarlavha, m: matn, q: qoida, t: tekshiruv savoli)
+  amaliyotlar — test, tf (to‘g‘ri/noto‘g‘ri), moslash yoki oyin
+Fayllar o‘zgargach sw.js dagi VERSIYA raqamini oshiring (masalan platforma-v2).
+
+Yangi kurs: data/katalog.js ga kurs yozing, data/<kurs-id>.js faylini yarating va
+index.html hamda sw.js ga shu faylni qo‘shing.
+
+Natijalar: har o‘quvchi ismi bilan kiradi, natijalar shu brauzerda saqlanadi.
+O‘qituvchi uchun jadval: Profil → «O‘qituvchi uchun natijalar» (CSV yuklab olish bor).
+
+Qo‘shimcha amaliyotlar: data/kompyuter-qoshimcha.js, data/web-qoshimcha.js va data/python-qoshimcha.js fayllarida.
+
+© Toshmatov Muhammad, Toshkent viloyati Ohangaron shahar 5-maktab informatika o‘qituvchisi, AI mutaxassisi
