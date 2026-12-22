@@ -129,6 +129,9 @@
     /* haqiqiy suratlar (kompyuter qurilmalari) */
     var R = { oyin: 'oyin', portlar: 'portlar', tarmoq: 'tarmoq', 'kirit-chiqar': 'kirit-chiqar', yozish: 'yozish' };
     Object.keys(R).forEach(function (k) { r[k] = '<img src="rasm/karta/' + R[k] + '.jpg" alt="" loading="lazy" width="96" height="72">'; });
+    /* haqiqiy ekran suratlari: virtual kompyuter va laboratoriyalardagi dasturlar */
+    var E = { vk: 'tanishuv', kod: 'kod', pykod: 'python', 'vk-tanishuv': 'tanishuv', 'vk-klaviatura': 'klaviatura', 'vk-papka': 'fayllar', 'vk-nusxa': 'fayllar', 'vk-tartib': 'fayllar', 'vk-loyiha': 'cmd', 'vk-hisob': 'kalk', 'vk-uycha': 'rassom', 'vk-kvadratlar': 'python', 'vk-taklifnoma': 'matn', 'vk-bezash': 'matn', 'vk-baholar': 'jadval', 'vk-dokon': 'jadval', 'vk-imtihon': 'jadval', kabel: 'kabel', fishing: 'fishing', parol: 'parol', yorliqlar: 'yorliqlar' };
+    Object.keys(E).forEach(function (k) { r[k] = '<img src="rasm/karta/ekran-' + E[k] + '.jpg" alt="" loading="lazy" width="96" height="72">'; });
     return r;
   })();
 
@@ -830,7 +833,7 @@
   var keyinYol = null;
   /* ---------- Ochiq (landing) sahifa: hali ism yozmagan mehmon uchun, Google'dan kelganlar ham shu yerga tushadi ---------- */
   var EKRANLAR = [['yigish', 'Kompyuterni yig‘'], ['tarmoq', 'Tarmoq ustasi'], ['kompyuter', 'Virtual kompyuter'], ['logo', 'LOGO laboratoriyasi']];
-  var ARIZA_KIM = [['oquvchi', 'O‘quvchi'], ['ota-ona', 'Ota-ona'], ['ustoz', 'Ustoz'], ['maktab', 'Maktab / o‘quv markazi']];
+  var ARIZA_KIM = [['oquvchi', 'O‘rganuvchi (o‘zim uchun)'], ['ota-ona', 'Ota-ona'], ['ustoz', 'Ustoz'], ['maktab', 'Tashkilot / o‘quv markazi']];
   function arizaHtml(bot) {
     return '<section class="lnd-bolim ariza" id="ariza"><div class="ariza-ich"><div class="ariza-chap"><h2 class="lnd-sarlavha">' + T('Ariza qoldiring') + '</h2><p>' + T('Ismingiz va telefon raqamingizni qoldiring, biz Telegram yoki telefon orqali bog‘lanib, platformani ko‘rsatamiz.') + '</p>' +
       '<a class="tugma ikkinchi tg-tugma" href="' + bot + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg>' + T('Telegram orqali yozish') + '</a></div>' +
@@ -845,7 +848,7 @@
     var mv = 0, am = 0; P.kurslar.forEach(function (k) { var x = kursHisob(k.id); mv += x.tayyor + x.yopiq; am += x.amaliyot; });
     var bot = 'https://t.me/Muhammad_otaona_Bot?start=platforma';
     var h = '<section class="lnd-qahramon"><div class="lnd-grid"><div>' +
-      '<span class="q-yorliq">' + T('O‘quvchilar, ota-onalar va ustozlar uchun') + '</span>' +
+      '<span class="q-yorliq">' + T('Kompyuterni o‘rganmoqchi bo‘lgan har bir kishi uchun') + '</span>' +
       '<h1>' + T('Informatikani o‘ynab, amalda o‘rganing') + '</h1>' +
       '<p class="q-matn">' + T('Darslar, o‘yinlar, virtual kompyuter va laboratoriyalar. Har mavzu avval tushuntiriladi, keyin amaliyotda mustahkamlanadi.') + '</p>' +
       '<div class="q-tugmalar"><a class="tugma" href="#/kirish">' + T('Bepul boshlash') + ' <span aria-hidden="true">→</span></a><button type="button" class="tugma ikkinchi" data-bor="qanday">' + T('Qanday ishlaydi?') + '</button></div>' +
@@ -864,7 +867,7 @@
       '<div class="q-tugmalar lnd-markaz"><a class="tugma" data-sotib href="' + QULF.havola + '"' + (QULF.server ? '' : ' target="_blank" rel="noopener"') + '>' + T('Telegram orqali obuna bo‘lish') + '</a><a class="tugma ikkinchi" href="' + QULF.kodHavola + '">' + T('Kodim bor') + '</a></div></section>';
     h += arizaHtml(bot);
     h += '<footer class="lnd-past"><div class="lp-ich"><div class="lp-brend"><span class="logo"><span class="logo-belgi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="2.5"/><path d="M9 19.5h6M12 15.5v4M8.5 8.5l2.5 2-2.5 2M13 12.5h2.5"/></svg></span><span class="logo-matn"><b>' + esc(T(P.nomi)) + '</b><small>' + esc(T(P.shior)) + '</small></span></span>' +
-      '<p>' + T('Maktab o‘quvchilari uchun informatika darslari va amaliyotlari platformasi.') + '</p><a class="lp-tg" href="' + bot + '" target="_blank" rel="noopener">Telegram: @Muhammad_otaona_Bot</a></div>' +
+      '<p>' + T('Kompyuterni noldan o‘rganish uchun darslar, amaliy mashqlar va o‘yinlar platformasi. Yosh chegarasi yo‘q.') + '</p><a class="lp-tg" href="' + bot + '" target="_blank" rel="noopener">Telegram: @Muhammad_otaona_Bot</a></div>' +
       '<div><b>' + T('Platforma') + '</b><button type="button" data-bor="qanday">' + T('Qanday ishlaydi?') + '</button><button type="button" data-bor="mavzular">' + T('Kurslar') + '</button>' + (QULF.ochiq ? '' : '<button type="button" data-bor="narxlar">' + T('Narxlar') + '</button>') + '<a href="amaliyot/kompyuter-yigish.html">' + T('Bepul amaliyotlar') + '</a></div>' +
       '<div><b>' + T('Til') + '</b>' + [['uz', 'O‘zbekcha'], ['ru', 'Русский'], ['en', 'English']].map(function (t) { return '<button type="button" data-tl="' + t[0] + '"' + (TIL.kod === t[0] ? ' class="faol"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div></div>' +
       '<p class="lp-muallif">© ' + esc(P.muallif) + '</p></footer>' +
@@ -922,7 +925,7 @@
       '<form id="kirForm" class="eshik-forma"><label class="vh" for="ism">' + T('Ism va familiya') + '</label>' +
       '<input id="ism" required maxlength="40" autocomplete="name" enterkeyhint="go" placeholder="' + T('Ismingiz, masalan: Sardor Aliyev') + '">' +
       '<button class="tugma" type="submit">' + T('Boshlash') + ' <span aria-hidden="true">→</span></button></form>' +
-      (royxat ? '<div class="eshik-royxat"><span class="eshik-kichik">' + T('Yoki shu qurilmadagi o‘quvchini tanlang') + '</span>' + royxat + '</div>' : '') +
+      (royxat ? '<div class="eshik-royxat"><span class="eshik-kichik">' + T('Yoki shu qurilmadagi profilni tanlang') + '</span>' + royxat + '</div>' : '') +
       '<ul class="eshik-afzal"><li><b>' + P.kurslar.length + '</b>' + T('kurs') + '</li><li><b>' + mv + '</b>' + T('mavzu') + '</li><li><b>3</b>' + T('til') + '</li><li><b>✓</b>' + T('internetsiz') + '</li></ul>' +
       '<div class="eshik-muallif"><span class="em-avatar" aria-hidden="true">TM</span><span><b>Toshmatov Muhammad</b><small>' + T('Informatika o‘qituvchisi, AI mutaxassisi · Ohangaron, 5-maktab') + '</small></span></div>' +
       '</div></section>';
@@ -949,7 +952,7 @@
     var bajarildi = 0, mavzuJami = 0, yul = 0;
     P.kurslar.forEach(function (k) { var x = kursHisob(k.id); bajarildi += x.tugadi; mavzuJami += x.tayyor; });
     Object.keys(S.amal).forEach(function (k) { yul += yulduz(S.amal[k].eng, S.amal[k].jami); });
-    var h = yolak([[T('Kurslar'), '#/'], [T('Profil')]]) + '<header class="mavzu-bosh"><span class="bolim-nomi">' + T('O‘quvchi') + '</span><h1>' + esc(S.ism) + '</h1></header>' +
+    var h = yolak([[T('Kurslar'), '#/'], [T('Profil')]]) + '<header class="mavzu-bosh"><span class="bolim-nomi">' + T('Profil') + '</span><h1>' + esc(S.ism) + '</h1></header>' +
       '<div class="statistika"><div><b>' + (S.xp || 0) + '</b><span>XP</span></div><div><b>' + yul + ' ★</b><span>' + T('yulduz') + '</span></div><div><b>' + bajarildi + '/' + mavzuJami + '</b><span>' + T('mavzu bajarildi') + '</span></div></div>';
     P.kurslar.forEach(function (k) {
       var x = kursHisob(k.id); if (!x.tayyor) return;
@@ -962,7 +965,7 @@
       h += '</ul></section>';
     });
     h += QULF.profil() + '<form class="ism-ozgar" id="ismForma"><label>' + T('Ismni o‘zgartirish') + '<input name="ism" maxlength="40" required minlength="2" autocomplete="name" value="' + esc(S.ism) + '"></label><button class="tugma ikkinchi" type="submit">' + T('Saqlash') + '</button></form>' +
-      '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="almashtir" type="button">' + T('Boshqa o‘quvchi') + '</button><a class="tugma ikkinchi" href="#/oqituvchi">' + T('O‘qituvchi uchun natijalar') + '</a><a class="tugma ikkinchi" href="#/haqida">' + T('Platforma haqida') + '</a><button class="tugma ikkinchi xavfli" id="chiqish" type="button">' + T('Chiqish') + '</button></div><p class="ism-izoh">' + T('«Chiqish» shu qurilmada ismni yopadi va bosh sahifaga qaytaradi. Natijalaringiz o‘chmaydi: keyin shu ism bilan qayta kirsangiz, davom etasiz.') + '</p>';
+      '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="almashtir" type="button">' + T('Boshqa profil') + '</button><a class="tugma ikkinchi" href="#/oqituvchi">' + T('O‘qituvchi uchun natijalar') + '</a><a class="tugma ikkinchi" href="#/haqida">' + T('Platforma haqida') + '</a><button class="tugma ikkinchi xavfli" id="chiqish" type="button">' + T('Chiqish') + '</button></div><p class="ism-izoh">' + T('«Chiqish» shu qurilmada ismni yopadi va bosh sahifaga qaytaradi. Natijalaringiz o‘chmaydi: keyin shu ism bilan qayta kirsangiz, davom etasiz.') + '</p>';
     sahifa(h, S.ism);
     document.getElementById('ismForma').addEventListener('submit', function (e) { e.preventDefault(); var v = this.elements.ism.value.trim().replace(/\s+/g, ' '); if (v.length < 2) return; S.ism = v.slice(0, 40); saqla(); tepaYangila(); profilSahifa(); });
     document.getElementById('chiqish').addEventListener('click', function () { if (!confirm(T('Shu qurilmada profildan chiqasizmi? Natijalar saqlanib qoladi.'))) return; DB.joriy = null; S = BOSH; try { localStorage.setItem(KALIT, JSON.stringify(DB)); } catch (e) {} tepaYangila(); location.hash = '#/'; yonalt(); });
@@ -973,9 +976,9 @@
   function oqituvchiSahifa() {
     var kurslar = P.kurslar.filter(function (k) { return kursHisob(k.id).tayyor; });
     var ids = Object.keys(DB.oq).sort(function (a, b) { return (DB.oq[b].xp || 0) - (DB.oq[a].xp || 0); });
-    var h = yolak([[T('Kurslar'), '#/'], [T('O‘qituvchi uchun')]]) + '<header class="mavzu-bosh"><h1>' + T('O‘quvchilar natijalari') + '</h1><p>' + T('Shu qurilmada o‘qigan barcha o‘quvchilar. Natijalar faqat shu brauzerda saqlanadi.') + '</p></header>';
+    var h = yolak([[T('Kurslar'), '#/'], [T('O‘qituvchi uchun')]]) + '<header class="mavzu-bosh"><h1>' + T('Foydalanuvchilar natijalari') + '</h1><p>' + T('Shu qurilmada o‘qigan barcha foydalanuvchilar. Natijalar faqat shu brauzerda saqlanadi.') + '</p></header>';
     if (!ids.length) { h += '<div class="tez-blok"><p>' + T('Hali hech kim o‘qimagan.') + '</p></div>'; return sahifa(h, T('O‘qituvchi uchun')); }
-    h += '<div class="jadval-joy"><table class="jadval"><thead><tr><th>#</th><th>' + T('O‘quvchi') + '</th><th>XP</th>' + kurslar.map(function (k) { return '<th>' + esc(kNomi(k)) + '</th>'; }).join('') + '<th>' + T('O‘rtacha natija') + '</th><th>' + T('Oxirgi faollik') + '</th><th></th></tr></thead><tbody>';
+    h += '<div class="jadval-joy"><table class="jadval"><thead><tr><th>#</th><th>' + T('Foydalanuvchi') + '</th><th>XP</th>' + kurslar.map(function (k) { return '<th>' + esc(kNomi(k)) + '</th>'; }).join('') + '<th>' + T('O‘rtacha natija') + '</th><th>' + T('Oxirgi faollik') + '</th><th></th></tr></thead><tbody>';
     ids.forEach(function (id, i) {
       var o = DB.oq[id], eski = S; S = o;
       var b = 0, j = 0; Object.keys(o.amal).forEach(function (k) { b += o.amal[k].eng; j += o.amal[k].jami; });
@@ -997,7 +1000,7 @@
       });
     });
     document.getElementById('csv').addEventListener('click', function () {
-      var qator = [['O‘quvchi', 'XP'].concat(kurslar.map(function (k) { return k.nomi + ' (mavzu)'; })).concat(['O‘rtacha natija %', 'Oxirgi faollik'])];
+      var qator = [['Foydalanuvchi', 'XP'].concat(kurslar.map(function (k) { return k.nomi + ' (mavzu)'; })).concat(['O‘rtacha natija %', 'Oxirgi faollik'])];
       ids.forEach(function (id) {
         var o = DB.oq[id], eski = S; S = o;
         var b = 0, j = 0; Object.keys(o.amal).forEach(function (k) { b += o.amal[k].eng; j += o.amal[k].jami; });

@@ -16,7 +16,7 @@ window.PLATFORMA = {
     { id: 'suniy-intellekt', nomi: 'Sun’iy intellekt', belgi: 'ai', rang: '#7c3aed',
       tavsif: 'Sun’iy intellekt nima, qanday ishlaydi va undan to‘g‘ri foydalanish.' },
     { id: 'kichiklar', nomi: 'Kichiklar uchun', belgi: 'kichik', rang: '#65a30d',
-      tavsif: 'Kichik o‘quvchilar uchun kompyuter bilan birinchi tanishuv: o‘yin va rasmlar bilan.' },
+      tavsif: 'Bolalar uchun kompyuter bilan birinchi tanishuv: o‘yin va rasmlar bilan.' },
     { id: 'scratch-logo', nomi: 'Scratch va LOGO', belgi: 'bloklar', rang: '#d97706',
       tavsif: 'Toshbaqa buyruqlari va Scratch bloklari bilan algoritm tuzishni o‘rganamiz.' },
     { id: 'tez-yozish', nomi: 'Tez yozish', belgi: 'klaviatura', rang: '#475569',

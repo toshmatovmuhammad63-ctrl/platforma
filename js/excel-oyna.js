@@ -1,7 +1,7 @@
 /* Excel uslubidagi to‘liq ish oynasi (internetsiz). OFIS.excelOyna(joy, kalit) */
 (function () {
 'use strict';
-var O = window.OFIS, QATOR = 100, USTUN = 26, H = O.ustunHarf;
+var O = window.OFIS, QATOR = 100, USTUN = 26, QMAX = 10000, UMAX = 702, H = O.ustunHarf; /* jadval kerak bo‘lganda kengayadi: ZZ ustun va 10 000 satrgacha */
 var RUN = {}; Object.keys(O.RUS).forEach(function (k) { if (!RUN[O.RUS[k]]) RUN[O.RUS[k]] = k; });
 function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function har(l, f) { Array.prototype.forEach.call(l, f); }
@@ -122,12 +122,12 @@ async function xlsxOqi(buf) {
   var rel = {}; el(P('xl/_rels/workbook.xml.rels'), 'Relationship').forEach(function (r) { rel[r.getAttribute('Id')] = r.getAttribute('Target'); });
   var V = el(P('xl/workbook.xml'), 'sheet').slice(0, 12).map(function (s, i) {
     var S = yangiVaraq(i + 1), t = rel[s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id')] || '', d = P(t[0] === '/' ? t.slice(1) : 'xl/' + t), um = {}; S.nom = s.getAttribute('name');
-    el(d, 'col').forEach(function (c) { for (var n = +c.getAttribute('min'); n <= Math.min(USTUN, +c.getAttribute('max')); n++) if (c.getAttribute('width')) S.W[H(n)] = Math.max(24, Math.round(+c.getAttribute('width') * 7)); });
-    el(d, 'c').forEach(function (c) { var k = c.getAttribute('r'); if (!/^[A-Z]+\d+$/.test(k || '')) return; var p = yech(k); if (p.r > QATOR || p.c > USTUN) { chet++; return; }
+    el(d, 'col').forEach(function (c) { for (var n = +c.getAttribute('min'); n <= Math.min(UMAX, +c.getAttribute('max')); n++) if (c.getAttribute('width')) S.W[H(n)] = Math.max(24, Math.round(+c.getAttribute('width') * 7)); });
+    el(d, 'c').forEach(function (c) { var k = c.getAttribute('r'); if (!/^[A-Z]+\d+$/.test(k || '')) return; var p = yech(k); if (p.r > QMAX || p.c > UMAX) { chet++; return; }
       var ty = c.getAttribute('t'), v = el(c, 'v')[0], f = el(c, 'f')[0], x; v = v ? v.textContent : ''; x = ty === 's' ? ss[+v] : ty === 'inlineStr' ? el(c, 't').map(function (q) { return q.textContent; }).join('') : ty === 'b' ? v === '1' : ty === 'str' || ty === 'e' ? v : v === '' ? '' : +v;
       if (f) { var fx = f.textContent, si = f.getAttribute('si'); if (f.getAttribute('t') === 'shared') { if (fx) um[si] = [fx, p]; else if (um[si]) fx = O.kochir(um[si][0], p.r - um[si][1].r, p.c - um[si][1].c); } fx = fx.replace(/_xlfn\.|_xlws\./g, ''); if (fx) { try { O.hisobla({ A1: '=' + fx, $: {} }, 'A1'); x = '=' + fx; } catch (e) { /* tushunilmagan formula o‘rniga saqlangan qiymat */ } } }
       if (x !== '' && x !== undefined) S.K[k] = x; var z = xf[+c.getAttribute('s')]; if (z && Object.keys(z).length) S.F[k] = JSON.parse(JSON.stringify(z)); });
-    el(d, 'mergeCell').forEach(function (m) { var q = m.getAttribute('ref').split(':'), a = yech(q[0]), b = yech(q[1] || q[0]); if (b.r <= QATOR && b.c <= USTUN) S.M[q[0]] = [b.r - a.r + 1, b.c - a.c + 1]; }); return S; });
+    el(d, 'mergeCell').forEach(function (m) { var q = m.getAttribute('ref').split(':'), a = yech(q[0]), b = yech(q[1] || q[0]); if (b.r <= QMAX && b.c <= UMAX) S.M[q[0]] = [b.r - a.r + 1, b.c - a.c + 1]; }); return S; });
   if (!V.length) throw new Error('Faylda varaq topilmadi'); return { V: V, chet: chet };
 }
 O.xlsx = { yoz: xlsxYoz, oqi: xlsxOqi, tahlil: tahlil, sur: sur, inglizcha: inglizcha };
@@ -183,6 +183,7 @@ O.excelOyna = function (joy, kalit, tash) { /* tash: { V, ozgardi } — varaqlar
 
   /* --- jadvalni chizish --- */
   function chiz() {
+    var mr = 0, mc = 0; Object.keys(S.K).forEach(function (k) { var m = /^([A-Z]+)(\d+)$/.exec(k); if (m) { mr = Math.max(mr, +m[2]); mc = Math.max(mc, O.ustunSon(m[1])); } }); if (mr > QATOR - 3) QATOR = Math.min(QMAX, Math.ceil((mr + 60) / 100) * 100); if (mc > USTUN - 2) USTUN = Math.min(UMAX, mc + 10);
     qayta(); TD = {}; var yp = {}; Object.keys(S.M).forEach(function (k) { var p = yech(k); for (var r = 0; r < S.M[k][0]; r++) for (var c = 0; c < S.M[k][1]; c++) if (r || c) yp[adr(p.r + r, p.c + c)] = 1; });
     var h = '<colgroup><col style="width:44px">', u, r; for (u = 1; u <= USTUN; u++) h += '<col style="width:' + eni(u) + 'px">'; h += '</colgroup><thead><tr><th class="xl-burchak" data-b></th>'; for (u = 1; u <= USTUN; u++) h += '<th data-u="' + u + '">' + H(u) + '<i data-kn="' + u + '"></i></th>'; h += '</tr></thead><tbody>';
     for (r = 1; r <= QATOR; r++) { h += '<tr' + (yashirin(r) ? ' hidden' : '') + '><th data-q="' + r + '">' + r + '</th>'; for (u = 1; u <= USTUN; u++) { var k = adr(r, u); if (!yp[k]) h += '<td data-k="' + k + '"' + (S.M[k] ? ' rowspan="' + S.M[k][0] + '" colspan="' + S.M[k][1] + '"' : '') + '></td>'; } h += '</tr>'; }
@@ -200,6 +201,8 @@ O.excelOyna = function (joy, kalit, tash) { /* tash: { V, ozgardi } — varaqlar
     }); tanlov();
   }
   function hammasi() { chiz(); saqla(); }
+  var osT = 0; jy.addEventListener('scroll', function () { if (osT) return; osT = setTimeout(function () { osT = 0; if (jy.scrollLeft + jy.clientWidth > jy.scrollWidth - 240) osir(0, USTUN + 1); if (jy.scrollTop + jy.clientHeight > jy.scrollHeight - 300) osir(QATOR + 1, 0); }, 120); }, { passive: true });
+  function osir(r, c) { var q = QATOR, u = USTUN; if (r > QATOR - 3) QATOR = Math.min(QMAX, Math.ceil((r + 60) / 100) * 100); if (c > USTUN - 2) USTUN = Math.min(UMAX, c + 10); if (q === QATOR && u === USTUN) return false; var sl = jy.scrollLeft, st = jy.scrollTop; chiz(); jy.scrollLeft = sl; jy.scrollTop = st; if (A && B) tanlov(); return true; }
   function yangila() { qayta(); yoz(); chlar(); saqla(); }
   function tanlov() {
     har(tb.querySelectorAll('.tan,.faol-k,.th-f'), function (x) { x.classList.remove('tan', 'faol-k', 'th-f'); }); var d = diap(), bir = d.r1 === d.r2 && d.c1 === d.c2;
@@ -216,7 +219,7 @@ O.excelOyna = function (joy, kalit, tash) { /* tash: { V, ozgardi } — varaqlar
     var z = xl.querySelector('[data-s="sz"]'), y = xl.querySelector('[data-s="nf"]'); if (z) z.value = f.sz || 11; if (y) { y.value = f.nf || ''; if (y.value !== (f.nf || '')) y.value = '?'; }
   }
   function kor(r, c) { var t = TD[adr(r, c)]; if (!t) return; var l = t.offsetLeft, y = t.offsetTop; if (l - 44 < jy.scrollLeft) jy.scrollLeft = l - 44; else if (l + t.offsetWidth > jy.scrollLeft + jy.clientWidth) jy.scrollLeft = l + t.offsetWidth - jy.clientWidth; if (y - 26 < jy.scrollTop) jy.scrollTop = y - 26; else if (y + t.offsetHeight > jy.scrollTop + jy.clientHeight) jy.scrollTop = y + t.offsetHeight - jy.clientHeight; }
-  function tanla(r, c, kengay) { r = Math.max(1, Math.min(QATOR, r)); c = Math.max(1, Math.min(USTUN, c)); if (!kengay) { var m = yopiq(r, c); if (m) { r = m.r; c = m.c; B = { r: r + S.M[adr(r, c)][0] - 1, c: c + S.M[adr(r, c)][1] - 1 }; } else B = { r: r, c: c }; A = { r: r, c: c }; } else B = { r: r, c: c }; tanlov(); kor(r, c); }
+  function tanla(r, c, kengay) { osir(Math.min(QMAX, r), Math.min(UMAX, c)); r = Math.max(1, Math.min(QATOR, r)); c = Math.max(1, Math.min(USTUN, c)); if (!kengay) { var m = yopiq(r, c); if (m) { r = m.r; c = m.c; B = { r: r + S.M[adr(r, c)][0] - 1, c: c + S.M[adr(r, c)][1] - 1 }; } else B = { r: r, c: c }; A = { r: r, c: c }; } else B = { r: r, c: c }; tanlov(); kor(r, c); }
 
   /* --- tahrirlash --- */
   function tahrir(boshi, fbdan) {
@@ -254,7 +257,7 @@ O.excelOyna = function (joy, kalit, tash) { /* tash: { V, ozgardi } — varaqlar
   }
   kt.addEventListener('keydown', tKlav); fb.addEventListener('keydown', tKlav);
   $('.xl-ok').addEventListener('click', function () { if (tasdiq()) jy.focus(); }); $('.xl-x').addEventListener('click', bekor); $('.xl-fx').addEventListener('click', function () { amal('fx'); });
-  $('.xl-nom').addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key !== 'Enter') return; e.preventDefault(); var m = /^([A-Z])(\d{1,3})(?::([A-Z])(\d{1,3}))?$/.exec(this.value.trim().toUpperCase()); if (!m) return tanlov(); tanla(+m[2], O.ustunSon(m[1])); if (m[3]) tanla(+m[4], O.ustunSon(m[3]), true); jy.focus({ preventScroll: true }); });
+  $('.xl-nom').addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key !== 'Enter') return; e.preventDefault(); var m = /^([A-Z]{1,2})(\d{1,5})(?::([A-Z]{1,2})(\d{1,5}))?$/.exec(this.value.trim().toUpperCase()); if (!m) return tanlov(); tanla(+m[2], O.ustunSon(m[1])); if (m[3]) tanla(+m[4], O.ustunSon(m[3]), true); jy.focus({ preventScroll: true }); });
 
   /* --- sichqoncha va barmoq --- */
   function katakdan(x, y) { var e = document.elementFromPoint ? document.elementFromPoint(x, y) : null; e = e && e.closest && e.closest('.xl-t td'); return e ? yech(e.getAttribute('data-k')) : null; }
@@ -275,16 +278,25 @@ O.excelOyna = function (joy, kalit, tash) { /* tash: { V, ozgardi } — varaqlar
   function kengQ(y) { keng = y; $('.xl-keng').classList.toggle('yoniq', y); }
   $('.xl-keng').addEventListener('mousedown', function (e) { e.preventDefault(); }); $('.xl-keng').addEventListener('click', function () { kengQ(!keng); });
   tb.addEventListener('dblclick', function (e) { var kn = e.target.closest('[data-kn]'); if (kn) { var u = +kn.getAttribute('data-kn'), m = 4; for (var r = 1; r <= QATOR; r++) if (S.K[adr(r, u)] !== undefined && !S.M[adr(r, u)]) m = Math.max(m, matn(adr(r, u)).length * ((S.F[adr(r, u)] || {}).sz || 11) / 11); esla(); S.W[H(u)] = Math.round(m * 7.8 + 16); return hammasi(); } if (e.target.closest('td') && !tah) tahrir(); });
-  ds.addEventListener('pointerdown', function (e) { e.preventDefault(); if (!tasdiq()) return; var d = diap(), o = null; ds.style.pointerEvents = 'none'; sudra(e, function (q) { var z = katakdan(q.clientX, q.clientY); if (!z) return; o = z.r - d.r2 >= z.c - d.c2 ? { r: Math.max(z.r, d.r2), c: d.c2 } : { r: d.r2, c: Math.max(z.c, d.c2) }; A = { r: d.r1, c: d.c1 }; B = o; tanlov(); }, function () { ds.style.pointerEvents = ''; if (o) toldir(d, o); }); });
+  ds.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); if (!tasdiq()) return; ttoYop(); var d = diap(), o = null, ox = e.clientX, oy = e.clientY;
+    function qayt() { var z = katakdan(ox, oy); if (!z) return; o = z.r - d.r2 >= z.c - d.c2 ? { r: Math.max(z.r, d.r2), c: d.c2 } : { r: d.r2, c: Math.max(z.c, d.c2) }; A = { r: d.r1, c: d.c1 }; B = o; tanlov(); }
+    var tm = setInterval(function () { var r = jy.getBoundingClientRect(), dx = ox > r.right - 36 ? 24 : ox < r.left + 50 ? -24 : 0, dy = oy > r.bottom - 36 ? 24 : oy < r.top + 40 ? -24 : 0; if (dx || dy) { jy.scrollLeft += dx; jy.scrollTop += dy; qayt(); } }, 60);
+    ds.style.pointerEvents = 'none'; sudra(e, function (q) { ox = q.clientX; oy = q.clientY; qayt(); }, function () { clearInterval(tm); ds.style.pointerEvents = ''; if (o && (o.r > d.r2 || o.c > d.c2)) { toldir(d, o); ttoKorsat(d, o); } }); });
+  var tto = null;
+  function ttoYop() { if (tto) { tto.remove(); tto = null; } }
+  function ttoKorsat(d, o) { ttoYop(); var k = tb.querySelector('td[data-k="' + adr(o.r, o.c) + '"]'); if (!k) return; tto = document.createElement('div'); tto.className = 'xl-tto'; tto.innerHTML = '<button type="button" class="xl-ttb" title="To‘ldirish parametrlari (Параметры автозаполнения / Auto Fill Options)">⊞▾</button><div class="xl-ttm" hidden><button type="button" data-tt="nus">Kataklarni nusxalash</button><button type="button" data-tt="qat">Qatorni to‘ldirish (1, 2, 3…)</button><button type="button" data-tt="for">Faqat formatni to‘ldirish</button></div>'; var ich = $('.xl-ich'); tto.style.left = (k.offsetLeft + k.offsetWidth + 2) + 'px'; tto.style.top = (k.offsetTop + k.offsetHeight + 2) + 'px'; ich.appendChild(tto);
+    tto.addEventListener('pointerdown', function (e) { e.stopPropagation(); }); tto.addEventListener('click', function (e) { e.stopPropagation(); var b = e.target.closest('button'); if (!b) return; if (b.classList.contains('xl-ttb')) { tto.querySelector('.xl-ttm').hidden = !tto.querySelector('.xl-ttm').hidden; return; } var t = b.getAttribute('data-tt'); toldir(d, o, t); A = { r: d.r1, c: d.c1 }; B = o; tanlov(); ttoYop(); jy.focus({ preventScroll: true }); }); }
+
   ds.addEventListener('dblclick', function () { var d = diap(), r = d.r2, c = d.c1 > 1 ? d.c1 - 1 : d.c2 + 1; while (r < QATOR && S.K[adr(r + 1, c)] !== undefined) r++; if (r > d.r2) { B = { r: r, c: d.c2 }; A = { r: d.r1, c: d.c1 }; toldir(d, B); } });
 
   /* Avtoto‘ldirish: formula siljiydi, sonlar qatori, sanalar, oy va hafta kunlari davom etadi */
-  function toldir(d, o) {
+  function toldir(d, o, rej) {
     var past = o.r > d.r2, n = past ? o.r - d.r2 : o.c - d.c2, uz = past ? d.r2 - d.r1 + 1 : d.c2 - d.c1 + 1; if (n < 1) return; esla();
     for (var q = past ? d.c1 : d.r1; q <= (past ? d.c2 : d.r2); q++) {
-      var km = []; for (var i = 0; i < uz; i++) km.push(past ? adr(d.r1 + i, q) : adr(q, d.c1 + i)); var z = km.map(function (k) { return S.K[k]; }), son = z.every(function (v) { return typeof v === 'number'; }), qd = uz > 1 && son ? (z[uz - 1] - z[0]) / (uz - 1) : son && /^dd/.test((S.F[km[0]] || {}).nf || '') ? 1 : 0;
+      var km = []; for (var i = 0; i < uz; i++) km.push(past ? adr(d.r1 + i, q) : adr(q, d.c1 + i)); var z = km.map(function (k) { return S.K[k]; }), son = z.every(function (v) { return typeof v === 'number'; }), qd = uz > 1 && son ? (z[uz - 1] - z[0]) / (uz - 1) : son && (rej === 'qat' || /^dd/.test((S.F[km[0]] || {}).nf || '')) ? 1 : 0; if (rej === 'nus') { son = false; qd = 0; }
       for (i = 0; i < n; i++) { var mb = km[i % uz], x = S.K[mb], y = past ? adr(d.r2 + 1 + i, q) : adr(q, d.c2 + 1 + i), sl = uz * (Math.floor(i / uz) + 1), m;
-        if (typeof x === 'string' && x[0] === '=') x = O.kochir(x, past ? sl : 0, past ? 0 : sl); else if (son && (uz > 1 || qd)) x = +(z[uz - 1] + qd * (i + 1)).toPrecision(14);
+        if (rej === 'for') { if (S.F[mb]) S.F[y] = JSON.parse(JSON.stringify(S.F[mb])); else delete S.F[y]; continue; }
+        if (rej === 'nus') { /* aynan nusxa */ } else if (typeof x === 'string' && x[0] === '=') x = O.kochir(x, past ? sl : 0, past ? 0 : sl); else if (son && (uz > 1 || qd)) x = +(z[uz - 1] + qd * (i + 1)).toPrecision(14);
         else if (typeof x === 'string') { var rl = [KUNLAR, OY].filter(function (l) { return l.indexOf(x.toLowerCase()) >= 0; })[0]; if (rl) { var w = rl[(rl.indexOf(x.toLowerCase()) + sl) % rl.length]; x = x[0] === x[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w; } else if ((m = /^(.*?)(\d+)$/.exec(x))) x = m[1] + (+m[2] + sl); else if ((m = /^(\d+)(-.*)$/.exec(x))) x = (+m[1] + sl) + m[2]; }
         if (x === undefined) delete S.K[y]; else S.K[y] = x; if (S.F[mb]) S.F[y] = JSON.parse(JSON.stringify(S.F[mb])); else delete S.F[y]; }
     } yangila();
@@ -324,9 +336,9 @@ O.excelOyna = function (joy, kalit, tash) { /* tash: { V, ozgardi } — varaqlar
   function joyla(t) {
     t = t === undefined || t === null ? null : t.replace(/\r\n?/g, '\n').replace(/\n$/, ''); esla(); var d = diap();
     if (buf && (t === null || t === buf.t.replace(/\n$/, ''))) { var h = buf.d.r2 - buf.d.r1 + 1, w = buf.d.c2 - buf.d.c1 + 1, R = Math.max(1, buf.kes ? 1 : Math.floor((d.r2 - d.r1 + 1) / h)), U = Math.max(1, buf.kes ? 1 : Math.floor((d.c2 - d.c1 + 1) / w)); if (buf.kes) dk(buf.d, function (k) { delete V[buf.vi].K[k]; delete V[buf.vi].F[k]; });
-      for (var r = 0; r < h * R; r++) for (var c = 0; c < w * U; c++) { if (d.r1 + r > QATOR || d.c1 + c > USTUN) continue; var y = adr(d.r1 + r, d.c1 + c), z = buf.C[(r % h) + '_' + (c % w)], x = z[0]; if (typeof x === 'string' && x[0] === '=' && !buf.kes) x = O.kochir(x, d.r1 + r - buf.d.r1 - r % h, d.c1 + c - buf.d.c1 - c % w); if (x === null) delete S.K[y]; else S.K[y] = x; if (z[1]) S.F[y] = JSON.parse(JSON.stringify(z[1])); else delete S.F[y]; }
-      A = { r: d.r1, c: d.c1 }; B = { r: Math.min(QATOR, d.r1 + h * R - 1), c: Math.min(USTUN, d.c1 + w * U - 1) }; if (buf.kes) { buf = null; har(tb.querySelectorAll('.nusxa-k'), function (x) { x.classList.remove('nusxa-k'); }); } }
-    else if (t) t.split('\n').forEach(function (q, i) { q.split('\t').forEach(function (v, j) { if (d.r1 + i > QATOR || d.c1 + j > USTUN) return; var y = adr(d.r1 + i, d.c1 + j), x = tahlil(v); if (typeof x.v === 'string' && x.v[0] === '=') { try { O.hisobla({ A1: x.v }, 'A1'); } catch (e) { x.v = "'" + x.v; } } if (x.v === '') delete S.K[y]; else S.K[y] = x.v; if (x.nf) (S.F[y] = S.F[y] || {}).nf = x.nf; }); }); else TAR.pop();
+      for (var r = 0; r < h * R; r++) for (var c = 0; c < w * U; c++) { if (d.r1 + r > QMAX || d.c1 + c > UMAX) continue; var y = adr(d.r1 + r, d.c1 + c), z = buf.C[(r % h) + '_' + (c % w)], x = z[0]; if (typeof x === 'string' && x[0] === '=' && !buf.kes) x = O.kochir(x, d.r1 + r - buf.d.r1 - r % h, d.c1 + c - buf.d.c1 - c % w); if (x === null) delete S.K[y]; else S.K[y] = x; if (z[1]) S.F[y] = JSON.parse(JSON.stringify(z[1])); else delete S.F[y]; }
+      A = { r: d.r1, c: d.c1 }; B = { r: Math.min(QMAX, d.r1 + h * R - 1), c: Math.min(UMAX, d.c1 + w * U - 1) }; osir(B.r, B.c); if (buf.kes) { buf = null; har(tb.querySelectorAll('.nusxa-k'), function (x) { x.classList.remove('nusxa-k'); }); } }
+    else if (t) t.split('\n').forEach(function (q, i) { q.split('\t').forEach(function (v, j) { if (d.r1 + i > QMAX || d.c1 + j > UMAX) return; var y = adr(d.r1 + i, d.c1 + j), x = tahlil(v); if (typeof x.v === 'string' && x.v[0] === '=') { try { O.hisobla({ A1: x.v }, 'A1'); } catch (e) { x.v = "'" + x.v; } } if (x.v === '') delete S.K[y]; else S.K[y] = x.v; if (x.nf) (S.F[y] = S.F[y] || {}).nf = x.nf; }); }); else TAR.pop();
     yangila();
   }
   jy.addEventListener('copy', function (e) { if (tah || e.target !== jy) return; e.clipboardData.setData('text/plain', nusxaOl(false)); e.preventDefault(); }); jy.addEventListener('cut', function (e) { if (tah || e.target !== jy) return; e.clipboardData.setData('text/plain', nusxaOl(true)); e.preventDefault(); }); jy.addEventListener('paste', function (e) { if (tah || e.target !== jy) return; e.preventDefault(); joyla(e.clipboardData.getData('text/plain')); });
@@ -412,7 +424,7 @@ O.excelOyna = function (joy, kalit, tash) { /* tash: { V, ozgardi } — varaqlar
   $('.xl-fayl').addEventListener('change', async function () {
     var f = this.files[0]; this.value = ''; if (!f) return; if (f.size > 8e6) return xabar('Fayl juda katta (8 MB dan oshmasin).');
     try { if (/\.csv$/i.test(f.name)) { var t = (await f.text()).replace(/^\ufeff/, ''), aj = (t.split('\n')[0].match(/;/g) || []).length >= (t.split('\n')[0].match(/,/g) || []).length ? ';' : ',', s = yangiVaraq(1), r = 1, c = 1, v = '', q = false, qoy = function () { var x = tahlil(v); if (r <= QATOR && c <= USTUN && x.v !== '') { S = s; s.K[adr(r, c)] = typeof x.v === 'string' && x.v[0] === '=' ? "'" + x.v : x.v; if (x.nf) s.F[adr(r, c)] = { nf: x.nf }; } v = ''; }; for (var i = 0; i < t.length; i++) { var b = t[i]; if (q) { if (b === '"') { if (t[i + 1] === '"') { v += '"'; i++; } else q = false; } else v += b; } else if (b === '"') q = true; else if (b === aj) { qoy(); c++; } else if (b === '\n') { qoy(); r++; c = 1; } else if (b !== '\r') v += b; } qoy(); esla(); V = [s]; vi = 0; S = s; tanlaBosh(); if (r - 1 > QATOR) xabar('Faylning birinchi ' + QATOR + ' ta satri ochildi.'); }
-      else { var o = await xlsxOqi(await f.arrayBuffer()); esla(); V = o.V; vi = 0; S = V[0]; tanlaBosh(); if (o.chet) xabar('Fayl ochildi. Jadval ' + QATOR + ' ta satr va ' + USTUN + ' ta ustundan katta, shuning uchun ' + o.chet + ' ta katak ko‘rsatilmadi.'); } }
+      else { var o = await xlsxOqi(await f.arrayBuffer()); esla(); V = o.V; vi = 0; S = V[0]; tanlaBosh(); if (o.chet) xabar('Fayl ochildi. Jadval ' + QMAX + ' ta satr va ' + UMAX + ' ta ustundan katta, shuning uchun ' + o.chet + ' ta katak ko‘rsatilmadi.'); } }
     catch (e) { S = V[vi]; xabar('Faylni ochib bo‘lmadi: ' + esc(e.message) + '.'); }
   });
   qayta(); menyu(); chiz(); O.excelHolat = function () { return { V: V, S: S, A: A, B: B, q: function (k) { return O.korsat(qiy(k)); }, m: matn, amal: amal, tanla: tanla, toldir: toldir }; };
