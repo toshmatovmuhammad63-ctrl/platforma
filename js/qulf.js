@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var REJIM = 'bepul';
-  var SON = {"mavzu":74,"oyin":6,"vk":11};
+  var SON = {"mavzu":106,"oyin":10,"vk":16};
   var YOPIQ = [];
   var BOT = 'Muhammad_otaona_Bot?start=platforma', KALIT = 'platforma-qulf-v1';
   var server = REJIM === 'server';
