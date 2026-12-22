@@ -956,8 +956,8 @@
       h += '<section class="bolim"><h2>' + T('{0} — {1} / {2} mavzu', esc(kNomi(k)), x.tugadi, x.tayyor) + '</h2><span class="chiziq katta"><i style="width:' + foiz(x.tugadi, x.tayyor) + '%"></i></span><ul class="natija-royxat">';
       mavzular(k.id).forEach(function (m) {
         if (!tayyor(m.t)) return;
-        var r = (m.t.amaliyotlar || []).map(function (a) { var n = S.amal[k.id + '/' + m.t.id + '/' + a.id]; return n ? n.eng + '/' + n.jami : '—'; }).join(' · ');
-        h += '<li><a href="#/m/' + k.id + '/' + m.t.id + '">' + m.raqam + '. ' + esc(m.t.nomi) + '</a><span>' + (S.dars[k.id + '/' + m.t.id] ? '📖 ' : '') + r + (mavzuTugadi(k.id, m.t) ? ' ✓' : '') + '</span></li>';
+        var am = m.t.amaliyotlar || [], bj = am.filter(function (a) { return S.amal[k.id + '/' + m.t.id + '/' + a.id]; }).length, dr = !!S.dars[k.id + '/' + m.t.id], tg = mavzuTugadi(k.id, m.t);
+        h += '<li><a href="#/m/' + k.id + '/' + m.t.id + '">' + m.raqam + '. ' + esc(m.t.nomi) + '</a><span class="nat-pill' + (tg ? ' tugadi' : bj || dr ? ' boshlandi' : '') + '" title="' + T('Dars o‘qildi: {0}. Bajarilgan amaliyotlar: {1} / {2}', dr ? T('ha') : T('yo‘q'), bj, am.length) + '">' + (dr ? '📖 ' : '') + T('{0}/{1} amaliyot', bj, am.length) + (tg ? ' ✓' : '') + '</span></li>';
       });
       h += '</ul></section>';
     });
