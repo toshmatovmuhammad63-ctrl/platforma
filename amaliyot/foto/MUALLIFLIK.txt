@@ -154,3 +154,8 @@ hdd.jpg (Qattiq disk (HDD))
 
 korpus-bosh.jpg va korpus-yigilgan.jpg («Kompyuterni yig‘» o‘yinidagi ochiq korpus va yig‘ilgan kompyuter)
   Platforma muallifi Toshmatov Muhammad tomonidan berilgan suratlar.
+
+Bosh sahifadagi rasmlar (shu papkadagi suratlardan tayyorlangan):
+  rasm/vk-kompyuter.webp — monitor.jpg asosida (CC BY-SA 2.0, muallif florisla); ekrandagi tasvir platformaning o‘z virtual kompyuteri. Shu litsenziya bo‘yicha tarqatiladi.
+  rasm/karta/oyin.jpg — korpus-yigilgan.jpg; portlar.jpg — lan.jpg; tarmoq.jpg — kommutator.jpg; yozish.jpg — klaviatura.jpg;
+  kirit-chiqar.jpg — klaviatura.jpg, monitor.jpg, karnay.jpg. Mualliflar va litsenziyalar yuqorida ko‘rsatilgan.
