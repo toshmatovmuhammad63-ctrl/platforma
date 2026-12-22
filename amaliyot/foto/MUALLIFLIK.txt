@@ -159,3 +159,15 @@ Bosh sahifadagi rasmlar (shu papkadagi suratlardan tayyorlangan):
   rasm/vk-kompyuter.webp — monitor.jpg asosida (CC BY-SA 2.0, muallif florisla); ekrandagi tasvir platformaning o‘z virtual kompyuteri. Shu litsenziya bo‘yicha tarqatiladi.
   rasm/karta/oyin.jpg — korpus-yigilgan.jpg; portlar.jpg — lan.jpg; tarmoq.jpg — kommutator.jpg; yozish.jpg — klaviatura.jpg;
   kirit-chiqar.jpg — klaviatura.jpg, monitor.jpg, karnay.jpg. Mualliflar va litsenziyalar yuqorida ko‘rsatilgan.
+
+printer.jpg (Printer)
+  Asl fayl: HP LaserJet 4100TN and scanner Canon LiDE 35.jpg
+  Muallif: Tim Walker
+  Litsenziya: CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+  Manba: https://commons.wikimedia.org/wiki/File:HP_LaserJet_4100TN_and_scanner_Canon_LiDE_35.jpg
+
+telefon.jpg (Telefon)
+  Asl fayl: Galaxy J SC-02F Lapis Blue 1.jpg
+  Muallif: Qurren
+  Litsenziya: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+  Manba: https://commons.wikimedia.org/wiki/File:Galaxy_J_SC-02F_Lapis_Blue_1.jpg
