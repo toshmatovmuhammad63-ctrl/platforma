@@ -1,5 +1,5 @@
 /* Internetsiz ishlash uchun. Fayllar o‘zgarsa VERSIYA raqamini oshiring. */
-var VERSIYA = 'platforma-v20';
+var VERSIYA = 'platforma-v21';
 /* Python (Pyodide) birinchi yuklangandan keyin shu yerda saqlanadi va internetsiz ham ishlaydi. */
 var PYMANZIL = 'https://cdn.jsdelivr.net/pyodide/v0.29.0/full/', PYXOTIRA = 'pyodide-0.29.0';
 var FAYLLAR = [
