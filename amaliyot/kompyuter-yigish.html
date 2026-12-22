@@ -6,6 +6,7 @@
 <title>Kompyuterni yig‘ — informatika o‘yini</title>
 <meta name="description" content="Kompyuter qismlarini korpusga to‘g‘ri joylash o‘yini. Internetsiz ishlaydi.">
 <link rel="stylesheet" href="umumiy.css">
+<style>.yigildi{opacity:0;animation:yigildi 1.4s ease .3s forwards}@keyframes yigildi{to{opacity:1}}</style>
 </head>
 <body>
 <script src="umumiy.js"></script>
@@ -55,33 +56,31 @@ var KABELT = P('M8 70Q30 10 66 34T122 26', '', 'stroke="#111827" stroke-width="1
 var MON = R(0, 0, 220, 134, '#0f172a', 9, 'stroke="#475569" stroke-width="2"') + R(9, 9, 202, 110, '#1e293b', 3) + '<g class="chiroq">' + R(9, 9, 202, 110, 'url(#ek)', 3) + T(110, 58, 'Salom!', 26, '#fff', 'font-weight="800"') + T(110, 82, 'Kompyuter ishlayapti', 13, '#c9f2ea') + '</g>' + C(110, 126, 2.5, '#22d3ee') + P('M92 134h36l5 26H87Z', '#334155') + R(66, 158, 88, 9, '#475569', 4);
 var KLAV = R(0, 0, 250, 84, '#1e293b', 9, 'stroke="#475569" stroke-width="2"') + n(4, function (r) { return n(15, function (i) { return R(9 + i * 15.6, 8 + r * 14, 13, 11.5, r === 0 && i === 0 ? '#0f766e' : '#e2e8f0', 2); }); }) + [[9, 28], [40, 20], [63, 100], [166, 20], [189, 18], [210, 32]].map(function (q) { return R(q[0], 64, q[1], 12, '#e2e8f0', 2); }).join('') + '<g class="chiroq">' + R(6, 80, 238, 3, '#22d3ee', 1) + '</g>';
 var SICH = P('M37 0C64 0 74 20 74 52S62 104 37 104 0 84 0 52 10 0 37 0Z', '#1e293b', 'stroke="#64748b" stroke-width="2"') + P('M37 0v42M1 46q36 12 72 0', '', 'stroke="#64748b" stroke-width="2"') + R(32, 14, 10, 22, '#94a3b8', 5) + '<g class="chiroq">' + P('M20 82q17 12 34 0', '', 'stroke="#22d3ee" stroke-width="4"') + '</g>';
-function joy(id, x, y, w, h, m) { return '<g data-joy="' + id + '">' + R(x, y, w, h, 'none', 5, 'class="joy"').replace('fill="none"', '') + (m ? T(x + w / 2, y + h / 2 + 5, m, 15, y > 716 ? '#4a3115' : '#a9bccf', 'font-weight="700"') : '') + '</g>'; }
-var BX = 92, BY = 52;
-var SAHNA = '<svg viewBox="0 0 700 930" role="img" aria-label="Ochiq kompyuter korpusi va stol">' + DEF +
-  R(0, 716, 700, 214, '#c39a6b') + n(6, function (i) { return P('M0 ' + (738 + i * 34) + 'q180 ' + (i % 2 ? 9 : -9) + ' 350 0t350 0', '', 'stroke="#b0875a" stroke-width="2"'); }) +
-  /* korpus */ R(16, 14, 668, 692, '#0f172a', 18) + R(26, 24, 648, 672, '#334155', 12) + R(34, 32, 632, 656, '#1b2636', 8) + R(60, 698, 90, 18, '#0b1220', 4) + R(550, 698, 90, 18, '#0b1220', 4) +
-  /* orqa devor */ R(34, 32, 40, 556, '#475569') + n(11, function (i) { return R(40, 330 + i * 21, 28, 15, '#1e293b', 2); }) + n(12, function (i) { return R(42, 44 + i * 5, 24, 2.4, '#1e293b'); }) +
-  /* o‘rnatish devori teshiklari */ n(4, function (i) { return R(506, 84 + i * 92, 20, 56, '#0b1220', 8, 'stroke="#475569"'); }) + /* old ventilyatorlar */ R(536, 44, 122, 268, '#111827', 10, 'stroke="#334155"') + vent(597, 112, 56) + vent(597, 244, 56) +
-  /* disk savatchasi */ R(528, 352, 134, 218, '#0b1220', 6, 'stroke="#475569" stroke-width="3"') + n(5, function (i) { return P('M528 ' + (384 + i * 40) + 'h12M650 ' + (384 + i * 40) + 'h12', '', 'stroke="#94a3b8" stroke-width="3"'); }) +
-  /* quvvat bloki bo‘limi */ R(34, 590, 632, 98, '#111c2b') + P('M34 590H666', '', 'stroke="#475569" stroke-width="4"') + n(9, function (i) { return R(330 + i * 34, 632, 22, 7, '#334155', 3); }) + T(480, 667, 'QUVVAT BLOKI BO‘LIMI', 13, '#64748b', 'letter-spacing="2"') +
-  '<g id="quyi"></g>' + joy('plata', BX, BY, 400, 520, 'ONA PLATA JOYI') + joy('hdd', 526, 402, 138, 96, 'HDD') + joy('psu', 42, 594, 214, 92, 'QUVVAT BLOKI') + '<g id="ichki"></g>' +
-  joy('monitor', 20, 738, 226, 172, 'MONITOR') + joy('klaviatura', 274, 800, 256, 90, 'KLAVIATURA') + joy('sichqoncha', 570, 786, 84, 116, 'SICHQONCHA') + '<g id="ustki" style="pointer-events:none"></g></svg>';
-function qosh(svg, tag, id, x, y, r) { var g = svg.querySelector('#' + tag); g.insertAdjacentHTML('beforeend', '<g transform="translate(' + x + ' ' + y + ')" id="q-' + id + '"><g class="tush">' + r + '</g></g>'); }
-function j(id, x, y, w, h) { return joy(id, BX + x, BY + y, w, h); }
+function joy(id, x, y, w, h, m) { return '<g data-joy="' + id + '">' + R(x, y, w, h, 'none', 5, 'class="joy"').replace('fill="none"', '') + (m ? T(x + w / 2, y + h / 2 + 5, m, 15, y > 552 ? '#4a3115' : '#a9bccf', 'font-weight="700"') : '') + '</g>'; }
+var BX = 128, BY = 183, K = 0.7;   /* ona plata joyi (haqiqiy korpus suratiga moslangan), K — plata chizmasining masshtabi */
+var KORPUS = '<image href="foto/korpus-bosh.jpg" x="8" y="10" width="794" height="529" preserveAspectRatio="xMidYMid slice" clip-path="url(#kr)"/>';
+var SAHNA = '<svg viewBox="0 0 810 820" role="img" aria-label="Ochiq kompyuter korpusi va stol">' + DEF + '<clipPath id="kr"><rect x="8" y="10" width="794" height="529" rx="14"/></clipPath>' +
+  R(0, 552, 810, 268, '#c39a6b') + n(7, function (i) { return P('M0 ' + (574 + i * 34) + 'q200 ' + (i % 2 ? 9 : -9) + ' 405 0t405 0', '', 'stroke="#b0875a" stroke-width="2"'); }) +
+  /* haqiqiy korpus surati (bo‘sh) */ R(4, 6, 802, 537, '#0f172a', 17) + KORPUS +
+  '<g id="quyi"></g>' + joy('plata', BX, BY, 400 * K, 520 * K, 'ONA PLATA JOYI') + joy('hdd', 528, 344, 200, 130, 'HDD') + joy('psu', 57, 18, 258, 152, 'QUVVAT BLOKI') + '<g id="ichki"></g>' +
+  joy('monitor', 40, 580, 226, 172, 'MONITOR') + joy('klaviatura', 300, 650, 256, 90, 'KLAVIATURA') + joy('sichqoncha', 610, 630, 84, 116, 'SICHQONCHA') + '<g id="ustki" style="pointer-events:none"></g></svg>';
+function qosh(svg, tag, id, x, y, r, k) { var g = svg.querySelector('#' + tag); g.insertAdjacentHTML('beforeend', '<g transform="translate(' + x + ' ' + y + ')' + (k ? ' scale(' + k + ')' : '') + '" id="q-' + id + '"><g class="tush">' + r + '</g></g>'); }
+function j(id, x, y, w, h) { return joy(id, BX + x * K, BY + y * K, w * K, h * K); }
 var platakerak = { plata: 'Avval ona platani korpusga o‘rnating. Bu qism unga ulanadi.' };
 function pk(o) { return Object.assign({}, platakerak, o || {}); }
-Oyin({ nom: 'Kompyuterni yig‘', xulosa: 'Siz kompyuterni noldan yig‘dingiz! Ona plata hamma qismni bog‘laydi, quvvat bloki tok beradi, kuler esa protsessorni sovutadi.', bosqichlar: [{
+Oyin({ nom: 'Kompyuterni yig‘', xulosa: '<img src="foto/korpus-yigilgan.jpg" alt="Yig‘ilgan kompyuter" style="width:100%;border-radius:12px;margin:4px 0 8px;display:block">Siz kompyuterni noldan yig‘dingiz! Ona plata hamma qismni bog‘laydi, quvvat bloki tok beradi, kuler esa protsessorni sovutadi.', bosqichlar: [{
   sarlavha: 'Qismlarni o‘z joyiga qo‘ying', boshi: 'Qismni ushlab, korpusdagi joyiga sudrang. Yoki qismni bosing, keyin joyini bosing.', aralash: false, sahna: SAHNA,
-  tamom: { matn: '✓ Kompyuterni yoqish', izoh: 'Yashil tugmani bosib, kompyuterni yoqing.', amal: function (t) { setTimeout(t, 3200); } },
+  tamom: { matn: '✓ Kompyuterni yoqish', izoh: 'Yashil tugmani bosib, kompyuterni yoqing.', amal: function (t, svg) { /* yig‘ilgan kompyuterning haqiqiy surati ochiladi */ var u = svg.querySelector('#ustki'); u.insertAdjacentHTML('beforeend', '<image class="yigildi" href="foto/korpus-yigilgan.jpg" x="8" y="10" width="794" height="529" clip-path="url(#kr)"/>'); setTimeout(t, 3600); } },
   qoyildi: function (q, el, svg) {
-    var M = { plata: ['quyi', BX, BY, BOARD], cpu: ['ichki', BX + 160, BY + 110, CPU], pasta: ['ichki', BX + 160, BY + 110, PASTA], kuler: ['ichki', BX + 113, BY + 63, KULER], ram: ['ichki', BX + 313, BY + 72, RAMJ], ssd: ['ichki', BX + 113, BY + 246, SSD], batareya: ['ichki', BX + 174, BY + 382, BAT], gpu: ['ustki', BX - 34, BY + 278, GPUJ], hdd: ['quyi', 525, 401, HDD], psu: ['quyi', 42, 592, PSU], monitor: ['ustki', 23, 742, MON], klaviatura: ['ustki', 277, 803, KLAV], sichqoncha: ['ustki', 575, 792, SICH] }[q.id];
-    if (q.id === 'kabel') { var d = 'M256 640C330 640 516 660 516 560V' + (BY + 300) + 'Q516 ' + (BY + 274) + ' ' + (BX + 398) + ' ' + (BY + 274); svg.querySelector('#ustki').insertAdjacentHTML('afterbegin', '<g class="tush" id="q-kabel">' + P(d, '', 'stroke="#0b1220" stroke-width="17"') + [['#f59e0b', -5], ['#dc2626', -1.5], ['#fde047', 2], ['#cbd5e1', 5.5]].map(function (z) { return '<g transform="translate(' + z[1] + ' ' + z[1] + ')">' + P(d, '', 'stroke="' + z[0] + '" stroke-width="2.4"') + '</g>'; }).join('') + R(BX + 374, BY + 211, 28, 126, '#f1f5f9', 3, 'stroke="#475569" stroke-width="2"') + n(12, function (i) { return P('M' + (BX + 378) + ' ' + (BY + 219 + i * 10) + 'h20', '', 'stroke="' + ['#f59e0b', '#dc2626', '#111827', '#ca8a04'][i % 4] + '" stroke-width="4"'); }) + '</g>'); }
-    else qosh(svg, M[0], q.id, M[1], M[2], M[3]);
+    function pl(x, y) { return [BX + x * K, BY + y * K]; }   /* plata ichidagi nuqta -> sahna */
+    var M = { plata: ['quyi'].concat(pl(0, 0), [BOARD, K]), cpu: ['ichki'].concat(pl(160, 110), [CPU, K]), pasta: ['ichki'].concat(pl(160, 110), [PASTA, K]), kuler: ['ichki'].concat(pl(113, 63), [KULER, K]), ram: ['ichki'].concat(pl(313, 72), [RAMJ, K]), ssd: ['ichki'].concat(pl(113, 246), [SSD, K]), batareya: ['ichki'].concat(pl(174, 382), [BAT, K]), gpu: ['ustki'].concat(pl(-34, 278), [GPUJ, K]), hdd: ['quyi', 540, 352, HDD, 1.25], psu: ['quyi', 66, 36, PSU, 1.12], monitor: ['ustki', 43, 584, MON], klaviatura: ['ustki', 303, 653, KLAV], sichqoncha: ['ustki', 615, 636, SICH] }[q.id];
+    if (q.id === 'kabel') { var at = pl(398, 274), d = 'M190 168C260 250 420 236 470 250S' + (at[0] + 40) + ' ' + at[1] + ' ' + at[0] + ' ' + at[1]; svg.querySelector('#ustki').insertAdjacentHTML('afterbegin', '<g class="tush" id="q-kabel">' + P(d, '', 'stroke="#0b1220" stroke-width="12"') + [['#f59e0b', -3.5], ['#dc2626', -1], ['#fde047', 1.5], ['#cbd5e1', 4]].map(function (z) { return '<g transform="translate(' + z[1] + ' ' + z[1] + ')">' + P(d, '', 'stroke="' + z[0] + '" stroke-width="1.8"') + '</g>'; }).join('') + '<g transform="translate(' + BX + ' ' + BY + ') scale(' + K + ')">' + R(374, 211, 28, 126, '#f1f5f9', 3, 'stroke="#475569" stroke-width="2"') + n(12, function (i) { return P('M378 ' + (219 + i * 10) + 'h20', '', 'stroke="' + ['#f59e0b', '#dc2626', '#111827', '#ca8a04'][i % 4] + '" stroke-width="4"'); }) + '</g></g>'); }
+    else qosh(svg, M[0], q.id, M[1], M[2], M[3], M[4]);
     el.style.display = q.id === 'cpu' || q.id === 'pasta' ? '' : 'none'; if (q.id === 'cpu' || q.id === 'pasta') el.removeAttribute('data-band');
     if (q.id === 'plata') { var g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'plataJoylar'; g.innerHTML = j('soket', 146, 96, 118, 118) + j('ram', 292, 66, 78, 262) + j('m2', 110, 243, 170, 36) + j('pcie', 54, 300, 280, 28) + j('batareya', 170, 378, 52, 52) + j('atx', 373, 210, 28, 128); svg.insertBefore(g, svg.querySelector('#ustki')); }
   },
   /* Telefonda kerakli joy kattalashadi: plata qismlari uchun ona plata, tashqi qurilmalar uchun stol */
-  zum: function (q, bor) { return !q.ichki ? '0 700 700 230' : bor.plata && q.id !== 'hdd' && q.id !== 'psu' ? [BX - 45, BY - 12, 490, 544].join(' ') : ''; },
+  zum: function (q, bor) { return !q.ichki ? '0 548 810 272' : bor.plata && q.id !== 'hdd' && q.id !== 'psu' ? [BX - 40, BY - 14, 400 * K + 80, 520 * K + 28].join(' ') : ''; },
   xato: function (q, joy) { return q.ichki && (joy === 'monitor' || joy === 'klaviatura' || joy === 'sichqoncha') ? q.nom + ' korpus ichida turadi, stol ustida emas.' : !q.ichki && !/^(monitor|klaviatura|sichqoncha)$/.test(joy) ? q.nom + ' tashqi qurilma: u korpusdan tashqarida, stol ustida turadi.' : ''; },
   narsalar: [
     { id: 'plata', nom: 'Ona plata', izoh: 'Eng katta plata. Boshqa hamma qism unga ulanadi.', joy: ['plata'], w: 400, h: 520, rasm: FOTO('ona-plata', 400, 520, BOARD), ichki: 1, togri: 'Endi platadagi uyalar ochildi: soket, RAM, M.2, PCI Express, batareya va 24-pin.' },

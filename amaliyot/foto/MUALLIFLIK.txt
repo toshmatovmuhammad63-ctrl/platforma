@@ -151,3 +151,6 @@ hdd.jpg (Qattiq disk (HDD))
   Muallif: ITEagle Europe - Sebastiaan Broekhoven
   Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
   Manba: https://commons.wikimedia.org/wiki/File:Seagate_BarraCuda_Compute_2TB_3.5-inch_SATA_HDD_-_top_view.jpg
+
+korpus-bosh.jpg va korpus-yigilgan.jpg («Kompyuterni yig‘» o‘yinidagi ochiq korpus va yig‘ilgan kompyuter)
+  Platforma muallifi Toshmatov Muhammad tomonidan berilgan suratlar.
