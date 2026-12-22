@@ -1,0 +1,153 @@
+Informatika platformasi o'yinlaridagi suratlar
+Barcha suratlar Wikimedia Commons saytidan olingan (commons.wikimedia.org).
+Suratlar o'yin uchun kesilgan va kichraytirilgan. CC BY-SA suratlarning o'zgartirilgan nusxalari ham o'sha litsenziya ostida.
+
+klaviatura.jpg (Klaviatura)
+  Asl fayl: Turkish Q computer keyboard.jpg
+  Muallif: Răzvan Sandu
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:Turkish_Q_computer_keyboard.jpg
+
+sichqoncha.jpg (Sichqoncha)
+  Asl fayl: ComputerMouseCloseup3.jpg
+  Muallif: Raysonho @ Open Grid Scheduler / Grid Engine
+  Litsenziya: CC0 https://creativecommons.org/publicdomain/zero/1.0/
+  Manba: https://commons.wikimedia.org/wiki/File:ComputerMouseCloseup3.jpg
+
+monitor.jpg (Monitor)
+  Asl fayl: LG L194WT-SF LCD monitor.jpg
+  Muallif: florisla from Mechelen, Belgium
+  Litsenziya: CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+  Manba: https://commons.wikimedia.org/wiki/File:LG_L194WT-SF_LCD_monitor.jpg
+
+mikrofon.jpg (Mikrofon)
+  Asl fayl: Blue Snowflake USB microphone.jpg
+  Muallif: Marie-Lan Nguyen
+  Litsenziya: CC BY 2.5 https://creativecommons.org/licenses/by/2.5/
+  Manba: https://commons.wikimedia.org/wiki/File:Blue_Snowflake_USB_microphone.jpg
+
+skaner.jpg (Skaner)
+  Asl fayl: Trust Flat Scan USB 19200.jpg
+  Muallif: Bultro
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:Trust_Flat_Scan_USB_19200.jpg
+
+karnay.jpg (Karnaylar)
+  Asl fayl: Logitech-usb-speakers.jpg
+  Muallif: Evan-Amos
+  Litsenziya: Public domain 
+  Manba: https://commons.wikimedia.org/wiki/File:Logitech-usb-speakers.jpg
+
+quloqchin.jpg (Quloqchin)
+  Asl fayl: Headphones 1.jpg
+  Muallif: PJ assumed (based on copyright claims).
+  Litsenziya: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+  Manba: https://commons.wikimedia.org/wiki/File:Headphones_1.jpg
+
+sensorli.jpg (Sensorli ekran)
+  Asl fayl: Touchscreen, Olympia Brno (1).jpg
+  Muallif: This image is a work by Pavel Ševela (sevela.p).
+  Litsenziya: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+  Manba: https://commons.wikimedia.org/wiki/File:Touchscreen,_Olympia_Brno_(1).jpg
+
+modem.jpg (Modem)
+  Asl fayl: CBN CG3368 cable modem.jpg
+  Muallif: Kuohuanhuan
+  Litsenziya: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:CBN_CG3368_cable_modem.jpg
+
+router.jpg (Router)
+  Asl fayl: ASUS Wi-Fi ROUTER TUF 6500.jpg
+  Muallif: Dinkun Chen
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:ASUS_Wi-Fi_ROUTER_TUF_6500.jpg
+
+kommutator.jpg (Kommutator)
+  Asl fayl: Netgear Gigabit Switch 5-port.jpg
+  Muallif: Simon A. Eugster
+  Litsenziya: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+  Manba: https://commons.wikimedia.org/wiki/File:Netgear_Gigabit_Switch_5-port.jpg
+
+kompyuter.jpg (Kompyuter)
+  Asl fayl: Classic desktop computer.jpg
+  Muallif: Microrao
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:Classic_desktop_computer.jpg
+
+quvvat.jpg (Quvvat kabeli)
+  Asl fayl: Computer power cables, Bengaluru (2026).jpg
+  Muallif: Gpkp
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:Computer_power_cables,_Bengaluru_(2026).jpg
+
+lan.jpg (Tarmoq kabeli (LAN))
+  Asl fayl: Patch cable with RJ45 connector.jpg
+  Muallif: www.heimnetzwerke.net
+  Litsenziya: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:Patch_cable_with_RJ45_connector.jpg
+
+ona-plata.jpg (Ona plata)
+  Asl fayl: 2023 Płyta główna ASRock A320M-DVS.jpg
+  Muallif: Jacek Halicki
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:2023_P%C5%82yta_g%C5%82%C3%B3wna_ASRock_A320M-DVS.jpg
+
+protsessor.jpg (Protsessor)
+  Asl fayl: Intel CPU Core i7 6700K Skylake top.jpg
+  Muallif: Eric Gaba ( Sting - fr:Sting )
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:Intel_CPU_Core_i7_6700K_Skylake_top.jpg
+
+termopasta.jpg (Termopasta)
+  Asl fayl: 2023 Thermal Grizzly Kryonaut.jpg
+  Muallif: Jacek Halicki
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:2023_Thermal_Grizzly_Kryonaut.jpg
+
+kuler.jpg (Kuler)
+  Asl fayl: 2023 Chłodzenie procesora be quiet! Dark Rock Top Flow (1).jpg
+  Muallif: Jacek Halicki
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:2023_Ch%C5%82odzenie_procesora_be_quiet!_Dark_Rock_Top_Flow_(1).jpg
+
+ram.jpg (Operativ xotira)
+  Asl fayl: 512 MB DDR2 DIMM RAM Module.jpg
+  Muallif: VladoKosto
+  Litsenziya: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:512_MB_DDR2_DIMM_RAM_Module.jpg
+
+ssd-m2.jpg (SSD (M.2))
+  Asl fayl: SAMSUNG M.2 SATA SSD PM871a 256GB.jpg
+  Muallif: Dinkun Chen
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:SAMSUNG_M.2_SATA_SSD_PM871a_256GB.jpg
+
+videokarta.jpg (Videokarta)
+  Asl fayl: MSI GeForce RTX 3070 VENTUS 3X OC.jpg
+  Muallif: TheStriker
+  Litsenziya: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg
+
+batareya.jpg (BIOS batareyasi)
+  Asl fayl: Toshiba CR2032-92326.jpg
+  Muallif: Raimond Spekking
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:Toshiba_CR2032-92326.jpg
+
+blok-pitaniya.jpg (Quvvat bloki)
+  Asl fayl: ATX Computer power supply unit.jpg
+  Muallif: Dmitry Makeev
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg
+
+kabel-24pin.jpg (24-pin kabel)
+  Asl fayl: 24-pin ATX power plug from a Seasonic PSU 20131105.jpg
+  Muallif: Dsimic
+  Litsenziya: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+  Manba: https://commons.wikimedia.org/wiki/File:24-pin_ATX_power_plug_from_a_Seasonic_PSU_20131105.jpg
+
+hdd.jpg (Qattiq disk (HDD))
+  Asl fayl: Seagate BarraCuda Compute 2TB 3.5-inch SATA HDD - top view.jpg
+  Muallif: ITEagle Europe - Sebastiaan Broekhoven
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:Seagate_BarraCuda_Compute_2TB_3.5-inch_SATA_HDD_-_top_view.jpg

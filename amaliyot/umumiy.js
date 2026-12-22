@@ -5,13 +5,18 @@
 function $(s, e) { return (e || document).querySelector(s); }
 function har(l, f) { Array.prototype.forEach.call(l, f); }
 function aralash(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+/* Haqiqiy suratlar: amaliyot/foto/<nom>.jpg. Manba va litsenziyalar: amaliyot/foto/MUALLIFLIK.txt */
+var FOTOPAPKA = ((document.currentScript || {}).src || '').replace(/[^\/]*$/, '') + 'foto/';
+var fotoBor = false;
+var FOTOLAR = ["batareya", "blok-pitaniya", "hdd", "kabel-24pin", "karnay", "klaviatura", "kommutator", "kompyuter", "kuler", "lan", "mikrofon", "modem", "monitor", "ona-plata", "protsessor", "quloqchin", "quvvat", "ram", "router", "sensorli", "sichqoncha", "skaner", "ssd-m2", "termopasta", "videokarta"];  /* foto/ papkasidagi suratlar nomi; ro'yxatda yo'q bo'lsa, eski chizma qoladi */
+window.FOTO = function (nom, w, h, eski) { if (FOTOLAR.indexOf(nom) < 0) return eski; fotoBor = true; w = w || 140; h = h || 100; return '<rect width="' + w + '" height="' + h + '" rx="8" fill="#fff"/><image href="' + FOTOPAPKA + nom + '.jpg" x="2" y="2" width="' + (w - 4) + '" height="' + (h - 4) + '" preserveAspectRatio="xMidYMid meet"/>'; };
 var ovoz = null;
 function tovush(f, d) { try { ovoz = ovoz || new (window.AudioContext || window.webkitAudioContext)(); var o = ovoz.createOscillator(), g = ovoz.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.06, ovoz.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ovoz.currentTime + d); o.connect(g); g.connect(ovoz.destination); o.start(); o.stop(ovoz.currentTime + d); } catch (e) {} }
 function yubor(ball, xato, sek) { try { if (window.parent !== window) window.parent.postMessage({ platforma: 'amaliyot-tugadi', ball: ball, jami: ball + xato, xato: xato, soniya: sek }, '*'); } catch (e) {} }
 function vaqt(s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
 function yakun(o) {
   var y = o.ball / (o.ball + o.xato), n = o.yulduz !== undefined ? o.yulduz : y >= 0.9 ? 3 : y >= 0.7 ? 2 : 1, p = document.createElement('div'); p.className = 'parda';
-  p.innerHTML = '<div role="dialog" aria-modal="true"><div class="yl">' + '★★★'.slice(0, n) + '<span style="color:#d5dee6">' + '★★★'.slice(n) + '</span></div><h2>' + (o.sarlavha || (o.xato ? 'Barakalla!' : 'Ajoyib, xatosiz!')) + '</h2><p>' + (o.xulosa || '') + '</p><p><b>' + o.ball + '</b> to‘g‘ri · <b>' + o.xato + '</b> xato · ' + vaqt(o.sek) + '</p>' + (o.tugmalar || []).map(function (t, i) { return '<button type="button" data-tg="' + i + '">' + t[0] + '</button> '; }).join('') + '<button type="button" id="yana">Yana o‘ynash</button></div>';
+  p.innerHTML = '<div role="dialog" aria-modal="true"><div class="yl">' + '★★★'.slice(0, n) + '<span style="color:#d5dee6">' + '★★★'.slice(n) + '</span></div><h2>' + (o.sarlavha || (o.xato ? 'Barakalla!' : 'Ajoyib, xatosiz!')) + '</h2><p>' + (o.xulosa || '') + '</p><p><b>' + o.ball + '</b> to‘g‘ri · <b>' + o.xato + '</b> xato · ' + vaqt(o.sek) + '</p>' + (o.tugmalar || []).map(function (t, i) { return '<button type="button" data-tg="' + i + '">' + t[0] + '</button> '; }).join('') + '<button type="button" id="yana">Yana o‘ynash</button>' + (fotoBor ? '<p style="font-size:11px;opacity:.65;margin:10px 0 0">Suratlar: Wikimedia Commons. <a href="' + FOTOPAPKA + 'MUALLIFLIK.txt" target="_blank" rel="noopener">Mualliflar va litsenziyalar</a></p>' : '') + '</div>';
   document.body.appendChild(p); $('#yana').addEventListener('click', function () { p.remove(); o.yana(); }); har(p.querySelectorAll('[data-tg]'), function (b) { b.addEventListener('click', function () { p.remove(); o.tugmalar[+b.getAttribute('data-tg')][1](); }); }); $('button', p).focus(); tovush(880, 0.5); yubor(o.ball, o.xato, o.sek);
 }
 window.OyinAsbob = { aralash: aralash, tovush: tovush, yakun: yakun, vaqt: vaqt };

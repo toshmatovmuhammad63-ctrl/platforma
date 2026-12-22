@@ -8,23 +8,45 @@
   var YOPIQ = [];
   var BOT = 'Muhammad_otaona_Bot?start=platforma', KALIT = 'platforma-qulf-v1';
   var server = REJIM === 'server';
-  var Q = window.QULF = { ochiq: REJIM === 'toliq', server: server, tugash: 0 };
+  var TOLIQ = 'https://attestatsiya-bot-756g.onrender.com/platforma/';   /* to‘liq platforma manzili (bepul saytdan «Kodim bor» uchun) */
+  var Q = window.QULF = { ochiq: REJIM === 'toliq', server: server, tugash: 0, havola: server ? 'sotib' : 'https://t.me/' + BOT, kodHavola: server ? 'kirish' : TOLIQ + 'kirish', xabarManzil: server ? 'xabarlar' : TOLIQ + 'xabarlar' };
+  /* Narxlar: serverda /platforma/rejalar dan olinadi (bot sozlamasi bilan bir xil). Bepul saytda — shu ro‘yxat. */
+  Q.rejalar = [{ nom: '1 oy', narx: 25000, kun: 30 }, { nom: '3 oy', narx: 60000, kun: 90 }, { nom: '1 yil', narx: 200000, kun: 365 }];
+  function som(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + T('so‘m'); }
+  function rejaNomi(r) {
+    var k = r.kun;
+    if (!k) return T('Muddatsiz');
+    if (k >= 360 && k <= 366) return T('1 yil');
+    if (k % 30 === 0 || k % 31 === 0) { var oy = Math.round(k / 30); return T('{0} oy', oy); }
+    return r.nom;
+  }
+  Q.narxlar = function () {
+    if (Q.ochiq || !Q.rejalar.length) return '';
+    var R = Q.rejalar, eng = R.length > 2 ? 1 : -1;
+    return '<div class="narxlar">' + R.map(function (r, i) {
+      var oy = r.kun ? Math.max(1, Math.round(r.kun / 30)) : 0;
+      return '<div class="narx' + (i === eng ? ' tavsiya' : '') + '">' + (i === eng ? '<span class="narx-nishon">' + T('Eng qulay') + '</span>' : '') +
+        '<span class="narx-nom">' + esc(rejaNomi(r)) + '</span><b class="narx-son">' + som(r.narx) + '</b>' +
+        (oy > 1 ? '<span class="narx-oy">' + T('oyiga {0}', som(Math.round(r.narx / oy / 100) * 100)) + '</span>' : '<span class="narx-oy">' + (r.kun ? T('{0} kun', r.kun) : '&nbsp;') + '</span>') + '</div>';
+    }).join('') + '</div>';
+  };
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   function tugmalar() {
-    return '<div class="qadam-tugmalar"><a class="tugma" data-sotib href="' + (server ? 'sotib' : 'https://t.me/' + BOT) + '"' + (server ? '' : ' target="_blank" rel="noopener"') + '>Davomini ochish</a>' + (server ? '<a class="tugma ikkinchi" href="kirish">Kodim bor</a>' : '') + '</div>';
+    return '<div class="qadam-tugmalar"><a class="tugma" data-sotib href="' + (server ? 'sotib' : 'https://t.me/' + BOT) + '"' + (server ? '' : ' target="_blank" rel="noopener"') + '>' + T('Telegram orqali obuna bo‘lish') + '</a><a class="tugma ikkinchi" href="' + Q.kodHavola + '">' + T('Kodim bor') + '</a></div>';
   }
   /* Bosh sahifa va kurs sahifasidagi taklif */
   Q.karta = function () {
     if (Q.ochiq || !SON) return '';
-    return '<section class="qulf-karta"><strong>🔒 To‘liq platforma</strong><p>Bepul qismda har kursning birinchi bobi ochiq. To‘liq platformada yana <b>' + SON.mavzu + '</b> ta mavzu, <b>' + SON.oyin + '</b> ta o‘yin va virtual kompyuterning <b>' + SON.vk + '</b> ta topshirig‘i bor.</p>' + tugmalar() + '</section>';
+    return '<section class="qulf-karta"><strong>' + T('🔒 To‘liq platforma') + '</strong><p>' + T('Bepul qismda har kursning birinchi bobi ochiq. To‘liq platformada yana <b>{0}</b> ta mavzu, <b>{1}</b> ta o‘yin va virtual kompyuterning <b>{2}</b> ta topshirig‘i bor.', SON.mavzu, SON.oyin, SON.vk) + '</p>' + Q.narxlar() + tugmalar() + '<p class="narx-izoh">' + T('To‘lov tasdiqlangach, bot kirish kodini yuboradi. Kodni «Kodim bor» tugmasi orqali kiriting.') + '</p></section>';
   };
   /* Yopiq mavzu yoki amaliyot sahifasi */
-  Q.blok = function () { return '<div class="tez-blok"><strong>🔒 Bu qism to‘liq platformada</strong><p>Obuna Telegram bot orqali olinadi. To‘lov tasdiqlangach, bot sizga kirish kodini yuboradi.</p>' + tugmalar() + '</div>'; };
-  Q.vk = function () { return Q.ochiq || !SON ? '' : '<p class="vk-qulf">🔒 Yana ' + SON.vk + ' ta topshiriq to‘liq platformada. <a data-sotib href="' + (server ? 'sotib' : 'https://t.me/' + BOT) + '" target="_blank" rel="noopener">Davomini ochish</a></p>'; };
+  Q.blok = function () { return '<div class="tez-blok qulf-blok"><strong>' + T('🔒 Bu qism to‘liq platformada') + '</strong><p>' + T('Obuna Telegram bot orqali olinadi. To‘lov tasdiqlangach, bot sizga kirish kodini yuboradi.') + '</p>' + Q.narxlar() + tugmalar() + '</div>'; };
+  Q.vk = function () { return Q.ochiq || !SON ? '' : '<p class="vk-qulf">' + T('🔒 Yana {0} ta topshiriq to‘liq platformada.', SON.vk) + ' <a data-sotib href="' + (server ? 'sotib' : 'https://t.me/' + BOT) + '" target="_blank" rel="noopener">' + T('Davomini ochish') + '</a></p>'; };
   Q.profil = function () {
     if (!server || !Q.ochiq) return '';
     var d = Q.tugash ? new Date(Q.tugash * 1000) : null;
-    return '<p>To‘liq platforma ochiq' + (d ? ': <b>' + ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear() + '</b> gacha' : '') + '. <a href="chiqish">Shu qurilmadan chiqish</a></p>';
+    return '<p class="qulf-profil">' + (d ? T('To‘liq platforma ochiq: <b>{0}</b> gacha.', ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear()) : T('To‘liq platforma ochiq.')) + ' <a href="chiqish">' + T('Shu qurilmadan chiqish') + '</a></p>';
   };
   /* Telegram ichida havola botning o‘zida ochilsin */
   document.addEventListener('click', function (e) {
@@ -46,6 +68,7 @@
     /* Telegram o‘z ma’lumotini # dan keyin qo‘shadi — u sahifa manzili emas */
     if (/^#tgWebApp/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + '#/');
     if (!server) return tayyor();
+    fetch('rejalar', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.length) Q.rejalar = d; }).catch(function () {});
     var bitdi = false, vaqt = setTimeout(function () { davom(null); }, 7000);
     function davom(h) {
       if (bitdi) return; bitdi = true; clearTimeout(vaqt);

@@ -1,13 +1,14 @@
 /* Internetsiz ishlash uchun. Fayllar o‘zgarsa VERSIYA raqamini oshiring. */
-var VERSIYA = 'platforma-v12';
+var VERSIYA = 'platforma-v14';
 /* Python (Pyodide) birinchi yuklangandan keyin shu yerda saqlanadi va internetsiz ham ishlaydi. */
 var PYMANZIL = 'https://cdn.jsdelivr.net/pyodide/v0.29.0/full/', PYXOTIRA = 'pyodide-0.29.0';
 var FAYLLAR = [
-  './', 'index.html', 'manifest.json', 'css/uslub.css', 'js/ilova.js', 'js/qulf.js',
+  './', 'index.html', 'manifest.json', 'css/uslub.css', 'js/ilova.js', 'js/qulf.js', 'js/til.js', 'data/xabarlar.js', 'shrift/inter-latin.woff2', 'shrift/inter-latin-ext.woff2', 'shrift/inter-cyrillic.woff2', 'shrift/noto-serif-latin.woff2', 'shrift/noto-serif-latin-ext.woff2', 'shrift/noto-serif-cyrillic.woff2',
   'js/logo.js', 'data/katalog.js', 'data/kompyuter-savodxonligi.js', 'data/scratch-logo.js', 'data/web.js', 'data/python.js', 'data/tez-yozish.js',
   'data/kompyuter-qoshimcha.js', 'data/web-qoshimcha.js', 'data/python-qoshimcha.js', 'data/suniy-intellekt.js', 'data/kichiklar.js',
   'data/oyinlar.js', 'data/virtual-kompyuter.js', 'js/ofis.js', 'js/excel-oyna.js', 'js/vk.js', 'js/vk-vazifa.js', 'data/python-amaliy.js', 'js/python.js', 'js/python-ishchi.js', 'js/muharrir.js', 'js/laboratoriya.js',
-  'amaliyot/umumiy.css', 'amaliyot/umumiy.js', 'amaliyot/chizma.js', 'amaliyot/kompyuter-yigish.html', 'rasm/belgi-192.png', 'rasm/belgi-512.png'
+  'amaliyot/umumiy.css', 'amaliyot/umumiy.js', 'amaliyot/chizma.js', 'amaliyot/kompyuter-yigish.html', 'rasm/belgi-192.png', 'rasm/belgi-512.png',
+  'amaliyot/foto/batareya.jpg', 'amaliyot/foto/blok-pitaniya.jpg', 'amaliyot/foto/hdd.jpg', 'amaliyot/foto/kabel-24pin.jpg', 'amaliyot/foto/karnay.jpg', 'amaliyot/foto/klaviatura.jpg', 'amaliyot/foto/kommutator.jpg', 'amaliyot/foto/kompyuter.jpg', 'amaliyot/foto/kuler.jpg', 'amaliyot/foto/lan.jpg', 'amaliyot/foto/mikrofon.jpg', 'amaliyot/foto/modem.jpg', 'amaliyot/foto/monitor.jpg', 'amaliyot/foto/ona-plata.jpg', 'amaliyot/foto/protsessor.jpg', 'amaliyot/foto/quloqchin.jpg', 'amaliyot/foto/quvvat.jpg', 'amaliyot/foto/ram.jpg', 'amaliyot/foto/router.jpg', 'amaliyot/foto/sensorli.jpg', 'amaliyot/foto/sichqoncha.jpg', 'amaliyot/foto/skaner.jpg', 'amaliyot/foto/ssd-m2.jpg', 'amaliyot/foto/termopasta.jpg', 'amaliyot/foto/videokarta.jpg'
 ];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSIYA).then(function (c) { return c.addAll(FAYLLAR); }).then(function () { return self.skipWaiting(); }));

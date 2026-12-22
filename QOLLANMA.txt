@@ -19,3 +19,13 @@ O‘qituvchi uchun jadval: Profil → «O‘qituvchi uchun natijalar» (CSV yukl
 Qo‘shimcha amaliyotlar: data/kompyuter-qoshimcha.js, data/web-qoshimcha.js va data/python-qoshimcha.js fayllarida.
 
 © Toshmatov Muhammad, Toshkent viloyati Ohangaron shahar 5-maktab informatika o‘qituvchisi, AI mutaxassisi
+
+YANGI (2026-12-22): dizayn, 3 til, bildirishnomalar, yangiliklar
+- Tillar: yuqoridagi UZ · RU · EN tugmasi. Interfeys tarjimalari js/til.js da. Dars matnlari hozircha o‘zbekcha.
+- E’lon yoki onlayn darsga taklif qo‘shishning eng oson yo‘li — botga (admin sifatida) yozing:
+    /pxabar Onlayn dars: Scratch | 25-dekabr, soat 20:00 da. Qo‘shiling! | https://meet.google.com/...
+  Ro‘yxat: /pxabarlar   O‘chirish: /pxabarochir ID
+  E’lon saytdagi 🔔 qo‘ng‘iroqchada, bosh sahifada va «Yangiliklar» sahifasida chiqadi (bepul saytda ham).
+- Doimiy yangiliklar uchun data/xabarlar.js faylini ham tahrirlash mumkin (3 tilda).
+- Narxlar to‘liq platformada botdagi PLATFORMA_REJALAR dan olinadi; bepul saytda js/qulf.js dagi Q.rejalar ro‘yxatidan.
+- Shriftlar (Inter, Noto Serif) shrift/ papkasida — internetsiz ham ishlaydi (SIL OFL litsenziyasi).

@@ -40,7 +40,7 @@
   }
   function tepaYangila() {
     var e = document.getElementById('profilTugma'); if (!e) return;
-    e.innerHTML = S === BOSH ? '<span class="matni">Kirish</span>' : '<span class="xp-chip">' + (S.xp || 0) + ' XP</span><span class="matni">' + esc(S.ism) + '</span>';
+    e.innerHTML = S === BOSH ? '<span class="matni">' + T('Kirish') + '</span>' : '<span class="xp-chip">' + (S.xp || 0) + ' XP</span><span class="matni">' + esc(S.ism) + '</span>';
   }
 
   /* ---------- Yordamchilar ---------- */
@@ -89,22 +89,25 @@
 
   function sahifa(html, sarlavha) {
     ilova.innerHTML = html;
-    document.title = (sarlavha ? sarlavha + ' — ' : '') + P.nomi;
+    document.title = (sarlavha ? sarlavha + ' — ' : '') + T(P.nomi);
     window.scrollTo(0, 0);
     var h = ilova.querySelector('h1');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   }
   function yolak(qismlar) {
-    return '<nav class="yolak" aria-label="Yo‘l">' + qismlar.map(function (q, i) {
+    return '<nav class="yolak" aria-label="' + T('Yo‘l') + '">' + qismlar.map(function (q, i) {
       return i < qismlar.length - 1 ? '<a href="' + q[1] + '">' + esc(q[0]) + '</a><span aria-hidden="true">›</span>' : '<span>' + esc(q[0]) + '</span>';
     }).join('') + '</nav>';
   }
 
   /* ---------- Amaliy ishlar: kurs va bosh sahifa tepasida ko‘rinadigan katta kartalar ---------- */
   var AMALIY = { oyin: 'O‘ynash', kod: 'Kod yozish', pykod: 'Kod yozish', logo: 'Chizish', yozish: 'Yozish', vk: 'Boshlash' };
+  function tk(k) { return T(k.nomi); }
+  function kNomi(k) { return TIL.kurs(k, 'nomi'); }
+  function kTavsif(k) { return TIL.kurs(k, 'tavsif'); }
   function amaliyKarta(kid, t, a) {
     var n = S.amal[kid + '/' + t.id + '/' + a.id];
-    return '<a class="ish-karta ish-' + a.tur + '" href="#/a/' + kid + '/' + t.id + '/' + a.id + '"><span class="ish-rasm" aria-hidden="true">' + (ISH_RASM[a.id] || ISH_RASM[a.tur] || '') + '</span><span class="ish-matn"><strong>' + esc(a.nomi) + '</strong><small>' + esc(/^(oyin|vk)$/.test(a.tur) && a.izoh || t.nomi) + '</small><b class="ish-tugma">' + (n ? '✓ ' + n.eng + ' / ' + n.jami : '▶ ' + AMALIY[a.tur]) + '</b></span></a>';
+    return '<a class="ish-karta ish-' + a.tur + '" href="#/a/' + kid + '/' + t.id + '/' + a.id + '"><span class="ish-rasm" aria-hidden="true">' + (ISH_RASM[a.id] || ISH_RASM[a.tur] || '') + '</span><span class="ish-matn"><strong>' + esc(a.nomi) + '</strong><small>' + esc(/^(oyin|vk)$/.test(a.tur) && a.izoh || t.nomi) + '</small><b class="ish-tugma">' + (n ? '✓ ' + n.eng + ' / ' + n.jami : '▶ ' + T(AMALIY[a.tur])) + '</b></span></a>';
   }
   function amaliylar(kid, turlar) { var r = []; mavzular(kid).forEach(function (x) { (x.t.amaliyotlar || []).forEach(function (a) { if (turlar.indexOf(a.tur) >= 0) r.push(amaliyKarta(kid, x.t, a)); }); }); return r; }
   var ISH_RASM = (function () {
@@ -126,48 +129,93 @@
   })();
 
   /* ---------- Bosh sahifa ---------- */
+  function kursKarta(k) {
+    var x = kursHisob(k.id), bor = x.tayyor > 0, f = foiz(x.tugadi, x.tayyor);
+    return '<a class="kurs-karta' + (bor ? '' : ' tez') + '" href="#/k/' + k.id + '" style="--r:' + k.rang + '">' + belgi(k) +
+      '<span class="kk-matn"><small class="kk-yorliq">' + (bor ? (x.yopiq ? T('{0} ta mavzu, {1} tasi bepul', x.tayyor + x.yopiq, x.tayyor) : T('{0} ta mavzu', x.tayyor)) : T('Tez kunda')) + '</small>' +
+      '<strong>' + esc(kNomi(k)) + '</strong><small>' + esc(kTavsif(k)) + '</small>' +
+      (bor ? '<span class="kk-son">' + T('{0} ta amaliyot', x.amaliyot) + ' · ' + T('{0} ta savol', x.savol) + '</span>' +
+        (f ? '<span class="chiziq" aria-label="' + T('{0}% bajarildi', f) + '"><i style="width:' + f + '%"></i></span>' : '') : '') +
+      '<span class="kk-och">' + T('Ochish') + ' <span aria-hidden="true">→</span></span></span></a>';
+  }
+  /* Bosh sahifadagi e’lon: eng yangi, hali ochilmagan bildirishnoma (masalan onlayn dars taklifi) */
+  function eLonChiz() {
+    var joy = document.getElementById('elon'); if (!joy) return;
+    var oq = oqilgan(), x = xabarlar().filter(function (y) { return oq.indexOf(y.id) < 0; })[0];
+    if (!x) { joy.innerHTML = ''; return; }
+    var tugma = xabarHavola(x, (/^https?:/.test(x.havola) ? T('Qo‘shilish') : T('Batafsil')) + ' <span aria-hidden="true">→</span>', 'tugma');
+    joy.innerHTML = '<section class="elon"><span class="elon-belgi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><div class="elon-matn"><span class="elon-yorliq">' + T('E’lon') + (x.sana ? ' · ' + sanaYoz(x.sana) : '') + '</span><strong>' + esc(TIL.matn(x.sarlavha)) + '</strong>' + (TIL.matn(x.matn) ? '<p>' + esc(TIL.matn(x.matn)) + '</p>' : '') + '</div><div class="elon-tugma">' + tugma + '<button type="button" class="elon-yop" aria-label="' + T('Yopish') + '">×</button></div></section>';
+    joy.querySelector('.elon-yop').addEventListener('click', function () { var o = oqilgan(); o.push(x.id); try { localStorage.setItem(OQILGAN, JSON.stringify(o)); } catch (e) {} eLonChiz(); qongiroqYangila(); });
+    var a = joy.querySelector('a'); if (a) a.addEventListener('click', function () { var o = oqilgan(); o.push(x.id); try { localStorage.setItem(OQILGAN, JSON.stringify(o)); } catch (e) {} qongiroqYangila(); });
+  }
+  function davomTugma() {
+    var q = (S.oxirgiMavzu || '').split('/'), x = q.length === 2 ? mavzuTop(q[0], q[1]) : null;
+    if (x) return '<a class="tugma davom" href="#/m/' + q[0] + '/' + q[1] + '"><span class="davom-ich"><small>' + T('Davom etish') + '</small>' + esc(x.t.nomi) + '</span> <span aria-hidden="true">→</span></a>';
+    return '<a class="tugma" href="#/k/' + P.kurslar[0].id + '">' + T('Boshlash') + ' <span aria-hidden="true">→</span></a>';
+  }
+  /* Yangiliklar: bildirishnomalar va e’lonlar sahifasi */
+  function yangilikKarta(x) {
+    var ich = '<span class="yk-sana">' + sanaYoz(x.sana) + '</span><strong>' + esc(TIL.matn(x.sarlavha)) + '</strong>' + (TIL.matn(x.matn) ? '<span class="yk-matn">' + esc(TIL.matn(x.matn)) + '</span>' : '');
+    return '<li class="yangilik">' + (xabarHavola(x, ich + '<span class="yk-och">' + (/^https?:/.test(x.havola) ? T('Qo‘shilish') : T('Batafsil')) + ' →</span>', 'yk-ich') || '<div class="yk-ich">' + ich + '</div>') + '</li>';
+  }
+  function yangiliklarSahifa() {
+    var l = xabarlar();
+    var h = yolak([[T('Kurslar'), '#/'], [T('Yangiliklar')]]) + '<header class="mavzu-bosh"><h1>' + T('Yangiliklar') + '</h1><p>' + T('Platformadagi yangiliklar, yangi darslar va onlayn darslarga takliflar.') + '</p></header>' +
+      (l.length ? '<ul class="yangiliklar">' + l.map(yangilikKarta).join('') + '</ul>' : '<div class="tez-blok"><p>' + T('Yangi bildirishnoma yo‘q') + '</p></div>');
+    sahifa(h, T('Yangiliklar'));
+    try { localStorage.setItem(OQILGAN, JSON.stringify(l.map(function (x) { return x.id; }))); } catch (e) {}
+    qongiroqYangila();
+  }
+  /* Kompyuterda qahramon blokining o‘ng tomoni: platformaning kichik ko‘rinishi (bezak) */
+  function qKorinish() {
+    return '<div class="q-korinish" aria-hidden="true"><div class="qk-karta"><span class="qk-yorliq">' + T('Dars') + ' · 1 / 4</span><span class="qk-nuqta"><i class="f"></i><i></i><i></i><i></i></span>' +
+      '<b class="qk-sarlavha">' + T('Kompyuter qanday ishlaydi?') + '</b><span class="qk-chiziq"></span><span class="qk-chiziq q2"></span><span class="qk-chiziq q3"></span>' +
+      '<span class="qk-amal"><span class="qk-tile">' + turBelgi('oyin') + '</span><span><b>' + T('Kompyuterni yig‘') + '</b><small>' + T('{0}-amaliyot', 1) + '</small></span><span class="qk-och">▶</span></span></div>' +
+      '<span class="qk-chip qk-xp">+20 XP</span><span class="qk-chip qk-ok">✓ ' + T('To‘g‘ri!') + '</span><span class="qk-chip qk-til">UZ · RU · EN</span></div>';
+  }
   function boshSahifa() {
-    var h = '<section class="qahramon">' + (S !== BOSH ? '<p class="salom">Salom, <b>' + esc(S.ism) + '</b>! Sizda <b>' + (S.xp || 0) + ' XP</b>.</p>' : '') + '<h1>' + esc(P.nomi) + '</h1><p>' + esc(P.shior) + ' Kursni tanlang, mavzuni o‘qing va amaliyotlarni bajaring. Natijalaringiz shu qurilmada saqlanadi.</p>' +
-      '<label class="qidiruv"><span class="vh">Mavzu qidirish</span><input id="qidir" type="search" placeholder="Mavzu qidirish, masalan: protsessor" autocomplete="off"></label><div id="topildi"></div></section>';
-    var oy = []; P.kurslar.forEach(function (k) { oy = oy.concat(amaliylar(k.id, ['oyin'])); });
-    h += QULF.karta() + vkKarta();
-    h += '<section class="ishlar" id="lablar"><h2>Laboratoriyalar</h2><div class="ish-royxat">' + Object.keys(LABLAR).map(labKarta).join('') + '</div></section>';
-    if (oy.length) h += '<section class="ishlar" id="oyinlar"><h2>O‘yinlar</h2><div class="ish-royxat">' + oy.join('') + '</div></section><h2 class="kurslar-nomi">Kurslar</h2>';
-    h += '<section class="kurslar" aria-label="Kurslar">';
-    P.kurslar.forEach(function (k) {
-      var x = kursHisob(k.id), bor = x.tayyor > 0;
-      h += '<a class="kurs-karta' + (bor ? '' : ' tez') + '" href="#/k/' + k.id + '">' + belgi(k) +
-        '<span class="kk-matn"><strong>' + esc(k.nomi) + '</strong><small>' + esc(k.tavsif) + '</small>' +
-        (bor ? '<span class="kk-son">' + (x.yopiq ? (x.tayyor + x.yopiq) + ' ta mavzu, ' + x.tayyor + ' tasi bepul · ' : x.tayyor + ' ta mavzu · ') + x.amaliyot + ' ta amaliyot · ' + x.savol + ' ta savol</span>' +
-          '<span class="chiziq" aria-label="' + foiz(x.tugadi, x.tayyor) + '% bajarildi"><i style="width:' + foiz(x.tugadi, x.tayyor) + '%"></i></span>'
-          : '<span class="nishon">Tez kunda</span>') +
-        '</span><span class="kk-strelka" aria-hidden="true">→</span></a>';
-    });
-    h += '</section>';
+    var mv = 0, am = 0, oy = [];
+    P.kurslar.forEach(function (k) { var x = kursHisob(k.id); mv += x.tayyor + x.yopiq; am += x.amaliyot; oy = oy.concat(amaliylar(k.id, ['oyin'])); });
+    var h = '<section class="qahramon"><div class="q-grid"><div class="q-chap">' +
+      '<span class="q-yorliq">' + (QULF.ochiq ? T('To‘liq platforma ochiq') : T('Bepul qism · 1-bob ochiq')) + '</span>' +
+      (S !== BOSH ? '<p class="salom">' + T('Salom, <b>{0}</b>! Sizda <b>{1} XP</b>.', esc(S.ism), S.xp || 0) + '</p>' : '') +
+      '<h1>' + T('Informatikani qiziqarli o‘rganing') + '</h1><p class="q-matn">' + T('Darslar, o‘yinlar, virtual kompyuter va laboratoriyalar. Javoblar darhol tekshiriladi, natijalar shu qurilmada saqlanadi.') + '</p>' +
+      '<div class="q-tugmalar">' + davomTugma() +
+      (QULF.ochiq ? '' : '<a class="tugma ikkinchi" data-sotib href="' + QULF.havola + '"' + (QULF.server ? '' : ' target="_blank" rel="noopener"') + '>' + T('To‘liq versiya') + '</a>') + '</div></div>' + qKorinish() + '</div>' +
+      '<div class="q-raqamlar"><div><b>' + P.kurslar.length + '</b><span>' + T('kurs') + '</span></div><div><b>' + mv + '</b><span>' + T('mavzu') + '</span></div><div><b>' + am + '+</b><span>' + T('amaliyot') + '</span></div></div>' +
+      '<label class="qidiruv"><span class="vh">' + T('Mavzu qidirish') + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="qidir" type="search" placeholder="' + T('Mavzu qidirish, masalan: protsessor') + '" autocomplete="off"></label><div id="topildi"></div></section>';
+    h += '<div id="elon"></div><h2 class="bolim-yorliq">' + T('Kurslar') + '</h2><section class="kurslar" aria-label="' + T('Kurslar') + '">' + P.kurslar.map(kursKarta).join('') + '</section>';
+    h += vkKarta();
+    h += '<section class="ishlar" id="lablar"><h2 class="bolim-yorliq">' + T('Laboratoriyalar') + '</h2><div class="ish-royxat">' + Object.keys(LABLAR).map(labKarta).join('') + '</div></section>';
+    if (oy.length) h += '<section class="ishlar" id="oyinlar"><h2 class="bolim-yorliq">' + T('O‘yinlar') + '</h2><div class="ish-royxat">' + oy.join('') + '</div></section>';
+    var yl = xabarlar().slice(0, 3);
+    if (yl.length) h += '<section class="yangilik-bolim"><div class="bolim-sarlavha"><h2 class="bolim-yorliq">' + T('Yangiliklar') + '</h2><a href="#/yangiliklar">' + T('Hammasi') + ' →</a></div><ul class="yangiliklar">' + yl.map(yangilikKarta).join('') + '</ul></section>';
+    h += QULF.karta();
     sahifa(h, '');
+    eLonChiz();
     var inp = document.getElementById('qidir'), out = document.getElementById('topildi');
     inp.addEventListener('input', function () {
       var q = inp.value.trim().toLowerCase();
       if (q.length < 2) { out.innerHTML = ''; return; }
       var r = [];
-      P.kurslar.forEach(function (k) { mavzular(k.id).forEach(function (x) { if ((tayyor(x.t) || x.t.yopiq) && (x.t.nomi + ' ' + (x.t.qisqa || '')).toLowerCase().indexOf(q) >= 0) r.push('<a href="#/m/' + k.id + '/' + x.t.id + '">' + (x.t.yopiq ? '🔒 ' : '') + esc(x.t.nomi) + ' <small>' + esc(k.nomi) + '</small></a>'); }); });
-      out.innerHTML = r.length ? '<div class="topildi">' + r.slice(0, 12).join('') + '</div>' : '<p class="bosh">Hech narsa topilmadi.</p>';
+      P.kurslar.forEach(function (k) { mavzular(k.id).forEach(function (x) { if ((tayyor(x.t) || x.t.yopiq) && (x.t.nomi + ' ' + (x.t.qisqa || '')).toLowerCase().indexOf(q) >= 0) r.push('<a href="#/m/' + k.id + '/' + x.t.id + '">' + (x.t.yopiq ? '🔒 ' : '') + esc(x.t.nomi) + ' <small>' + esc(kNomi(k)) + '</small></a>'); }); });
+      out.innerHTML = r.length ? '<div class="topildi">' + r.slice(0, 12).join('') + '</div>' : '<p class="bosh">' + T('Hech narsa topilmadi.') + '</p>';
     });
   }
 
   /* ---------- Laboratoriyalar: erkin ishlash ---------- */
   var LABLAR = { python: ['Python laboratoriyasi', 'Istalgan dasturni yozing va ishga tushiring.', 'pythonErkin', 'pykod', 'python'], web: ['Web laboratoriyasi', 'HTML, CSS va JavaScript yozing — sahifa yonida jonli ko‘rinadi.', 'webErkin', 'kod', 'web'], logo: ['LOGO laboratoriyasi', 'Toshbaqaga buyruq bering — u chizib ko‘rsatadi.', 'logoErkin', 'logo', 'scratch-logo'] };
-  function labKarta(l) { var q = LABLAR[l]; return '<a class="ish-karta lab-karta" href="#/lab/' + l + '"><span class="ish-rasm" aria-hidden="true">' + ISH_RASM[q[3]] + '</span><span class="ish-matn"><strong>' + q[0] + '</strong><small>' + q[1] + '</small><b class="ish-tugma">▶ Ochish</b></span></a>'; }
+  function labKarta(l) { var q = LABLAR[l]; return '<a class="ish-karta lab-karta" href="#/lab/' + l + '"><span class="ish-rasm" aria-hidden="true">' + ISH_RASM[q[3]] + '</span><span class="ish-matn"><strong>' + T(q[0]) + '</strong><small>' + T(q[1]) + '</small><b class="ish-tugma">' + T('▶ Ochish') + '</b></span></a>'; }
   /* ---------- Virtual kompyuter: butun ekranni egallaydi ---------- */
-  function vkKarta() { var b = VK.VAZIFALAR.filter(function (v) { return S.amal[P.vk[v.id]]; }).length; return '<a class="vk-karta" href="#/kompyuter"><span class="vk-kr" aria-hidden="true"><svg viewBox="0 0 220 150"><rect x="6" y="4" width="208" height="122" rx="10" fill="#0f172a"/><rect x="13" y="11" width="194" height="108" fill="#2f8f9d"/><path d="M13 90l40-30 30 22 40-38 36 34 48-28v69H13Z" fill="#245a66"/><rect x="58" y="24" width="112" height="70" rx="4" fill="#fff"/><path d="M58 28a4 4 0 0 1 4-4h104a4 4 0 0 1 4 4v9H58Z" fill="#0f766e"/><path d="M66 48h96M66 58h96M66 68h96M66 78h96M90 42v46M116 42v46M142 42v46" stroke="#94a3b8"/><rect x="117" y="59" width="24" height="8" fill="#86efac"/><path d="M20 20h12v10H20ZM20 40h12v10H20ZM20 60h12v10H20Z" fill="#fbbf24"/><rect x="13" y="109" width="194" height="10" fill="#0f172a"/><path d="M90 126h40l6 18H84Z" fill="#334155"/></svg></span><span><strong>Virtual kompyuter</strong><small>Papkalar, matn, elektron jadval, Python, rasm va kalkulyator. ' + VK.VAZIFALAR.length + ' ta topshiriq o‘zi tekshiriladi.' + (b ? ' Bajarildi: ' + b + '.' : '') + '</small><b>▶ Kompyuterni yoqish</b></span></a>'; }
+  function vkKarta() { var b = VK.VAZIFALAR.filter(function (v) { return S.amal[P.vk[v.id]]; }).length; return '<a class="vk-karta" href="#/kompyuter"><span class="vk-kr" aria-hidden="true"><svg viewBox="0 0 220 150"><rect x="6" y="4" width="208" height="122" rx="10" fill="#0f172a"/><rect x="13" y="11" width="194" height="108" fill="#2f8f9d"/><path d="M13 90l40-30 30 22 40-38 36 34 48-28v69H13Z" fill="#245a66"/><rect x="58" y="24" width="112" height="70" rx="4" fill="#fff"/><path d="M58 28a4 4 0 0 1 4-4h104a4 4 0 0 1 4 4v9H58Z" fill="#0f766e"/><path d="M66 48h96M66 58h96M66 68h96M66 78h96M90 42v46M116 42v46M142 42v46" stroke="#94a3b8"/><rect x="117" y="59" width="24" height="8" fill="#86efac"/><path d="M20 20h12v10H20ZM20 40h12v10H20ZM20 60h12v10H20Z" fill="#fbbf24"/><rect x="13" y="109" width="194" height="10" fill="#0f172a"/><path d="M90 126h40l6 18H84Z" fill="#334155"/></svg></span><span><strong>' + T('Virtual kompyuter') + '</strong><small>' + T('Papkalar, matn, elektron jadval, Python, rasm va kalkulyator. {0} ta topshiriq o‘zi tekshiriladi.', VK.VAZIFALAR.length) + (b ? ' ' + T('Bajarildi: {0}.', b) : '') + '</small><b>' + T('▶ Kompyuterni yoqish') + '</b></span></a>'; }
   function vkSahifa(id, orqaga) {
-    document.body.classList.add('vkda'); sahifa('<h1 class="vh">Virtual kompyuter</h1><div id="vk"></div>', 'Virtual kompyuter');
+    document.body.classList.add('vkda'); sahifa('<h1 class="vh">' + T('Virtual kompyuter') + '</h1><div id="vk"></div>', T('Virtual kompyuter'));
     VK.och(document.getElementById('vk'), { profil: DB.joriy, vazifa: P.vk[id] ? id : null, natija: function (v) { return !!S.amal[P.vk[v]]; }, tugadi: function (v, n) { amalNatija(P.vk[v], n, n); }, chiq: function () { if (document.fullscreenElement) document.exitFullscreen(); location.hash = orqaga; } });
   }
   function labSahifa(l) {
     var q = LABLAR[l], k = kursTop(q[4]), t = LAB.temp; LAB.temp = {};
     document.body.classList.add('keng', 'ishda');
-    sahifa(yolak([['Kurslar', '#/'], [k.nomi, '#/k/' + q[4]], [q[0]]]) + '<header class="mavzu-bosh"><h1>' + q[0] + '</h1></header>' + (t.yol ? '<p><a class="tugma ikkinchi" href="' + t.yol + '">← Darsga qaytish</a></p>' : '') + '<div id="lab"></div>', q[0]);
+    sahifa(yolak([[T('Kurslar'), '#/'], [kNomi(k), '#/k/' + q[4]], [T(q[0])]]) + '<header class="mavzu-bosh"><h1>' + T(q[0]) + '</h1></header>' + (t.yol ? '<p><a class="tugma ikkinchi" href="' + t.yol + '">← Darsga qaytish</a></p>' : '') + '<div id="lab"></div>', T(q[0]));
     LAB[q[2]](document.getElementById('lab'), t.kod);
   }
 
@@ -176,29 +224,30 @@
     var k = kursTop(kid);
     if (!k) return topilmadi();
     var m = mazmun(kid), x = kursHisob(kid);
-    var h = yolak([['Kurslar', '#/'], [k.nomi]]) + '<header class="kurs-bosh">' + belgi(k) + '<div><h1>' + esc(k.nomi) + '</h1><p>' + esc(k.tavsif) + '</p></div></header>';
+    var h = yolak([[T('Kurslar'), '#/'], [kNomi(k)]]) + '<header class="kurs-bosh">' + belgi(k) + '<div><h1>' + esc(kNomi(k)) + '</h1><p>' + esc(kTavsif(k)) + '</p></div></header>';
     if (!m || !x.tayyor) {
-      h += '<div class="tez-blok"><strong>Bu kurs tayyorlanmoqda.</strong><p>Darslar tez orada qo‘shiladi. Hozircha boshqa kurslarni o‘qib turing.</p><a class="tugma" href="#/">Kurslarga qaytish</a></div>';
-      return sahifa(h, k.nomi);
+      h += '<div class="tez-blok"><strong>' + T('Bu kurs tayyorlanmoqda.') + '</strong><p>' + T('Darslar tez orada qo‘shiladi. Hozircha boshqa kurslarni o‘qib turing.') + '</p><a class="tugma" href="#/">' + T('Kurslarga qaytish') + '</a></div>';
+      return sahifa(h, kNomi(k));
     }
-    h += '<div class="statistika"><div><b>' + x.tayyor + '</b><span>mavzu</span></div><div><b>' + x.amaliyot + ' / ' + x.savol + '</b><span>amaliyot / savol</span></div><div><b>' + foiz(x.tugadi, x.tayyor) + '%</b><span>bajarildi</span></div></div>';
+    h += '<div class="statistika"><div><b>' + x.tayyor + '</b><span>' + T('mavzu') + '</span></div><div><b>' + x.amaliyot + ' / ' + x.savol + '</b><span>' + T('amaliyot / savol') + '</span></div><div><b>' + foiz(x.tugadi, x.tayyor) + '%</b><span>' + T('bajarildi') + '</span></div></div>';
     var ish = amaliylar(kid, ['oyin']).concat(amaliylar(kid, ['pykod', 'kod', 'logo', 'yozish', 'vk']));
     Object.keys(LABLAR).forEach(function (l) { if (LABLAR[l][4] === kid) ish.unshift(labKarta(l)); });
     if (kid === 'kompyuter-savodxonligi') h += vkKarta();
-    if (ish.length) h += '<section class="ishlar" id="ishlar"><h2>Amaliy ishlar</h2><div class="ish-royxat">' + ish.map(function (z, i) { return i < 6 ? z : z.replace('class="ish-karta', 'hidden class="ish-karta'); }).join('') + '</div>' + (ish.length > 6 ? '<button type="button" class="tugma ikkinchi" id="ishYana">Hammasini ko‘rsatish (' + ish.length + ')</button>' : '') + '</section>';
+    if (ish.length) h += '<section class="ishlar" id="ishlar"><h2>' + T('Amaliy ishlar') + '</h2><div class="ish-royxat">' + ish.map(function (z, i) { return i < 6 ? z : z.replace('class="ish-karta', 'hidden class="ish-karta'); }).join('') + '</div>' + (ish.length > 6 ? '<button type="button" class="tugma ikkinchi" id="ishYana">' + T('Hammasini ko‘rsatish ({0})', ish.length) + '</button>' : '') + '</section>';
     h += QULF.karta();
-    var n = 0;
+    var n = 0, bn = 0;
     m.bolimlar.forEach(function (b) {
-      h += '<section class="bolim"><h2>' + esc(b.nomi) + '</h2><ol class="mavzu-royxat">';
+      bn++;
+      h += '<section class="bolim"><span class="bolim-raqam">' + T('{0}-bob', bn) + '</span><h2>' + esc(b.nomi) + '</h2><ol class="mavzu-royxat">';
       b.mavzular.forEach(function (t) {
         n++;
         var tug = mavzuTugadi(kid, t), ty = tayyor(t);
         h += '<li><a class="' + (tug ? 'tugagan' : '') + (ty ? '' : ' tez') + '" href="#/m/' + kid + '/' + t.id + '"><span class="raqam">' + n + '</span><span class="mn">' + esc(t.nomi) +
-          (ty ? '<small>' + amalSoni(t) + ' ta amaliyot</small>' : t.yopiq ? '<small>🔒 To‘liq platformada</small>' : '<small>Tez kunda</small>') + '</span>' + (tug ? '<span class="belgi-ok" aria-label="Bajarildi">✓</span>' : '') + '</a></li>';
+          (ty ? '<small>' + T('{0} ta amaliyot', amalSoni(t)) + '</small>' : t.yopiq ? '<small>' + T('🔒 To‘liq platformada') + '</small>' : '<small>' + T('Tez kunda') + '</small>') + '</span>' + (tug ? '<span class="belgi-ok" aria-label="' + T('Bajarildi') + '">✓</span>' : '<span class="mn-strelka" aria-hidden="true">›</span>') + '</a></li>';
       });
       h += '</ol></section>';
     });
-    sahifa(h, k.nomi);
+    sahifa(h, kNomi(k));
     var yana = document.getElementById('ishYana');
     if (yana) yana.addEventListener('click', function () { Array.prototype.forEach.call(document.querySelectorAll('.ish-karta[hidden]'), function (e) { e.hidden = false; }); yana.remove(); });
   }
@@ -209,27 +258,29 @@
     var k = kursTop(kid), x = mavzuTop(kid, mid);
     if (!k || !x) return topilmadi();
     var t = x.t, kalit = kid + '/' + mid;
-    var h = yolak([['Kurslar', '#/'], [k.nomi, '#/k/' + kid], [x.raqam + '-mavzu']]);
+    if (S !== BOSH && (tayyor(t) || t.yopiq) && S.oxirgiMavzu !== kalit) { S.oxirgiMavzu = kalit; saqla(); }
+    var h = yolak([[T('Kurslar'), '#/'], [kNomi(k), '#/k/' + kid], [T('{0}-mavzu', x.raqam)]]);
     h += '<header class="mavzu-bosh"><span class="bolim-nomi">' + esc(x.bolim.nomi) + '</span><h1>' + x.raqam + '. ' + esc(t.nomi) + '</h1>' + (t.qisqa ? '<p>' + esc(t.qisqa) + '</p>' : '') + '</header>';
     var ishl = (t.amaliyotlar || []).filter(function (a) { return AMALIY[a.tur]; });
-    if ((tayyor(t) || t.yopiq) && ishl.length) h += '<section class="ishlar" aria-label="Amaliy ish"><div class="ish-royxat">' + ishl.map(function (a) { return amaliyKarta(kid, t, a); }).join('') + '</div></section>';
+    if (tayyor(t)) h += '<ol class="yol-chizgi" aria-label="' + T('Mavzu tartibi') + '"><li class="faol"><b>1</b>' + T('Dars') + '</li><li><b>2</b>' + T('Amaliyot') + '</li></ol>';
+    if (t.yopiq && ishl.length) h += '<section class="ishlar" aria-label="Amaliy ish"><div class="ish-royxat">' + ishl.map(function (a) { return amaliyKarta(kid, t, a); }).join('') + '</div></section>';
     if (t.yopiq) return sahifa(h + QULF.blok(), t.nomi);
     if (!tayyor(t)) {
-      h += '<div class="tez-blok"><strong>Bu mavzu tez orada qo‘shiladi.</strong><a class="tugma" href="#/k/' + kid + '">Mavzular ro‘yxatiga qaytish</a></div>';
+      h += '<div class="tez-blok"><strong>' + T('Bu mavzu tez orada qo‘shiladi.') + '</strong><a class="tugma" href="#/k/' + kid + '">' + T('Mavzular ro‘yxatiga qaytish') + '</a></div>';
       return sahifa(h, t.nomi);
     }
-    h += '<section class="dars" aria-label="Dars"><div class="qadam-bosh"><span id="qadamSon"></span><div class="nuqtalar" id="nuqtalar"></div><button class="havola-tugma" id="hammasi" type="button">Hammasini bir sahifada</button></div><div id="qadam"></div>' +
-      '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="oldingi" type="button">← Oldingi</button><button class="tugma" id="keyingi" type="button">Keyingi →</button></div></section>';
-    h += '<section class="amaliyotlar" id="amaliyotlar"><h2>Amaliyotlar</h2><div class="amal-royxat">';
-    (t.amaliyotlar || []).forEach(function (a) {
-      var n = S.amal[kalit + '/' + a.id];
-      h += '<a class="amal-karta" href="#/a/' + kid + '/' + mid + '/' + a.id + '"><span class="amal-tur">' + turNomi(a.tur) + '</span><strong>' + esc(a.nomi) + '</strong>' +
-        (n ? '<span class="amal-natija">' + yulduzHtml(yulduz(n.eng, n.jami)) + ' ' + n.eng + ' / ' + n.jami + '</span>' : '<span class="amal-natija yangi">Hali bajarilmagan</span>') + '</a>';
+    h += '<section class="dars" aria-label="' + T('Dars') + '"><div class="qadam-bosh"><span id="qadamSon"></span><div class="nuqtalar" id="nuqtalar"></div><button class="havola-tugma" id="hammasi" type="button">' + T('Hammasini bir sahifada') + '</button></div><div id="qadam"></div>' +
+      '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="oldingi" type="button">' + T('← Oldingi') + '</button><button class="tugma" id="keyingi" type="button">' + T('Keyingi →') + '</button></div></section>';
+    h += '<section class="amaliyotlar' + (S.dars[kalit] ? ' ochildi' : '') + '" id="amaliyotlar"><h2>' + T('Amaliyotlar') + '</h2><p class="amal-izoh">' + (S.dars[kalit] ? T('Dars o‘qilgan ✓') + ' ' : '') + T('Darsni o‘qib bo‘lgach, bilimingizni shu amaliyotlarda mustahkamlang.') + '</p><div class="amal-royxat">';
+    (t.amaliyotlar || []).forEach(function (a, ai) {
+      var n = S.amal[kalit + '/' + a.id], sn = amalHajm(a);
+      h += '<a class="amal-karta" data-tur="' + esc(turRang(a.tur)) + '" href="#/a/' + kid + '/' + mid + '/' + a.id + '"><span class="amal-tile" aria-hidden="true">' + turBelgi(a.tur) + '</span><span class="amal-ich"><span class="amal-tepa"><strong>' + esc(a.nomi) + '</strong><span class="amal-nishon">' + T('{0}-amaliyot', ai + 1) + '</span></span><span class="amal-tur">' + turNomi(a.tur) + '</span>' +
+        '<span class="amal-past">' + (n ? '<span class="amal-natija">' + yulduzHtml(yulduz(n.eng, n.jami)) + ' ' + n.eng + ' / ' + n.jami + '</span>' : '<span class="amal-natija yangi">' + (sn ? T('{0} ta savol', sn) : T('Hali bajarilmagan')) + '</span>') + '<span class="amal-och">' + T('Ochish') + '</span></span></span></a>';
     });
     h += '</div></section>';
     var l = mavzular(kid), ix = x.raqam - 1, keyin = null;
     for (var i = ix + 1; i < l.length; i++) if (tayyor(l[i].t) || l[i].t.yopiq) { keyin = l[i]; break; }
-    h += '<nav class="mavzu-oxir">' + (keyin ? '<a class="tugma ikkinchi" href="#/m/' + kid + '/' + keyin.t.id + '">Keyingi mavzu: ' + esc(keyin.t.nomi) + ' →</a>' : '<a class="tugma ikkinchi" href="#/k/' + kid + '">Kurs mavzulariga qaytish</a>') + '</nav>';
+    h += '<nav class="mavzu-oxir">' + (keyin ? '<a class="tugma ikkinchi" href="#/m/' + kid + '/' + keyin.t.id + '">' + T('Keyingi mavzu: {0} →', esc(keyin.t.nomi)) + '</a>' : '<a class="tugma ikkinchi" href="#/k/' + kid + '">' + T('Kurs mavzulariga qaytish') + '</a>') + '</nav>';
     sahifa(h, t.nomi);
 
     var d = t.dars, i0 = qadamXotira[kalit] || 0, joriy = Math.min(i0, d.length - 1), hammasi = false;
@@ -240,12 +291,12 @@
     function tekshirHtml(q, j) {
       if (!q.t) return '';
       var bor = S.tekshir[kalit + '#' + j];
-      return '<div class="tekshir" data-q="' + j + '"><b class="tk-sarlavha">Tekshirib ko‘ring</b><p class="tk-savol">' + q.t.s + '</p><div class="variantlar' + (q.t.v.length === 2 ? ' ikki' : '') + '">' +
+      return '<div class="tekshir" data-q="' + j + '"><b class="tk-sarlavha">' + T('Tekshirib ko‘ring') + '</b><p class="tk-savol">' + q.t.s + '</p><div class="variantlar' + (q.t.v.length === 2 ? ' ikki' : '') + '">' +
         tart[j].map(function (i, k) { return '<button type="button" class="variant kichik" data-i="' + i + '"><span class="harf">' + 'ABCD'[k] + '</span><span>' + q.t.v[i] + '</span></button>'; }).join('') +
-        '</div><div class="tk-izoh" aria-live="polite">' + (bor !== undefined && javoblandi[j] === undefined ? '<span class="eslatma">Bu savolga avval javob bergansiz.</span>' : '') + '</div></div>';
+        '</div><div class="tk-izoh" aria-live="polite">' + (bor !== undefined && javoblandi[j] === undefined ? '<span class="eslatma">' + T('Bu savolga avval javob bergansiz.') + '</span>' : '') + '</div></div>';
     }
     function qadamHtml(q, j) {
-      return '<article class="qadam-karta"><h2>' + esc(q.s) + '</h2><div class="qm">' + q.m + '</div>' + (q.r ? '<figure class="rasm">' + q.r + '</figure>' : '') + (q.q ? '<aside class="qoida"><b>Qoida</b><div>' + q.q + '</div></aside>' : '') + tekshirHtml(q, j) + '</article>';
+      return '<article class="qadam-karta"><h2>' + esc(q.s) + '</h2><div class="qm">' + q.m + '</div>' + (q.r ? '<figure class="rasm">' + q.r + '</figure>' : '') + (q.q ? '<aside class="qoida"><b>' + T('Qoida') + '</b><div>' + q.q + '</div></aside>' : '') + tekshirHtml(q, j) + '</article>';
     }
     function tekshirUla() {
       LAB.darsUla(qEl, kid, '#/m/' + kid + '/' + mid);
@@ -257,7 +308,7 @@
             var tan = +b.getAttribute('data-i'), k = kalit + '#' + j;
             if (tan !== q.j) {
               b.classList.add('xato'); b.disabled = true; javoblandi[j] = -1;
-              box.querySelector('.tk-izoh').innerHTML = '<div class="izoh yoq"><b>Unday emas.</b> Yana bir bor o‘ylab ko‘ring.</div>';
+              box.querySelector('.tk-izoh').innerHTML = '<div class="izoh yoq"><b>' + T('Unday emas.') + '</b> ' + T('Yana bir bor o‘ylab ko‘ring.') + '</div>';
               if (S.tekshir[k] === undefined) { S.tekshir[k] = false; saqla(); }
               return;
             }
@@ -272,27 +323,27 @@
     function belgila(box, tug, q, tan) {
       Array.prototype.forEach.call(tug, function (bb) { bb.disabled = true; if (+bb.getAttribute('data-i') === q.j) bb.classList.add('togri'); });
       void tan;
-      box.querySelector('.tk-izoh').innerHTML = '<div class="izoh ok"><b>To‘g‘ri!</b> ' + (q.i || '') + '</div>';
+      box.querySelector('.tk-izoh').innerHTML = '<div class="izoh ok"><b>' + T('To‘g‘ri!') + '</b> ' + (q.i || '') + '</div>';
     }
     function ochiq() { return !d[joriy].t || javoblandi[joriy] !== undefined && javoblandi[joriy] !== -1; }
     function yangilaTugma() {
       if (hammasi) return;
       kei.disabled = !ochiq();
-      kei.title = kei.disabled ? 'Avval savolga javob bering' : '';
+      kei.title = kei.disabled ? T('Avval savolga javob bering') : '';
     }
     function chiz() {
       qadamXotira[kalit] = joriy;
       if (hammasi) {
         qEl.innerHTML = d.map(qadamHtml).join('');
-        son.textContent = d.length + ' ta qadam'; nq.innerHTML = '';
-        old.hidden = true; kei.disabled = false; kei.textContent = S.dars[kalit] ? 'Dars o‘qilgan ✓' : 'Darsni tugatdim ✓';
+        son.textContent = T('{0} ta qadam', d.length); nq.innerHTML = '';
+        old.hidden = true; kei.disabled = false; kei.textContent = T('Amaliyotga o‘tish →');
         tekshirUla(); return;
       }
       qEl.innerHTML = qadamHtml(d[joriy], joriy);
       son.textContent = (joriy + 1) + ' / ' + d.length;
       nq.innerHTML = d.map(function (_, j) { return '<i class="' + (j === joriy ? 'faol' : j < joriy ? 'otgan' : '') + '"></i>'; }).join('');
       old.hidden = joriy === 0;
-      kei.textContent = joriy < d.length - 1 ? 'Keyingi →' : (S.dars[kalit] ? 'Dars o‘qilgan ✓' : 'Darsni tugatdim ✓');
+      kei.textContent = joriy < d.length - 1 ? T('Keyingi →') : T('Amaliyotga o‘tish →');
       tekshirUla(); yangilaTugma();
     }
     old.addEventListener('click', function () { if (joriy > 0) { joriy--; chiz(); qEl.scrollIntoView({ block: 'nearest' }); } });
@@ -301,24 +352,38 @@
       if (!hammasi && joriy < d.length - 1) { joriy++; chiz(); qEl.scrollIntoView({ block: 'nearest' }); return; }
       if (!S.dars[kalit]) { S.dars[kalit] = true; xpQosh(20); saqla(); }
       chiz();
-      var a = document.getElementById('amaliyotlar');
-      a.classList.add('urgu'); a.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var a = document.getElementById('amaliyotlar'), yc = ilova.querySelectorAll('.yol-chizgi li');
+      if (yc.length) { yc[0].className = 'otgan'; yc[1].className = 'faol'; }
+      a.classList.add('urgu', 'ochildi'); a.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    ham.addEventListener('click', function () { hammasi = !hammasi; ham.textContent = hammasi ? 'Bittadan ko‘rsatish' : 'Hammasini bir sahifada'; chiz(); });
+    ham.addEventListener('click', function () { hammasi = !hammasi; ham.textContent = hammasi ? T('Bittadan ko‘rsatish') : T('Hammasini bir sahifada'); chiz(); });
     chiz();
   }
-  function turNomi(t) { return { test: 'Test', tf: 'To‘g‘ri yoki noto‘g‘ri', moslash: 'Moslashtirish', oyin: 'O‘yin', logo: 'Amaliy: LOGO', javob: 'Javobni yozing', kod: 'Amaliy: kod yozish', pykod: 'Amaliy: Python dasturi', yozish: 'Amaliy: tez yozish', rasm: 'Rasmli savollar', saralash: 'Saralash', tartib: 'Tartiblash', sichqon: 'Sichqoncha mashqi', tugma: 'Klaviatura mashqi', yol: 'Robot yo‘li', xotira: 'Xotira o‘yini', vk: 'Virtual kompyuter' }[t] || 'Amaliyot'; }
+  function turNomi(t) { return T({ test: 'Test', tf: 'To‘g‘ri yoki noto‘g‘ri', moslash: 'Moslashtirish', oyin: 'O‘yin', logo: 'Amaliy: LOGO', javob: 'Javobni yozing', kod: 'Amaliy: kod yozish', pykod: 'Amaliy: Python dasturi', yozish: 'Amaliy: tez yozish', rasm: 'Rasmli savollar', saralash: 'Saralash', tartib: 'Tartiblash', sichqon: 'Sichqoncha mashqi', tugma: 'Klaviatura mashqi', yol: 'Robot yo‘li', xotira: 'Xotira o‘yini', vk: 'Virtual kompyuter' }[t] || 'Amaliyot'); }
+
+  /* Amaliyot kartasi: rangli plitka va belgi (tur bo‘yicha) */
+  function turRang(t) { return { test: 'kok', tf: 'sariq', moslash: 'binafsha', oyin: 'yashil', saralash: 'yashil', rasm: 'pushti', tartib: 'binafsha', javob: 'kok', logo: 'sariq', kod: 'qizil', pykod: 'kok', yozish: 'kulrang', vk: 'yashil', sichqon: 'pushti', tugma: 'kulrang', yol: 'sariq', xotira: 'binafsha' }[t] || 'kok'; }
+  function turBelgi(t) {
+    var d = { test: '<path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="4"/>', tf: '<path d="M5 12l3 3 5-6"/><path d="M15 9l5 5M20 9l-5 5"/>', moslash: '<circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="18" cy="17" r="2"/><path d="M8 7l8 10M8 17l8-10"/>',
+      oyin: '<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10v5M5.5 12.5h5M15.5 11.5h.01M17.5 13.5h.01"/>', saralash: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+      rasm: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>', tartib: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', javob: '<path d="M4 20h4l10-10-4-4L4 16v4zM13 7l4 4"/>',
+      logo: '<path d="M12 3l8 15H4z"/>', kod: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>', pykod: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>', yozish: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+      vk: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', sichqon: '<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/>', tugma: '<rect x="4" y="6" width="16" height="12" rx="3"/><path d="M8 12h8"/>', yol: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/>',
+      xotira: '<rect x="3" y="4" width="8" height="11" rx="2"/><rect x="13" y="9" width="8" height="11" rx="2"/>' };
+    return '<svg viewBox="0 0 24 24">' + (d[t] || d.test) + '</svg>';
+  }
+  function amalHajm(a) { var l = a.savollar || a.juftlar || a.narsalar || a.vazifalar || a.matnlar; return l ? l.length : 0; }
 
   /* ---------- Amaliyot sahifasi ---------- */
   function amaliyotSahifa(kid, mid, aid) {
     var k = kursTop(kid), x = mavzuTop(kid, mid);
     if (!k || !x || !(tayyor(x.t) || x.t.yopiq)) return topilmadi();
     var a = null; (x.t.amaliyotlar || []).forEach(function (y) { if (y.id === aid) a = y; });
-    if (!a && !QULF.ochiq) return sahifa(yolak([['Kurslar', '#/'], [k.nomi, '#/k/' + kid], [x.t.nomi]]) + '<h1>' + esc(x.t.nomi) + '</h1>' + QULF.blok(), x.t.nomi);
+    if (!a && !QULF.ochiq) return sahifa(yolak([[T('Kurslar'), '#/'], [kNomi(k), '#/k/' + kid], [x.t.nomi]]) + '<h1>' + esc(x.t.nomi) + '</h1>' + QULF.blok(), x.t.nomi);
     if (!a) return topilmadi();
     var kalit = kid + '/' + mid + '/' + aid;
     if (a.tur === 'vk') return vkSahifa(a.vazifa, '#/m/' + kid + '/' + mid);
-    var h = yolak([['Kurslar', '#/'], [k.nomi, '#/k/' + kid], [x.t.nomi, '#/m/' + kid + '/' + mid], [a.nomi]]);
+    var h = yolak([[T('Kurslar'), '#/'], [kNomi(k), '#/k/' + kid], [x.t.nomi, '#/m/' + kid + '/' + mid], [a.nomi]]);
     h += '<header class="mavzu-bosh"><span class="bolim-nomi">' + turNomi(a.tur) + '</span><h1>' + esc(a.nomi) + '</h1>' + (a.izoh ? '<p>' + esc(a.izoh) + '</p>' : '') + '</header><div id="amal"></div>';
     sahifa(h, a.nomi);
     var joy = document.getElementById('amal');
@@ -337,15 +402,15 @@
 
   function natijaOyna(joy, ball, jami, kalit, orqaga, qaytaFn, qoshimcha) {
     var f = foiz(ball, jami);
-    var gap = f === 100 ? 'Ajoyib! Hammasi to‘g‘ri.' : f >= 80 ? 'Juda yaxshi natija!' : f >= 50 ? 'Yaxshi. Darsni yana bir ko‘zdan kechirib, qayta urinib ko‘ring.' : 'Darsni qaytadan o‘qib, yana urinib ko‘ring. Albatta chiqadi!';
-    joy.innerHTML = '<div class="natija"><div class="doira" style="--f:' + f + '"><span>' + ball + '/' + jami + '</span></div>' + yulduzHtml(yulduz(ball, jami)) + '<h2>' + gap + '</h2><p>Eng yaxshi natija: ' + S.amal[kalit].eng + ' / ' + jami + '</p>' + (qoshimcha || '') +
-      '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="qayta" type="button">Qayta urinish</button><a class="tugma" href="' + orqaga + '">Mavzuga qaytish</a></div></div>';
+    var gap = T(f === 100 ? 'Ajoyib! Hammasi to‘g‘ri.' : f >= 80 ? 'Juda yaxshi natija!' : f >= 50 ? 'Yaxshi. Darsni yana bir ko‘zdan kechirib, qayta urinib ko‘ring.' : 'Darsni qaytadan o‘qib, yana urinib ko‘ring. Albatta chiqadi!');
+    joy.innerHTML = '<div class="natija"><div class="doira" style="--f:' + f + '"><span>' + ball + '/' + jami + '</span></div>' + yulduzHtml(yulduz(ball, jami)) + '<h2>' + gap + '</h2><p>' + T('Eng yaxshi natija: {0} / {1}', S.amal[kalit].eng, jami) + '</p>' + (qoshimcha || '') +
+      '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="qayta" type="button">' + T('Qayta urinish') + '</button><a class="tugma" href="' + orqaga + '">' + T('Mavzuga qaytish') + '</a></div></div>';
     document.getElementById('qayta').addEventListener('click', qaytaFn);
   }
 
   function testIshla(joy, a, kalit, orqaga) {
     var sav = a.tur === 'saralash' ? a.narsalar.map(function (q) { return { s: (a.savol ? '<small class="sr-savol">' + a.savol + '</small>' : '') + q[0], v: a.guruhlar, j: q[1], i: q[2] }; }) : a.savollar.map(function (q) {
-      if (a.tur === 'tf') return { s: q.s, v: ['To‘g‘ri', 'Noto‘g‘ri'], j: q.j ? 0 : 1, i: q.i };
+      if (a.tur === 'tf') return { s: q.s, v: [T('To‘g‘ri'), T('Noto‘g‘ri')], j: q.j ? 0 : 1, i: q.i };
       var tartib = aralash(q.v.map(function (_, i) { return i; }));
       return { s: q.s, v: tartib.map(function (i) { return q.v[i]; }), j: tartib.indexOf(q.j), i: q.i, kod: q.kod };
     });
@@ -353,7 +418,7 @@
     var n = 0, togri = 0, xatolar = [];
     function savol() {
       var q = sav[n];
-      joy.innerHTML = '<div class="test"><div class="test-bosh"><span>' + (n + 1) + '-savol / ' + sav.length + '</span><span class="chiziq"><i style="width:' + foiz(n, sav.length) + '%"></i></span><span>✓ ' + togri + '</span></div>' +
+      joy.innerHTML = '<div class="test"><div class="test-bosh"><span>' + T('{0}-savol / {1}', n + 1, sav.length) + '</span><span class="chiziq"><i style="width:' + foiz(n, sav.length) + '%"></i></span><span>✓ ' + togri + '</span></div>' +
         '<h2 class="savol">' + q.s + '</h2>' + (q.kod ? '<pre class="kod">' + esc(q.kod) + '</pre>' : '') + '<div class="variantlar' + (a.tur === 'tf' ? ' ikki' : a.tur === 'rasm' ? ' rasmli' : a.tur === 'saralash' ? ' guruhli' : '') + '">' +
         q.v.map(function (v, i) { return '<button type="button" class="variant" data-i="' + i + '"><span class="harf">' + (a.tur === 'tf' ? (i ? '✗' : '✓') : 'ABCD'[i]) + '</span><span>' + v + '</span></button>'; }).join('') +
         '</div><div id="izoh" aria-live="polite"></div></div>';
@@ -363,8 +428,8 @@
           var tan = +b.getAttribute('data-i'), ok = tan === q.j;
           if (ok) togri++; else xatolar.push(q);
           Array.prototype.forEach.call(tugmalar, function (bb, i) { bb.disabled = true; if (i === q.j) bb.classList.add('togri'); else if (i === tan) bb.classList.add('xato'); });
-          document.getElementById('izoh').innerHTML = '<div class="izoh ' + (ok ? 'ok' : 'yoq') + '"><b>' + (ok ? 'To‘g‘ri!' : 'Noto‘g‘ri.') + '</b> ' + (q.i || '') + '</div>' +
-            '<button class="tugma" id="davom" type="button">' + (n < sav.length - 1 ? 'Keyingi savol →' : 'Natijani ko‘rish') + '</button>';
+          document.getElementById('izoh').innerHTML = '<div class="izoh ' + (ok ? 'ok' : 'yoq') + '"><b>' + (ok ? T('To‘g‘ri!') : T('Noto‘g‘ri.')) + '</b> ' + (q.i || '') + '</div>' +
+            '<button class="tugma" id="davom" type="button">' + (n < sav.length - 1 ? T('Keyingi savol →') : T('Natijani ko‘rish')) + '</button>';
           var dv = document.getElementById('davom'); dv.focus();
           dv.addEventListener('click', function () { n++; if (n < sav.length) savol(); else tugat(); });
         });
@@ -372,7 +437,7 @@
     }
     function tugat() {
       amalNatija(kalit, togri, sav.length);
-      var qo = xatolar.length ? '<details class="xatolar"><summary>Xato qilingan savollar (' + xatolar.length + ')</summary><ol>' + xatolar.map(function (q) { return '<li><p>' + q.s + '</p>' + (q.kod ? '<pre class="kod">' + esc(q.kod) + '</pre>' : '') + '<p class="togri-javob">To‘g‘ri javob: <b>' + q.v[q.j] + '</b></p>' + (q.i ? '<p>' + q.i + '</p>' : '') + '</li>'; }).join('') + '</ol></details>' : '';
+      var qo = xatolar.length ? '<details class="xatolar"><summary>' + T('Xato qilingan savollar ({0})', xatolar.length) + '</summary><ol>' + xatolar.map(function (q) { return '<li><p>' + q.s + '</p>' + (q.kod ? '<pre class="kod">' + esc(q.kod) + '</pre>' : '') + '<p class="togri-javob">' + T('To‘g‘ri javob:') + ' <b>' + q.v[q.j] + '</b></p>' + (q.i ? '<p>' + q.i + '</p>' : '') + '</li>'; }).join('') + '</ol></details>' : '';
       natijaOyna(joy, togri, sav.length, kalit, orqaga, function () { testIshla(joy, a, kalit, orqaga); }, qo);
     }
     savol();
@@ -380,11 +445,11 @@
 
   function moslashIshla(joy, a, kalit, orqaga) {
     var juft = aralash(a.juftlar), onglar = aralash(a.juftlar.map(function (j) { return j[1]; }).filter(function (v, i, arr) { return arr.indexOf(v) === i; }));
-    var h = '<div class="moslash"><p class="yoriq">' + esc(a.yoriq || 'Har bir qatorga mos javobni tanlang.') + '</p><ol>';
+    var h = '<div class="moslash"><p class="yoriq">' + esc(a.yoriq || T('Har bir qatorga mos javobni tanlang.')) + '</p><ol>';
     juft.forEach(function (j, i) {
-      h += '<li><label for="m' + i + '">' + j[0] + '</label><select id="m' + i + '"><option value="">— tanlang —</option>' + onglar.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select><span class="m-belgi" id="b' + i + '"></span></li>';
+      h += '<li><label for="m' + i + '">' + j[0] + '</label><select id="m' + i + '"><option value="">' + T('— tanlang —') + '</option>' + onglar.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select><span class="m-belgi" id="b' + i + '"></span></li>';
     });
-    h += '</ol><button class="tugma" id="tekshir" type="button">Tekshirish</button><div id="mnat" aria-live="polite"></div></div>';
+    h += '</ol><button class="tugma" id="tekshir" type="button">' + T('Tekshirish') + '</button><div id="mnat" aria-live="polite"></div></div>';
     joy.innerHTML = h;
     document.getElementById('tekshir').addEventListener('click', function () {
       var t = 0, bosh = 0;
@@ -395,12 +460,12 @@
         if (v === j[1]) { t++; li.classList.add('ok'); document.getElementById('b' + i).textContent = '✓'; }
         else { li.classList.add('yoq'); document.getElementById('b' + i).textContent = '✗ ' + j[1]; }
       });
-      if (bosh === juft.length) { juft.forEach(function (_, i) { document.getElementById('m' + i).parentNode.classList.remove('ok', 'yoq'); document.getElementById('b' + i).textContent = ''; }); document.getElementById('mnat').innerHTML = '<p class="izoh yoq">Avval javoblarni tanlang.</p>'; return; }
+      if (bosh === juft.length) { juft.forEach(function (_, i) { document.getElementById('m' + i).parentNode.classList.remove('ok', 'yoq'); document.getElementById('b' + i).textContent = ''; }); document.getElementById('mnat').innerHTML = '<p class="izoh yoq">' + T('Avval javoblarni tanlang.') + '</p>'; return; }
       amalNatija(kalit, t, juft.length);
       Array.prototype.forEach.call(joy.querySelectorAll('select'), function (s) { s.disabled = true; });
       var tk = document.getElementById('tekshir'); tk.remove();
-      document.getElementById('mnat').innerHTML = '<div class="izoh ' + (t === juft.length ? 'ok' : 'yoq') + '"><b>' + t + ' / ' + juft.length + ' to‘g‘ri.</b> Eng yaxshi natija: ' + S.amal[kalit].eng + ' / ' + juft.length + '</div>' +
-        '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="qayta" type="button">Qayta urinish</button><a class="tugma" href="' + orqaga + '">Mavzuga qaytish</a></div>';
+      document.getElementById('mnat').innerHTML = '<div class="izoh ' + (t === juft.length ? 'ok' : 'yoq') + '"><b>' + T('{0} / {1} to‘g‘ri.', t, juft.length) + '</b> ' + T('Eng yaxshi natija: {0} / {1}', S.amal[kalit].eng, juft.length) + '</div>' +
+        '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="qayta" type="button">' + T('Qayta urinish') + '</button><a class="tugma" href="' + orqaga + '">' + T('Mavzuga qaytish') + '</a></div>';
       document.getElementById('qayta').addEventListener('click', function () { moslashIshla(joy, a, kalit, orqaga); });
     });
   }
@@ -411,8 +476,8 @@
     var n = 0, yechildi = 0;
     function korsat() {
       if (n >= royxat.length) { amalNatija(kalit, yechildi, royxat.length); return natijaOyna(joy, yechildi, royxat.length, kalit, orqaga, function () { vazifalar(joy, a, kalit, orqaga, royxat, chizFn); }); }
-      joy.innerHTML = '<div class="test"><div class="test-bosh"><span>' + (n + 1) + '-vazifa / ' + royxat.length + '</span><span class="chiziq"><i style="width:' + foiz(n, royxat.length) + '%"></i></span><span>✓ ' + yechildi + '</span></div><div id="vz"></div>' +
-        '<div class="qadam-tugmalar"><button type="button" class="tugma ikkinchi" id="otkaz">O‘tkazib yuborish</button><button type="button" class="tugma" id="vzKeyingi" hidden>' + (n < royxat.length - 1 ? 'Keyingi vazifa →' : 'Natijani ko‘rish') + '</button></div></div>';
+      joy.innerHTML = '<div class="test"><div class="test-bosh"><span>' + T('{0}-vazifa / {1}', n + 1, royxat.length) + '</span><span class="chiziq"><i style="width:' + foiz(n, royxat.length) + '%"></i></span><span>✓ ' + yechildi + '</span></div><div id="vz"></div>' +
+        '<div class="qadam-tugmalar"><button type="button" class="tugma ikkinchi" id="otkaz">' + T('O‘tkazib yuborish') + '</button><button type="button" class="tugma" id="vzKeyingi" hidden>' + (n < royxat.length - 1 ? T('Keyingi vazifa →') : T('Natijani ko‘rish')) + '</button></div></div>';
       var keyingi = document.getElementById('vzKeyingi'), otkaz = document.getElementById('otkaz'), bajarildi = false;
       function davom() { n++; korsat(); }
       keyingi.addEventListener('click', davom);
@@ -703,8 +768,8 @@
     var n = S.amal[kalit];
     document.body.classList.add('keng', 'oyinda');
     joy.innerHTML = '<div class="oyin"><iframe src="' + esc(a.url) + '" title="' + esc(a.nomi) + '" allow="fullscreen"></iframe>' +
-      '<div class="oyin-past"><span id="oyinHolat">' + (n ? 'Eng yaxshi natija: ' + n.eng + ' / ' + n.jami : 'O‘yinni oxirigacha o‘ynang — natija o‘zi saqlanadi.') + '</span>' +
-      '<a class="tugma ikkinchi oyin-tol" href="' + esc(a.url) + '" target="_blank" rel="noopener">To‘liq ekranda ochish</a><a class="tugma" href="' + orqaga + '">Mavzuga qaytish</a></div></div>';
+      '<div class="oyin-past"><span id="oyinHolat">' + (n ? T('Eng yaxshi natija: {0} / {1}', n.eng, n.jami) : T('O‘yinni oxirigacha o‘ynang — natija o‘zi saqlanadi.')) + '</span>' +
+      '<a class="tugma ikkinchi oyin-tol" href="' + esc(a.url) + '" target="_blank" rel="noopener">' + T('To‘liq ekranda ochish') + '</a><a class="tugma" href="' + orqaga + '">' + T('Mavzuga qaytish') + '</a></div></div>';
     if (oyinTinglovchi) window.removeEventListener('message', oyinTinglovchi);
     oyinTinglovchi = function (e) {
       var d = e.data;
@@ -714,7 +779,7 @@
       if (e.source ? e.source !== fr.contentWindow : e.origin !== location.origin) return;
       amalNatija(kalit, +d.ball || 0, +d.jami || 0);
       var h = document.getElementById('oyinHolat');
-      if (h) h.textContent = 'Saqlandi! Natija: ' + d.ball + ' / ' + d.jami + (d.xato ? ' (' + d.xato + ' ta xato)' : ' — xatosiz!');
+      if (h) h.textContent = T('Saqlandi! Natija: {0} / {1}', d.ball, d.jami) + (d.xato ? T(' ({0} ta xato)', d.xato) : T(' — xatosiz!'));
     };
     window.addEventListener('message', oyinTinglovchi);
   }
@@ -723,11 +788,11 @@
   var keyinYol = null;
   function kirishSahifa(xabar) {
     var royxat = Object.keys(DB.oq).map(function (id) { var o = DB.oq[id]; return '<button type="button" class="tugma ikkinchi profil-tanla" data-id="' + id + '">' + esc(o.ism) + (o.sinf ? ' · ' + esc(o.sinf) : '') + ' <small>' + (o.xp || 0) + ' XP</small></button>'; }).join('');
-    var h = '<section class="kirish"><h1>' + (xabar || 'Xush kelibsiz!') + '</h1><p>Ismingizni yozing. Natijalaringiz, XP va yulduzlaringiz shu ism bilan saqlanadi.</p>' +
-      '<form id="kirForm" class="kir-forma"><label>Ism va familiya<input id="ism" required maxlength="40" autocomplete="name" placeholder="Masalan: Aliyev Sardor"></label>' +
-      '<label>Sinf<input id="sinf" maxlength="12" placeholder="Masalan: 7-B"></label><button class="tugma" type="submit">Boshlash →</button></form>' +
-      (royxat ? '<h2>Yoki shu qurilmadagi o‘quvchini tanlang</h2><div class="profil-royxat">' + royxat + '</div>' : '') + '</section>';
-    sahifa(h, 'Kirish');
+    var h = '<section class="kirish"><span class="kirish-belgi" aria-hidden="true">👋</span><h1>' + T(xabar || 'Xush kelibsiz!') + '</h1><p>' + T('Ismingizni yozing. Natijalaringiz, XP va yulduzlaringiz shu ism bilan saqlanadi.') + '</p>' +
+      '<form id="kirForm" class="kir-forma"><label>' + T('Ism va familiya') + '<input id="ism" required maxlength="40" autocomplete="name" placeholder="' + T('Masalan: Aliyev Sardor') + '"></label>' +
+      '<label>' + T('Sinf') + '<input id="sinf" maxlength="12" placeholder="' + T('Masalan: 7-B') + '"></label><button class="tugma" type="submit">' + T('Boshlash →') + '</button></form>' +
+      (royxat ? '<h2>' + T('Yoki shu qurilmadagi o‘quvchini tanlang') + '</h2><div class="profil-royxat">' + royxat + '</div>' : '') + '</section>';
+    sahifa(h, T('Kirish'));
     document.getElementById('kirForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var ism = document.getElementById('ism').value.trim().replace(/\s+/g, ' '), sinf = document.getElementById('sinf').value.trim();
@@ -748,11 +813,11 @@
     var bajarildi = 0, mavzuJami = 0, yul = 0;
     P.kurslar.forEach(function (k) { var x = kursHisob(k.id); bajarildi += x.tugadi; mavzuJami += x.tayyor; });
     Object.keys(S.amal).forEach(function (k) { yul += yulduz(S.amal[k].eng, S.amal[k].jami); });
-    var h = yolak([['Kurslar', '#/'], ['Profil']]) + '<header class="mavzu-bosh"><span class="bolim-nomi">' + esc(S.sinf || 'O‘quvchi') + '</span><h1>' + esc(S.ism) + '</h1></header>' +
-      '<div class="statistika"><div><b>' + (S.xp || 0) + '</b><span>XP</span></div><div><b>' + yul + ' ★</b><span>yulduz</span></div><div><b>' + bajarildi + '/' + mavzuJami + '</b><span>mavzu bajarildi</span></div></div>';
+    var h = yolak([[T('Kurslar'), '#/'], [T('Profil')]]) + '<header class="mavzu-bosh"><span class="bolim-nomi">' + esc(S.sinf || T('O‘quvchi')) + '</span><h1>' + esc(S.ism) + '</h1></header>' +
+      '<div class="statistika"><div><b>' + (S.xp || 0) + '</b><span>XP</span></div><div><b>' + yul + ' ★</b><span>' + T('yulduz') + '</span></div><div><b>' + bajarildi + '/' + mavzuJami + '</b><span>' + T('mavzu bajarildi') + '</span></div></div>';
     P.kurslar.forEach(function (k) {
       var x = kursHisob(k.id); if (!x.tayyor) return;
-      h += '<section class="bolim"><h2>' + esc(k.nomi) + ' — ' + x.tugadi + ' / ' + x.tayyor + ' mavzu</h2><span class="chiziq katta"><i style="width:' + foiz(x.tugadi, x.tayyor) + '%"></i></span><ul class="natija-royxat">';
+      h += '<section class="bolim"><h2>' + T('{0} — {1} / {2} mavzu', esc(kNomi(k)), x.tugadi, x.tayyor) + '</h2><span class="chiziq katta"><i style="width:' + foiz(x.tugadi, x.tayyor) + '%"></i></span><ul class="natija-royxat">';
       mavzular(k.id).forEach(function (m) {
         if (!tayyor(m.t)) return;
         var r = (m.t.amaliyotlar || []).map(function (a) { var n = S.amal[k.id + '/' + m.t.id + '/' + a.id]; return n ? n.eng + '/' + n.jami : '—'; }).join(' · ');
@@ -760,7 +825,7 @@
       });
       h += '</ul></section>';
     });
-    h += QULF.profil() + '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="almashtir" type="button">Boshqa o‘quvchi</button><a class="tugma ikkinchi" href="#/oqituvchi">O‘qituvchi uchun natijalar</a></div>';
+    h += QULF.profil() + '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="almashtir" type="button">' + T('Boshqa o‘quvchi') + '</button><a class="tugma ikkinchi" href="#/oqituvchi">' + T('O‘qituvchi uchun natijalar') + '</a></div>';
     sahifa(h, S.ism);
     document.getElementById('almashtir').addEventListener('click', function () { DB.joriy = null; S = BOSH; try { localStorage.setItem(KALIT, JSON.stringify(DB)); } catch (e) {} tepaYangila(); keyinYol = '#/'; kirishSahifa('Kim o‘qiydi?'); });
   }
@@ -769,23 +834,23 @@
   function oqituvchiSahifa() {
     var kurslar = P.kurslar.filter(function (k) { return kursHisob(k.id).tayyor; });
     var ids = Object.keys(DB.oq).sort(function (a, b) { return (DB.oq[b].xp || 0) - (DB.oq[a].xp || 0); });
-    var h = yolak([['Kurslar', '#/'], ['O‘qituvchi uchun']]) + '<header class="mavzu-bosh"><h1>O‘quvchilar natijalari</h1><p>Shu qurilmada o‘qigan barcha o‘quvchilar. Natijalar faqat shu brauzerda saqlanadi.</p></header>';
-    if (!ids.length) { h += '<div class="tez-blok"><p>Hali hech kim o‘qimagan.</p></div>'; return sahifa(h, 'O‘qituvchi uchun'); }
-    h += '<div class="jadval-joy"><table class="jadval"><thead><tr><th>#</th><th>O‘quvchi</th><th>Sinf</th><th>XP</th>' + kurslar.map(function (k) { return '<th>' + esc(k.nomi) + '</th>'; }).join('') + '<th>O‘rtacha natija</th><th>Oxirgi faollik</th><th></th></tr></thead><tbody>';
+    var h = yolak([[T('Kurslar'), '#/'], [T('O‘qituvchi uchun')]]) + '<header class="mavzu-bosh"><h1>' + T('O‘quvchilar natijalari') + '</h1><p>' + T('Shu qurilmada o‘qigan barcha o‘quvchilar. Natijalar faqat shu brauzerda saqlanadi.') + '</p></header>';
+    if (!ids.length) { h += '<div class="tez-blok"><p>' + T('Hali hech kim o‘qimagan.') + '</p></div>'; return sahifa(h, T('O‘qituvchi uchun')); }
+    h += '<div class="jadval-joy"><table class="jadval"><thead><tr><th>#</th><th>' + T('O‘quvchi') + '</th><th>' + T('Sinf') + '</th><th>XP</th>' + kurslar.map(function (k) { return '<th>' + esc(kNomi(k)) + '</th>'; }).join('') + '<th>' + T('O‘rtacha natija') + '</th><th>' + T('Oxirgi faollik') + '</th><th></th></tr></thead><tbody>';
     ids.forEach(function (id, i) {
       var o = DB.oq[id], eski = S; S = o;
       var b = 0, j = 0; Object.keys(o.amal).forEach(function (k) { b += o.amal[k].eng; j += o.amal[k].jami; });
       h += '<tr><td>' + (i + 1) + '</td><td>' + esc(o.ism) + '</td><td>' + esc(o.sinf || '') + '</td><td>' + (o.xp || 0) + '</td>' +
         kurslar.map(function (k) { var x = kursHisob(k.id); return '<td>' + x.tugadi + '/' + x.tayyor + '</td>'; }).join('') +
-        '<td>' + (j ? foiz(b, j) + '%' : '—') + '</td><td>' + (o.oxirgi ? o.oxirgi.slice(0, 16).replace('T', ' ') : '—') + '</td><td><button type="button" class="havola-tugma ochir" data-id="' + id + '">O‘chirish</button></td></tr>';
+        '<td>' + (j ? foiz(b, j) + '%' : '—') + '</td><td>' + (o.oxirgi ? o.oxirgi.slice(0, 16).replace('T', ' ') : '—') + '</td><td><button type="button" class="havola-tugma ochir" data-id="' + id + '">' + T('O‘chirish') + '</button></td></tr>';
       S = eski;
     });
-    h += '</tbody></table></div><div class="qadam-tugmalar"><button class="tugma" id="csv" type="button">Excel uchun yuklab olish (CSV)</button></div>';
-    sahifa(h, 'O‘qituvchi uchun');
+    h += '</tbody></table></div><div class="qadam-tugmalar"><button class="tugma" id="csv" type="button">' + T('Excel uchun yuklab olish (CSV)') + '</button></div>';
+    sahifa(h, T('O‘qituvchi uchun'));
     Array.prototype.forEach.call(ilova.querySelectorAll('.ochir'), function (bt) {
       bt.addEventListener('click', function () {
         var id = bt.getAttribute('data-id');
-        if (!confirm(DB.oq[id].ism + ' natijalari o‘chiriladi. Davom etasizmi?')) return;
+        if (!confirm(T('{0} natijalari o‘chiriladi. Davom etasizmi?', DB.oq[id].ism))) return;
         delete DB.oq[id];
         if (DB.joriy === id) { DB.joriy = null; S = BOSH; }
         try { localStorage.setItem(KALIT, JSON.stringify(DB)); } catch (e) {}
@@ -808,7 +873,7 @@
     });
   }
 
-  function topilmadi() { sahifa('<div class="tez-blok"><h1>Sahifa topilmadi</h1><a class="tugma" href="#/">Bosh sahifaga</a></div>', 'Topilmadi'); }
+  function topilmadi() { sahifa('<div class="tez-blok"><h1>' + T('Sahifa topilmadi') + '</h1><a class="tugma" href="#/">' + T('Bosh sahifaga') + '</a></div>', T('Sahifa topilmadi')); }
 
   /* ---------- Yo‘naltirish ---------- */
   function yonalt() {
@@ -825,11 +890,79 @@
     else if (q[0] === 'a' && q[3]) amaliyotSahifa(q[1], q[2], q[3]);
     else if (q[0] === 'profil' || q[0] === 'natijalar') profilSahifa();
     else if (q[0] === 'oqituvchi') oqituvchiSahifa();
+    else if (q[0] === 'yangiliklar') yangiliklarSahifa();
     else topilmadi();
   }
-  document.querySelectorAll('[data-nomi]').forEach(function (e) { e.textContent = P.nomi; });
-  document.querySelectorAll('[data-muallif]').forEach(function (e) { e.textContent = '© ' + P.muallif; });
-  tepaYangila();
+  /* ---------- Tepa panel: til tanlash va bildirishnomalar ---------- */
+  var OQILGAN = 'platforma-xabar-oqilgan';
+  function oqilgan() { try { return JSON.parse(localStorage.getItem(OQILGAN)) || []; } catch (e) { return []; } }
+  var serverXabar = [];
+  function xabarlar() {
+    return serverXabar.concat(window.XABARLAR || []).filter(function (x) { return x && x.id; })
+      .sort(function (a, b) { return String(b.sana || '').localeCompare(String(a.sana || '')); });
+  }
+  function xabarHavola(x, ich, cls) {
+    var h = String(x.havola || '');
+    if (/^#\//.test(h)) return '<a class="' + cls + '" href="' + esc(h) + '">' + ich + '</a>';
+    if (/^https?:\/\//.test(h)) return '<a class="' + cls + '" href="' + esc(h) + '" target="_blank" rel="noopener">' + ich + '</a>';
+    return '';
+  }
+  /* Bot orqali qo‘shilgan e’lonlar (/pxabar) — internet bo‘lsa olinadi */
+  (function () {
+    if (!window.fetch || !QULF.xabarManzil) return;
+    var t = window.AbortController ? new AbortController() : null; if (t) setTimeout(function () { t.abort(); }, 8000);
+    fetch(QULF.xabarManzil, { cache: 'no-store', signal: t ? t.signal : undefined }).then(function (r) { return r.ok ? r.json() : []; }).then(function (d) {
+      if (!d || !d.length) return;
+      serverXabar = d.filter(function (x) { return x && x.id; }).map(function (x) { return { id: 's-' + x.id, sana: x.sana, sarlavha: String(x.sarlavha || ''), matn: String(x.matn || ''), havola: String(x.havola || '') }; });
+      qongiroqYangila();
+      if (!(location.hash || '#/').replace(/^#\/?/, '') && S !== BOSH) eLonChiz();
+    }).catch(function () {});
+  })();
+  function sanaYoz(s) { var d = String(s || '').split('-'); return d.length === 3 ? d[2] + '.' + d[1] + '.' + d[0] : ''; }
+  function qongiroqYangila() {
+    var oq = oqilgan(), n = xabarlar().filter(function (x) { return oq.indexOf(x.id) < 0; }).length, b = document.getElementById('qbSon');
+    if (!b) return;
+    b.hidden = !n; b.textContent = n > 9 ? '9+' : n;
+    document.getElementById('qongiroq').classList.toggle('bor', n > 0);
+  }
+  function panelChiz() {
+    var pn = document.getElementById('xabarPanel'), oq = oqilgan(), l = xabarlar();
+    pn.innerHTML = '<div class="xp-bosh"><strong>' + T('Bildirishnomalar') + '</strong><button type="button" class="xp-yop" aria-label="' + T('Yopish') + '">×</button></div>' +
+      (l.length ? '<ul class="xp-royxat">' + l.map(function (x) {
+        var yangi = oq.indexOf(x.id) < 0, ich = '<span class="xp-nuqta' + (yangi ? ' yangi' : '') + '" aria-hidden="true"></span><span class="xp-matn"><span class="xp-sana">' + sanaYoz(x.sana) + (yangi ? ' · <b>' + T('Yangi') + '</b>' : '') + '</span><strong>' + esc(TIL.matn(x.sarlavha)) + '</strong><span>' + esc(TIL.matn(x.matn)) + '</span></span>';
+        return '<li>' + (xabarHavola(x, ich, '') || '<div>' + ich + '</div>') + '</li>';
+      }).join('') + '</ul><a class="xp-hammasi" href="#/yangiliklar">' + T('Barcha yangiliklar') + ' →</a>' : '<p class="xp-bosh-yoq">' + T('Yangi bildirishnoma yo‘q') + '</p>');
+    pn.querySelector('.xp-yop').addEventListener('click', function () { panel(false); });
+  }
+  function panel(och) {
+    var pn = document.getElementById('xabarPanel'), q = document.getElementById('qongiroq');
+    if (!pn) return;
+    if (och === undefined) och = pn.hidden;
+    if (och) {
+      panelChiz(); pn.hidden = false; q.setAttribute('aria-expanded', 'true');
+      try { localStorage.setItem(OQILGAN, JSON.stringify(xabarlar().map(function (x) { return x.id; }))); } catch (e) {}
+      qongiroqYangila(); eLonChiz();
+    } else { pn.hidden = true; q.setAttribute('aria-expanded', 'false'); }
+  }
+  function tepaMatn() {
+    document.querySelectorAll('[data-nomi]').forEach(function (e) { e.textContent = T(P.nomi); });
+    document.querySelectorAll('[data-shior]').forEach(function (e) { e.textContent = T(P.shior); });
+    document.querySelectorAll('[data-muallif]').forEach(function (e) { e.textContent = '© ' + P.muallif; });
+    document.querySelectorAll('#tilTanla [data-til]').forEach(function (b) { var f = b.getAttribute('data-til') === TIL.kod; b.classList.toggle('faol', f); b.setAttribute('aria-pressed', f ? 'true' : 'false'); });
+    var tt = document.getElementById('tilTanla'); if (tt) tt.setAttribute('aria-label', T('Interfeys tili'));
+    var q = document.getElementById('qongiroq'); if (q) q.setAttribute('aria-label', T('Bildirishnomalar'));
+    tepaYangila(); qongiroqYangila();
+  }
+  document.querySelectorAll('#tilTanla [data-til]').forEach(function (b) { b.addEventListener('click', function () { TIL.qoy(b.getAttribute('data-til')); }); });
+  document.addEventListener('til-ozgardi', function () { tepaMatn(); var pn = document.getElementById('xabarPanel'); if (pn && !pn.hidden) panelChiz(); if (!document.body.classList.contains('vkda')) yonalt(); });
+  (function () {
+    var q = document.getElementById('qongiroq'); if (!q) return;
+    q.addEventListener('click', function (e) { e.stopPropagation(); panel(); });
+    document.addEventListener('click', function (e) { var pn = document.getElementById('xabarPanel'); if (pn && !pn.hidden && !pn.contains(e.target)) panel(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') panel(false); });
+    window.addEventListener('hashchange', function () { panel(false); });
+  })();
+  tepaMatn();
   QULF.boshla(function () { window.addEventListener('hashchange', yonalt); yonalt(); });
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
