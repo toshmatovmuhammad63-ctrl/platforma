@@ -9,7 +9,7 @@
   var BOT = 'Muhammad_otaona_Bot?start=platforma', KALIT = 'platforma-qulf-v1';
   var server = REJIM === 'server';
   var TOLIQ = 'https://attestatsiya-bot-756g.onrender.com/platforma/';   /* to‘liq platforma manzili (bepul saytdan «Kodim bor» uchun) */
-  var Q = window.QULF = { ochiq: REJIM === 'toliq', server: server, tugash: 0, havola: server ? 'sotib' : 'https://t.me/' + BOT, kodHavola: server ? 'kirish' : TOLIQ + 'kirish', xabarManzil: server ? 'xabarlar' : TOLIQ + 'xabarlar' };
+  var Q = window.QULF = { ochiq: REJIM === 'toliq', server: server, tugash: 0, havola: server ? 'sotib' : 'https://t.me/' + BOT, kodHavola: server ? 'kirish' : TOLIQ + 'kirish', xabarManzil: server ? 'xabarlar' : TOLIQ + 'xabarlar', arizaManzil: server ? 'ariza' : TOLIQ + 'ariza' };
   /* Narxlar: serverda /platforma/rejalar dan olinadi (bot sozlamasi bilan bir xil). Bepul saytda — shu ro‘yxat. */
   Q.rejalar = [{ nom: '1 oy', narx: 25000, kun: 30 }, { nom: '3 oy', narx: 60000, kun: 90 }, { nom: '1 yil', narx: 200000, kun: 365 }];
   function som(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + T('so‘m'); }
