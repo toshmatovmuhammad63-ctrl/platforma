@@ -1027,7 +1027,7 @@
     h += lndYangi();
     h += '<section class="lnd-bolim" id="qanday"><h2 class="lnd-sarlavha">' + T('Qanday ishlaydi?') + '</h2><p class="lnd-tavsif">' + T('To‘rt qadam. Bepul sinovni hoziroq, ro‘yxatdan o‘tmasdan ochishingiz mumkin.') + '</p><ol class="qadamlar">' +
       [['Ariza qoldiring yoki botga yozing', 'Savolingiz bo‘lsa, pastdagi formani to‘ldiring yoki Telegram botga yozing. Biz siz bilan bog‘lanamiz.'],
-       ['Bepul sinab ko‘ring', '«Kompyuterni 0 dan» kursining 1-kuni va «Kompyuter ixtirochisi» va «Robotni yig‘» o‘yinlari bepul ochiq.'],
+       ['Bepul sinab ko‘ring', '«Kompyuterni 0 dan» kursining 1-kuni va «Kompyuter ixtirochisi» o‘yini bepul ochiq.'],
        ['Rejani tanlang', 'Telegram botda 1 oy, 3 oy yoki 1 yillik rejani tanlab to‘laysiz. To‘lov tasdiqlangach, bot kirish kodini yuboradi.'],
        ['Kod bilan kiring va o‘qing', '«Kodim bor» tugmasi orqali kodni kiriting. Natijalar, XP va yulduzlar qurilmangizda saqlanadi.']].map(function (q, i) {
         return '<li><span class="qd-raqam">' + (i + 1) + '</span><strong>' + T(q[0]) + '</strong><p>' + T(q[1]) + '</p></li>'; }).join('') + '</ol></section>';

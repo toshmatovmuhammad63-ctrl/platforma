@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var REJIM = 'bepul';
-  var SON = {"mavzu":155,"oyin":13,"vk":24};
+  var SON = {"mavzu":155,"oyin":14,"vk":24};
   var YOPIQ = [];
   var BOT = 'Muhammad_otaona_Bot?start=platforma', KALIT = 'platforma-qulf-v1';
   var server = REJIM === 'server';
@@ -15,7 +15,7 @@
   /* Bepul sinov (demo): faqat shu mavzu va amaliyotlar bepul ochiq, qolgani to‘liq platformada.
      mavzu — 'kurs/mavzu' (darsi va hamma amaliyotlari bilan), amal — 'kurs/mavzu/amaliyot' (faqat shu amaliyot).
      Obuna bo‘lganlarga hammasi ochiq. Ro‘yxat o‘zgarsa, SON dagi sonlarni ham yangilang. */
-  Q.demo = { mavzu: ['kompyuter-0dan/k0-yoqish'], amal: ['kompyuter-savodxonligi/kompyuter-ishi/ixtirochi', 'texnika/tx-robot/robot-yig'] };
+  Q.demo = { mavzu: ['kompyuter-0dan/k0-yoqish'], amal: ['kompyuter-savodxonligi/kompyuter-ishi/ixtirochi'] };
   Q.boshYol = '#/m/kompyuter-0dan/k0-yoqish';
   Q.tekshirAsos = ''; /* sertifikatdagi QR kod manzili, masalan 'https://app.propc.uz/platforma/'. Bo‘sh — hozirgi sayt manzili */
   Q.amalJami = 139; /* bosh sahifadagi «amaliyot» soni uchun: kamida shuncha (bepul sinovda ular qulfda ko‘rinmaydi) */
@@ -57,7 +57,7 @@
   /* Bosh sahifa va kurs sahifasidagi taklif */
   Q.karta = function () {
     if (Q.ochiq || !SON) return '';
-    return '<section class="qulf-karta" id="toliq"><strong>' + T('🔒 To‘liq platforma') + '</strong><p>' + T('Bepul sinov: «Kompyuterni 0 dan» kursining 1-kuni va «Kompyuter ixtirochisi» va «Robotni yig‘» o‘yinlari. To‘liq platformada yana <b>{0}</b> ta mavzu, <b>{1}</b> ta o‘yin, 3 ta laboratoriya va virtual kompyuterning <b>{2}</b> ta topshirig‘i bor.', SON.mavzu, SON.oyin, SON.vk) + '</p>' + Q.narxlar() + tugmalar() + '<p class="narx-izoh">' + T('To‘lov tasdiqlangach, bot kirish kodini yuboradi. Kodni «Kodim bor» tugmasi orqali kiriting.') + '</p></section>';
+    return '<section class="qulf-karta" id="toliq"><strong>' + T('🔒 To‘liq platforma') + '</strong><p>' + T('Bepul sinov: «Kompyuterni 0 dan» kursining 1-kuni va «Kompyuter ixtirochisi» o‘yini. To‘liq platformada yana <b>{0}</b> ta mavzu, <b>{1}</b> ta o‘yin, 3 ta laboratoriya va virtual kompyuterning <b>{2}</b> ta topshirig‘i bor.', SON.mavzu, SON.oyin, SON.vk) + '</p>' + Q.narxlar() + tugmalar() + '<p class="narx-izoh">' + T('To‘lov tasdiqlangach, bot kirish kodini yuboradi. Kodni «Kodim bor» tugmasi orqali kiriting.') + '</p></section>';
   };
   /* Yopiq mavzu yoki amaliyot sahifasi */
   Q.blok = function () { return '<div class="tez-blok qulf-blok"><strong>' + T('🔒 Bu qism to‘liq platformada') + '</strong><p>' + T('Obuna Telegram bot orqali olinadi. To‘lov tasdiqlangach, bot sizga kirish kodini yuboradi.') + '</p>' + Q.narxlar() + tugmalar() + '</div>'; };

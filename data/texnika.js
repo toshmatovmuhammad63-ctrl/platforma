@@ -1,4 +1,4 @@
-/* Bepul sayt uchun: mavzular nomi va bepul «Robotni yig‘» o‘yini. To‘liq darsliklar: yopiq/data/texnika.js
+/* Bepul sayt uchun: faqat mavzular nomi (o‘yinlar ham to‘liq platformada). To‘liq darsliklar: yopiq/data/texnika.js
    «Texnika qanday yasaladi» kursi: robot, smartfon, dron — darslik + yig‘ish o‘yini.
    Suratlar: Wikimedia Commons (mualliflar: amaliyot/foto/texnika/MUALLIFLIK.txt). */
 (function () {
@@ -16,7 +16,7 @@ function D(q) { return '<div class="tx-dasturlar">' + q.map(function (x) { retur
 function K(s) { return '<pre class="kod tx-kod">' + s.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</pre>'; }
 var R1 = 'rasm/texnika/', R2 = 'yopiq/rasm/texnika/', R3 = R2;
 var B = [];
-B.push({ nomi: 'Robot yasaymiz', mavzular: [{ id: 'tx-robot', nomi: 'To‘siqni aylanib o‘tuvchi robot', qisqa: 'Robot nimadan iborat, qanday yig‘iladi, qaysi dastur bilan «jonlanadi».', yopiq: true, amaliyotlar: [oyin('robot-yig', 'Robotni yig‘', 'Qismlarni shassiga qo‘ying, simlarni to‘g‘ri ulang va dasturni tuzing — robot yuradi.', 'amaliyot/robot-yig.html')] }] });
+B.push({ nomi: 'Robot yasaymiz', mavzular: [{ id: 'tx-robot', nomi: 'To‘siqni aylanib o‘tuvchi robot', qisqa: 'Robot nimadan iborat, qanday yig‘iladi, qaysi dastur bilan «jonlanadi».', yopiq: true }] });
 B.push({ nomi: 'Smartfon ichida nima bor', mavzular: [{ id: 'tx-smartfon', nomi: 'Smartfon qanday yasaladi', qisqa: 'Ekran, protsessor, xotira, batareya va kameralar: telefon ichiga sayohat.', yopiq: true }] });
 B.push({ nomi: 'Dron yasaymiz', mavzular: [{ id: 'tx-dron', nomi: 'Kvadrokopter qanday yasaladi va uchadi', qisqa: 'Ramka, motorlar, parraklar, parvoz kontrolleri: dron nega yiqilmaydi.', yopiq: true }] });
 
