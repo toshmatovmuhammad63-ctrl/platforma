@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var REJIM = 'bepul';
-  var SON = {"mavzu":119,"oyin":10,"vk":21};
+  var SON = {"mavzu":152,"oyin":11,"vk":24};
   var YOPIQ = [];
   var BOT = 'Muhammad_otaona_Bot?start=platforma', KALIT = 'platforma-qulf-v1';
   var server = REJIM === 'server';
@@ -12,6 +12,13 @@
   var Q = window.QULF = { ochiq: REJIM === 'toliq', server: server, tugash: 0, havola: server ? 'sotib' : 'https://t.me/' + BOT, kodHavola: server ? 'kirish' : TOLIQ + 'kirish', xabarManzil: server ? 'xabarlar' : TOLIQ + 'xabarlar', arizaManzil: server ? 'ariza' : TOLIQ + 'ariza' };
   /* Narxlar: serverda /platforma/rejalar dan olinadi (bot sozlamasi bilan bir xil). Bepul saytda — shu ro‘yxat. */
   Q.rejalar = [{ nom: '1 oy', narx: 25000, kun: 30 }, { nom: '3 oy', narx: 60000, kun: 90 }, { nom: '1 yil', narx: 200000, kun: 365 }];
+  /* Bepul sinov (demo): faqat shu mavzu va amaliyotlar bepul ochiq, qolgani to‘liq platformada.
+     mavzu — 'kurs/mavzu' (darsi va hamma amaliyotlari bilan), amal — 'kurs/mavzu/amaliyot' (faqat shu amaliyot).
+     Obuna bo‘lganlarga hammasi ochiq. Ro‘yxat o‘zgarsa, SON dagi sonlarni ham yangilang. */
+  Q.demo = { mavzu: ['kompyuter-0dan/k0-yoqish'], amal: ['kompyuter-savodxonligi/kompyuter-ishi/ixtirochi'] };
+  Q.boshYol = '#/m/kompyuter-0dan/k0-yoqish';
+  Q.amalJami = 139; /* bosh sahifadagi «amaliyot» soni uchun: kamida shuncha (bepul sinovda ular qulfda ko‘rinmaydi) */
+  Q.bepul = function (kid, mid, aid) { if (Q.ochiq) return true; var y = kid + '/' + mid; return Q.demo.mavzu.indexOf(y) >= 0 || (!!aid && Q.demo.amal.indexOf(y + '/' + aid) >= 0); };
   function som(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + T('so‘m'); }
   function rejaNomi(r) {
     var k = r.kun;
@@ -49,11 +56,11 @@
   /* Bosh sahifa va kurs sahifasidagi taklif */
   Q.karta = function () {
     if (Q.ochiq || !SON) return '';
-    return '<section class="qulf-karta"><strong>' + T('🔒 To‘liq platforma') + '</strong><p>' + T('Bepul qismda har kursning birinchi bobi ochiq. To‘liq platformada yana <b>{0}</b> ta mavzu, <b>{1}</b> ta o‘yin va virtual kompyuterning <b>{2}</b> ta topshirig‘i bor.', SON.mavzu, SON.oyin, SON.vk) + '</p>' + Q.narxlar() + tugmalar() + '<p class="narx-izoh">' + T('To‘lov tasdiqlangach, bot kirish kodini yuboradi. Kodni «Kodim bor» tugmasi orqali kiriting.') + '</p></section>';
+    return '<section class="qulf-karta" id="toliq"><strong>' + T('🔒 To‘liq platforma') + '</strong><p>' + T('Bepul sinov: «Kompyuterni 0 dan» kursining 1-kuni va «Kompyuter ixtirochisi» o‘yini. To‘liq platformada yana <b>{0}</b> ta mavzu, <b>{1}</b> ta o‘yin, 3 ta laboratoriya va virtual kompyuterning <b>{2}</b> ta topshirig‘i bor.', SON.mavzu, SON.oyin, SON.vk) + '</p>' + Q.narxlar() + tugmalar() + '<p class="narx-izoh">' + T('To‘lov tasdiqlangach, bot kirish kodini yuboradi. Kodni «Kodim bor» tugmasi orqali kiriting.') + '</p></section>';
   };
   /* Yopiq mavzu yoki amaliyot sahifasi */
   Q.blok = function () { return '<div class="tez-blok qulf-blok"><strong>' + T('🔒 Bu qism to‘liq platformada') + '</strong><p>' + T('Obuna Telegram bot orqali olinadi. To‘lov tasdiqlangach, bot sizga kirish kodini yuboradi.') + '</p>' + Q.narxlar() + tugmalar() + '</div>'; };
-  Q.vk = function () { return Q.ochiq || !SON ? '' : '<p class="vk-qulf">' + T('🔒 Yana {0} ta topshiriq to‘liq platformada.', SON.vk) + ' <a data-sotib href="' + (server ? 'sotib' : 'https://t.me/' + BOT) + '" target="_blank" rel="noopener">' + T('Davomini ochish') + '</a></p>'; };
+  Q.vk = function () { return Q.ochiq || !SON ? '' : '<p class="vk-qulf">' + T('🔒 Virtual kompyuterning {0} ta topshirig‘i to‘liq platformada.', SON.vk) + ' <a data-sotib href="' + (server ? 'sotib' : 'https://t.me/' + BOT) + '" target="_blank" rel="noopener">' + T('Davomini ochish') + '</a></p>'; };
   Q.profil = function () {
     if (!server || !Q.ochiq) return '';
     var d = Q.tugash ? new Date(Q.tugash * 1000) : null;
