@@ -32,8 +32,10 @@
   };
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
+  /* Ommaviy oferta havolasi — sotib olish tugmalari yonida */
+  Q.oferta = function () { return '<p class="narx-izoh oferta-izoh">' + T('To‘lov qilish orqali {0} shartlarini qabul qilasiz.', '<a href="oferta.html">' + T('ommaviy oferta') + '</a>') + '</p>'; };
   function tugmalar() {
-    return '<div class="qadam-tugmalar"><a class="tugma" data-sotib href="' + (server ? 'sotib' : 'https://t.me/' + BOT) + '"' + (server ? '' : ' target="_blank" rel="noopener"') + '>' + T('Telegram orqali obuna bo‘lish') + '</a><a class="tugma ikkinchi" href="' + Q.kodHavola + '">' + T('Kodim bor') + '</a><a class="tugma ikkinchi" href="#/ariza">' + T('Ariza qoldirish') + '</a></div>';
+    return '<div class="qadam-tugmalar"><a class="tugma" data-sotib href="' + (server ? 'sotib' : 'https://t.me/' + BOT) + '"' + (server ? '' : ' target="_blank" rel="noopener"') + '>' + T('Telegram orqali obuna bo‘lish') + '</a><a class="tugma ikkinchi" href="' + Q.kodHavola + '">' + T('Kodim bor') + '</a><a class="tugma ikkinchi" href="#/ariza">' + T('Ariza qoldirish') + '</a></div>' + Q.oferta();
   }
   /* Bosh sahifa va kurs sahifasidagi taklif */
   Q.karta = function () {

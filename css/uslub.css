@@ -1122,3 +1122,13 @@ body.ek-ochiq .ek-almash{display:none}.ek-almash[hidden]{display:none}
 .amal-guruh{font-size:17px;font-weight:700;margin:6px 0 12px;color:var(--matn);letter-spacing:0;text-transform:none}
 .amal-ishlar{margin-bottom:22px}
 .amal-guruh+.amal-royxat{margin-top:0}
+/* --- 2026-12-24: oferta havolasi, karusel suratlari, katta ekranlar --- */
+.past-havola{margin:0 0 6px}.past-havola a{color:inherit;font-weight:600}
+.oferta-izoh a{color:inherit;text-decoration:underline}
+.lk-slayd picture{display:block;width:100%;height:100%}
+.lk-nuqtalar button{position:relative}.lk-nuqtalar button::after{content:"";position:absolute;inset:-14px -4px}
+.lp-ich [data-tl]{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.vk-yuklan{color:#94a3b8;text-align:center;padding:40px 16px}
+@media (min-width:900px){body.keng .tepa-ich{max-width:none}}
+@media (min-width:1400px){main,.tepa-ich,.lp-ich,.lp-muallif{max-width:1220px}body.oqishda:not(.keng) main{max-width:1060px}}
+@media (min-width:1760px){main,.tepa-ich,.lp-ich,.lp-muallif{max-width:1360px}body.oqishda:not(.keng) main{max-width:1120px}body{font-size:16px}}

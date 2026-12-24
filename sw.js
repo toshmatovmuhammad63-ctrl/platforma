@@ -1,19 +1,27 @@
 /* Internetsiz ishlash uchun. Fayllar o‘zgarsa VERSIYA raqamini oshiring. */
-var VERSIYA = 'platforma-v23';
+var VERSIYA = 'platforma-v24';
 /* Python (Pyodide) birinchi yuklangandan keyin shu yerda saqlanadi va internetsiz ham ishlaydi. */
 var PYMANZIL = 'https://cdn.jsdelivr.net/pyodide/v0.29.0/full/', PYXOTIRA = 'pyodide-0.29.0';
 var FAYLLAR = [
-  './', 'index.html', 'manifest.json', 'css/uslub.css', 'css/kabinet.css', 'js/ilova.js', 'js/kabinet.js', 'js/qulf.js', 'js/til.js', 'data/xabarlar.js', 'shrift/inter-latin.woff2', 'shrift/inter-latin-ext.woff2', 'shrift/inter-cyrillic.woff2', 'shrift/noto-serif-latin.woff2', 'shrift/noto-serif-latin-ext.woff2', 'shrift/noto-serif-cyrillic.woff2',
-  'js/logo.js', 'js/scratch.js', 'amaliyot/ixtirochi.html', 'data/katalog.js', 'data/kompyuter-savodxonligi.js', 'data/scratch-logo.js', 'data/web.js', 'data/python.js', 'data/tez-yozish.js',
-  'data/kompyuter-qoshimcha.js', 'data/web-qoshimcha.js', 'data/python-qoshimcha.js', 'data/suniy-intellekt.js', 'data/kichiklar.js',
-  'data/oyinlar.js', 'data/virtual-kompyuter.js', 'js/ofis.js', 'js/excel-oyna.js', 'js/vk.js', 'js/vk-vazifa.js', 'data/python-amaliy.js', 'js/python.js', 'js/python-ishchi.js', 'js/ekran-klav.js', 'js/muharrir.js', 'js/laboratoriya.js',
-  'amaliyot/umumiy.css', 'amaliyot/umumiy.js', 'amaliyot/chizma.js', 'amaliyot/kompyuter-yigish.html', 'rasm/vk-kompyuter.webp', 'rasm/karta/oyin.jpg', 'rasm/karta/portlar.jpg', 'rasm/karta/tarmoq.jpg', 'rasm/karta/kirit-chiqar.jpg', 'rasm/karta/yozish.jpg', 'rasm/karta/ekran-tanishuv.jpg', 'rasm/karta/ekran-klaviatura.jpg', 'rasm/karta/ekran-fayllar.jpg', 'rasm/karta/ekran-kalk.jpg', 'rasm/karta/ekran-rassom.jpg', 'rasm/karta/ekran-python.jpg', 'rasm/karta/ekran-matn.jpg', 'rasm/karta/ekran-jadval.jpg', 'rasm/karta/ekran-kod.jpg', 'rasm/karta/ekran-cmd.jpg', 'rasm/karta/ekran-fishing.jpg', 'rasm/karta/ekran-parol.jpg', 'rasm/karta/ekran-yorliqlar.jpg', 'rasm/karta/ekran-kabel.jpg', 'amaliyot/klaviatura.js', 'rasm/belgi-192.png', 'rasm/belgi-512.png',
-  'amaliyot/foto/korpus-bosh.jpg', 'amaliyot/foto/korpus-yigilgan.jpg', 'amaliyot/foto/batareya.jpg', 'amaliyot/foto/blok-pitaniya.jpg', 'amaliyot/foto/hdd.jpg', 'amaliyot/foto/kabel-24pin.jpg', 'amaliyot/foto/karnay.jpg', 'amaliyot/foto/klaviatura.jpg', 'amaliyot/foto/kommutator.jpg', 'amaliyot/foto/kompyuter.jpg', 'amaliyot/foto/kuler.jpg', 'amaliyot/foto/lan.jpg', 'amaliyot/foto/mikrofon.jpg', 'amaliyot/foto/modem.jpg', 'amaliyot/foto/monitor.jpg', 'amaliyot/foto/ona-plata.jpg', 'amaliyot/foto/printer.jpg', 'amaliyot/foto/protsessor.jpg', 'amaliyot/foto/quloqchin.jpg', 'amaliyot/foto/quvvat.jpg', 'amaliyot/foto/ram.jpg', 'amaliyot/foto/router.jpg', 'amaliyot/foto/sensorli.jpg', 'amaliyot/foto/sichqoncha.jpg', 'amaliyot/foto/skaner.jpg', 'amaliyot/foto/ssd-m2.jpg', 'amaliyot/foto/telefon.jpg', 'amaliyot/foto/termopasta.jpg', 'amaliyot/foto/videokarta.jpg'
+  './', 'index.html', 'manifest.json', 'css/uslub.css', 'css/kabinet.css', 'js/ilova.js', 'js/kabinet.js', 'js/qulf.js', 'js/til.js', 'data/xabarlar.js', 'shrift/inter-latin.woff2', 'shrift/inter-latin-ext.woff2', 'shrift/inter-cyrillic.woff2', 'shrift/noto-serif-latin.woff2', 'shrift/noto-serif-latin-ext.woff2', 'shrift/noto-serif-cyrillic.woff2', 'js/logo.js', 'js/scratch.js', 'amaliyot/ixtirochi.html', 'data/katalog.js', 'data/kompyuter-savodxonligi.js', 'data/scratch-logo.js', 'data/web.js', 'data/python.js', 'data/tez-yozish.js', 'data/kompyuter-qoshimcha.js', 'data/web-qoshimcha.js', 'data/python-qoshimcha.js', 'data/suniy-intellekt.js', 'data/kichiklar.js', 'data/oyinlar.js', 'data/virtual-kompyuter.js', 'js/vk.js', 'js/vk-vazifa.js', 'data/python-amaliy.js', 'js/python.js', 'js/python-ishchi.js', 'js/ekran-klav.js', 'js/muharrir.js', 'js/laboratoriya.js', 'amaliyot/umumiy.css', 'amaliyot/umumiy.js', 'amaliyot/chizma.js', 'amaliyot/kompyuter-yigish.html', 'amaliyot/klaviatura.js', 'rasm/belgi-192.png', 'rasm/belgi-512.png', 'js/ofis.js', 'js/excel-oyna.js', 'oferta.html'
+];
+/* Suratlar: birinchi kirishda mobil internetni yemasin — Wi-Fi (yoki tez internet) bo‘lsa orqa fonda saqlanadi,
+   aks holda ochilganda saqlanadi. */
+var KEYIN = [
+  'rasm/vk-kompyuter.webp', 'rasm/karta/oyin.jpg', 'rasm/karta/portlar.jpg', 'rasm/karta/tarmoq.jpg', 'rasm/karta/kirit-chiqar.jpg', 'rasm/karta/yozish.jpg', 'rasm/karta/ekran-tanishuv.jpg', 'rasm/karta/ekran-klaviatura.jpg', 'rasm/karta/ekran-fayllar.jpg', 'rasm/karta/ekran-kalk.jpg', 'rasm/karta/ekran-rassom.jpg', 'rasm/karta/ekran-python.jpg', 'rasm/karta/ekran-matn.jpg', 'rasm/karta/ekran-jadval.jpg', 'rasm/karta/ekran-kod.jpg', 'rasm/karta/ekran-cmd.jpg', 'rasm/karta/ekran-fishing.jpg', 'rasm/karta/ekran-parol.jpg', 'rasm/karta/ekran-yorliqlar.jpg', 'rasm/karta/ekran-kabel.jpg', 'amaliyot/foto/korpus-bosh.jpg', 'amaliyot/foto/korpus-yigilgan.jpg', 'amaliyot/foto/batareya.jpg', 'amaliyot/foto/blok-pitaniya.jpg', 'amaliyot/foto/hdd.jpg', 'amaliyot/foto/kabel-24pin.jpg', 'amaliyot/foto/karnay.jpg', 'amaliyot/foto/klaviatura.jpg', 'amaliyot/foto/kommutator.jpg', 'amaliyot/foto/kompyuter.jpg', 'amaliyot/foto/kuler.jpg', 'amaliyot/foto/lan.jpg', 'amaliyot/foto/mikrofon.jpg', 'amaliyot/foto/modem.jpg', 'amaliyot/foto/monitor.jpg', 'amaliyot/foto/ona-plata.jpg', 'amaliyot/foto/printer.jpg', 'amaliyot/foto/protsessor.jpg', 'amaliyot/foto/quloqchin.jpg', 'amaliyot/foto/quvvat.jpg', 'amaliyot/foto/ram.jpg', 'amaliyot/foto/router.jpg', 'amaliyot/foto/sensorli.jpg', 'amaliyot/foto/sichqoncha.jpg', 'amaliyot/foto/skaner.jpg', 'amaliyot/foto/ssd-m2.jpg', 'amaliyot/foto/telefon.jpg', 'amaliyot/foto/termopasta.jpg', 'amaliyot/foto/videokarta.jpg', 'rasm/ekran-yigish-800.webp', 'rasm/ekran-yigish.webp', 'rasm/ekran-tarmoq-800.webp', 'rasm/ekran-tarmoq.webp', 'rasm/ekran-kompyuter-800.webp', 'rasm/ekran-kompyuter.webp', 'rasm/ekran-logo-800.webp', 'rasm/ekran-logo.webp'
 ];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSIYA).then(function (c) { return c.addAll(FAYLLAR); }).then(function () { return self.skipWaiting(); }));
 });
+function tezInternet() {
+  var c = self.navigator && self.navigator.connection;
+  if (!c) return true;
+  if (c.saveData) return false;
+  if (c.type) return /wifi|ethernet/.test(c.type);
+  return c.effectiveType === '4g';
+}
 self.addEventListener('activate', function (e) {
+  if (tezInternet()) caches.open(VERSIYA).then(function (c) { KEYIN.reduce(function (p, f) { return p.then(function () { return c.match(f).then(function (m) { return m || c.add(f); }).catch(function () {}); }); }, Promise.resolve()); });
   e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf('platforma-') === 0 && x !== VERSIYA; /* shu manzildagi boshqa ilovalar xotirasiga tegilmaydi */ }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (e) {
@@ -24,8 +32,16 @@ self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   if (/\/(kirish|holat|sotib|chiqish)$|\/kabinet\/|\/s\/[^/]+$/.test(new URL(e.request.url).pathname) || /[?&]kod=/.test(e.request.url)) return; /* kirish — doim serverdan */
   /* Avval internetdan yangisini olishga harakat qiladi, bo‘lmasa saqlanganini beradi. */
-  e.respondWith(fetch(e.request).then(function (r) {
+  /* Internet juda sekin bo‘lsa (4 soniyada javob yo‘q), saqlangan nusxa darhol beriladi, yangisi orqada keladi. */
+  var tarmoq = fetch(e.request).then(function (r) {
     if (r && r.ok) { var nusxa = r.clone(); caches.open(VERSIYA).then(function (c) { c.put(e.request, nusxa); }); }
     return r;
-  }).catch(function () { return caches.match(e.request, { ignoreSearch: true }).then(function (m) { return m || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error()); }); }));
+  });
+  function saqlangan() { return caches.match(e.request, { ignoreSearch: true }).then(function (m) { return m || (e.request.mode === 'navigate' ? caches.match('index.html') : null); }); }
+  e.respondWith(new Promise(function (ok) {
+    var tugadi = false, t = setTimeout(function () { saqlangan().then(function (m) { if (m && !tugadi) { tugadi = true; ok(m); } }); }, 4000);
+    tarmoq.then(function (r) { if (!tugadi) { tugadi = true; clearTimeout(t); ok(r); } }).catch(function () {
+      clearTimeout(t); saqlangan().then(function (m) { if (!tugadi) { tugadi = true; ok(m || Response.error()); } });
+    });
+  }));
 });
