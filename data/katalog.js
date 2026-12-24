@@ -5,7 +5,7 @@
 window.PLATFORMA = {
   nomi: 'Informatika platformasi',
   shior: 'O‘qing. O‘ylang. Bajaring.',
-  muallif: 'Toshmatov Muhammad, Toshkent viloyati Ohangaron shahar 5-maktab informatika o‘qituvchisi, AI mutaxassisi',
+  muallif: 'Toshmatov Muhammad',
   kurslar: [
     { id: 'kompyuter-0dan', nomi: 'Kompyuterni 0 dan: 14 kunlik yo‘l', belgi: 'kompyuter', rang: '#ea580c',
       tavsif: 'Har kuni bitta amaliy dars: Gmail, Telegram, Word, Excel, PDF, davlat xizmatlari, firibgarlikdan himoya va sun’iy intellekt.' },

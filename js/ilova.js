@@ -1037,7 +1037,7 @@
       '<p>' + T('Kompyuterni noldan o‘rganish uchun darslar, amaliy mashqlar va o‘yinlar platformasi. Yosh chegarasi yo‘q.') + '</p><a class="lp-tg" href="' + bot + '" target="_blank" rel="noopener">Telegram: @Muhammad_otaona_Bot</a></div>' +
       '<div><b>' + T('Platforma') + '</b><button type="button" data-bor="qanday">' + T('Qanday ishlaydi?') + '</button><button type="button" data-bor="mavzular">' + T('Kurslar') + '</button>' + (QULF.ochiq ? '' : '<button type="button" data-bor="narxlar">' + T('Narxlar') + '</button>') + '<a href="amaliyot/ixtirochi.html">' + T('Bepul o‘yin') + '</a><a href="oferta.html">' + T('Ommaviy oferta') + '</a></div>' +
       '<div><b>' + T('Til') + '</b>' + [['uz', 'O‘zbekcha'], ['ru', 'Русский'], ['en', 'English']].map(function (t) { return '<button type="button" data-tl="' + t[0] + '"' + (TIL.kod === t[0] ? ' class="faol"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div></div>' +
-      '<p class="lp-muallif">© ' + esc(P.muallif) + '</p></footer>' +
+      '<p class="lp-muallif">' + mualliflik() + '</p></footer>' +
       '<a class="ariza-yopishqoq tugma" href="#/ariza" data-bor="ariza">' + T('Ariza qoldirish') + '</a>';
     document.body.classList.add('landingda');
     sahifa(h, '');
@@ -1098,7 +1098,7 @@
       (window.KABINET ? KABINET.kirishKarta() : '') +
       (royxat ? '<div class="eshik-royxat"><span class="eshik-kichik">' + T('Yoki shu qurilmadagi profilni tanlang') + '</span>' + royxat + '</div>' : '') +
       '<ul class="eshik-afzal"><li><b>' + P.kurslar.length + '</b>' + T('kurs') + '</li><li><b>' + mv + '</b>' + T('mavzu') + '</li><li><b>3</b>' + T('til') + '</li><li><b>✓</b>' + T('internetsiz') + '</li></ul>' +
-      '<div class="eshik-muallif"><span class="em-avatar" aria-hidden="true">TM</span><span><b>Toshmatov Muhammad</b><small>' + T('Informatika o‘qituvchisi, AI mutaxassisi · Ohangaron, 5-maktab') + '</small></span></div>' +
+      '<div class="eshik-muallif"><span class="em-avatar" aria-hidden="true">TM</span><span><b>Toshmatov Muhammad</b><small>' + T('Platforma muallifi') + '</small></span></div>' +
       '</div></section>';
     sahifa(h, T('Kirish'));
     document.body.classList.add('eshikda');
@@ -1187,6 +1187,8 @@
     });
   }
 
+  /* Pastki qator: © yil, sayt nomi, muallif va aloqa */
+  function mualliflik() { return '© 2026 PROPC.uz — ' + esc(P.muallif) + ' · <a href="https://t.me/O1ybe" target="_blank" rel="noopener">Telegram</a> · <a href="https://www.instagram.com/oybek_ustozblog/" target="_blank" rel="noopener">Instagram</a>'; }
   function topilmadi() { sahifa('<div class="tez-blok"><h1>' + T('Sahifa topilmadi') + '</h1><a class="tugma" href="#/">' + T('Bosh sahifaga') + '</a></div>', T('Sahifa topilmadi')); }
 
   /* ---------- Yo‘naltirish ---------- */
@@ -1270,7 +1272,7 @@
   function tepaMatn() {
     document.querySelectorAll('[data-nomi]').forEach(function (e) { e.textContent = T(P.nomi); });
     document.querySelectorAll('[data-shior]').forEach(function (e) { e.textContent = T(P.shior); });
-    document.querySelectorAll('[data-muallif]').forEach(function (e) { e.textContent = '© ' + P.muallif; });
+    document.querySelectorAll('[data-muallif]').forEach(function (e) { e.innerHTML = mualliflik(); });
     document.querySelectorAll('[data-oferta]').forEach(function (e) { e.textContent = T('Ommaviy oferta'); });
     document.querySelectorAll('#tilTanla [data-til]').forEach(function (b) { var f = b.getAttribute('data-til') === TIL.kod; b.classList.toggle('faol', f); b.setAttribute('aria-pressed', f ? 'true' : 'false'); });
     var tt = document.getElementById('tilTanla'); if (tt) tt.setAttribute('aria-label', T('Interfeys tili'));

@@ -8,6 +8,7 @@
   /* [ruscha, inglizcha] */
   var L = {
     /* Yo‘l paneli, bepul sinov va kurs xaritasi (2026-12-24) */
+    "Platforma muallifi": ["Автор платформы", "Platform author"],
     "Keyingisi": ["Дальше", "Next"],
     "Orqaga": ["Назад", "Back"],
     "Darsdan chiqish — kurs xaritasiga": ["Выйти из урока — к карте курса", "Leave the lesson — back to the course map"],

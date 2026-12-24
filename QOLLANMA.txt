@@ -18,7 +18,7 @@ O‘qituvchi uchun jadval: Profil → «O‘qituvchi uchun natijalar» (CSV yukl
 
 Qo‘shimcha amaliyotlar: data/kompyuter-qoshimcha.js, data/web-qoshimcha.js va data/python-qoshimcha.js fayllarida.
 
-© Toshmatov Muhammad, Toshkent viloyati Ohangaron shahar 5-maktab informatika o‘qituvchisi, AI mutaxassisi
+© 2026 PROPC.uz — Toshmatov Muhammad
 
 YANGI (2026-12-22): dizayn, 3 til, bildirishnomalar, yangiliklar
 - Tillar: yuqoridagi UZ · RU · EN tugmasi. Interfeys tarjimalari js/til.js da. Dars matnlari hozircha o‘zbekcha.
