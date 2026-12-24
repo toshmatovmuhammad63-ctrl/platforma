@@ -1,9 +1,9 @@
 /* Internetsiz ishlash uchun. Fayllar o‘zgarsa VERSIYA raqamini oshiring. */
-var VERSIYA = 'platforma-v22';
+var VERSIYA = 'platforma-v23';
 /* Python (Pyodide) birinchi yuklangandan keyin shu yerda saqlanadi va internetsiz ham ishlaydi. */
 var PYMANZIL = 'https://cdn.jsdelivr.net/pyodide/v0.29.0/full/', PYXOTIRA = 'pyodide-0.29.0';
 var FAYLLAR = [
-  './', 'index.html', 'manifest.json', 'css/uslub.css', 'js/ilova.js', 'js/qulf.js', 'js/til.js', 'data/xabarlar.js', 'shrift/inter-latin.woff2', 'shrift/inter-latin-ext.woff2', 'shrift/inter-cyrillic.woff2', 'shrift/noto-serif-latin.woff2', 'shrift/noto-serif-latin-ext.woff2', 'shrift/noto-serif-cyrillic.woff2',
+  './', 'index.html', 'manifest.json', 'css/uslub.css', 'css/kabinet.css', 'js/ilova.js', 'js/kabinet.js', 'js/qulf.js', 'js/til.js', 'data/xabarlar.js', 'shrift/inter-latin.woff2', 'shrift/inter-latin-ext.woff2', 'shrift/inter-cyrillic.woff2', 'shrift/noto-serif-latin.woff2', 'shrift/noto-serif-latin-ext.woff2', 'shrift/noto-serif-cyrillic.woff2',
   'js/logo.js', 'js/scratch.js', 'amaliyot/ixtirochi.html', 'data/katalog.js', 'data/kompyuter-savodxonligi.js', 'data/scratch-logo.js', 'data/web.js', 'data/python.js', 'data/tez-yozish.js',
   'data/kompyuter-qoshimcha.js', 'data/web-qoshimcha.js', 'data/python-qoshimcha.js', 'data/suniy-intellekt.js', 'data/kichiklar.js',
   'data/oyinlar.js', 'data/virtual-kompyuter.js', 'js/ofis.js', 'js/excel-oyna.js', 'js/vk.js', 'js/vk-vazifa.js', 'data/python-amaliy.js', 'js/python.js', 'js/python-ishchi.js', 'js/ekran-klav.js', 'js/muharrir.js', 'js/laboratoriya.js',
@@ -22,7 +22,7 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  if (/\/(kirish|holat|sotib|chiqish)$/.test(new URL(e.request.url).pathname) || /[?&]kod=/.test(e.request.url)) return; /* kirish — doim serverdan */
+  if (/\/(kirish|holat|sotib|chiqish)$|\/kabinet\/|\/s\/[^/]+$/.test(new URL(e.request.url).pathname) || /[?&]kod=/.test(e.request.url)) return; /* kirish — doim serverdan */
   /* Avval internetdan yangisini olishga harakat qiladi, bo‘lmasa saqlanganini beradi. */
   e.respondWith(fetch(e.request).then(function (r) {
     if (r && r.ok) { var nusxa = r.clone(); caches.open(VERSIYA).then(function (c) { c.put(e.request, nusxa); }); }

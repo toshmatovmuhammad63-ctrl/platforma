@@ -16,13 +16,16 @@
   var DB = yukla();
   var BOSH = { dars: {}, amal: {}, tekshir: {}, xp: 0 };
   var S = DB.joriy && DB.oq[DB.joriy] ? DB.oq[DB.joriy] : BOSH;
+  function bugun() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function saqla() {
     if (S === BOSH) return;
     S.oxirgi = new Date().toISOString();
+    S.kunlar = S.kunlar || {}; if (!(bugun() in S.kunlar)) S.kunlar[bugun()] = 0;   /* faol kunlar (kabinetdagi faollik) */
     try { localStorage.setItem(KALIT, JSON.stringify(DB)); } catch (e) {}
     tepaYangila();
+    if (window.KABINET) KABINET.ozgardi();
   }
-  function xpQosh(n) { if (n > 0) { S.xp = (S.xp || 0) + n; xpXabar(n); } }
+  function xpQosh(n) { if (n > 0) { S.xp = (S.xp || 0) + n; S.kunlar = S.kunlar || {}; S.kunlar[bugun()] = (S.kunlar[bugun()] || 0) + n; xpXabar(n); } }
   function amalNatija(kalit, ball, jami) {
     /* Eng yaxshi natija foiz bo‘yicha saqlanadi. XP: eng yaxshi natija oshgan qismi uchun, har amaliyot uchun ko‘pi bilan 100 XP. */
     var eski = S.amal[kalit];
@@ -931,6 +934,7 @@
       '<form id="kirForm" class="eshik-forma"><label class="vh" for="ism">' + T('Ism va familiya') + '</label>' +
       '<input id="ism" required maxlength="40" autocomplete="name" enterkeyhint="go" placeholder="' + T('Ismingiz, masalan: Sardor Aliyev') + '">' +
       '<button class="tugma" type="submit">' + T('Boshlash') + ' <span aria-hidden="true">→</span></button></form>' +
+      (window.KABINET ? KABINET.kirishKarta() : '') +
       (royxat ? '<div class="eshik-royxat"><span class="eshik-kichik">' + T('Yoki shu qurilmadagi profilni tanlang') + '</span>' + royxat + '</div>' : '') +
       '<ul class="eshik-afzal"><li><b>' + P.kurslar.length + '</b>' + T('kurs') + '</li><li><b>' + mv + '</b>' + T('mavzu') + '</li><li><b>3</b>' + T('til') + '</li><li><b>✓</b>' + T('internetsiz') + '</li></ul>' +
       '<div class="eshik-muallif"><span class="em-avatar" aria-hidden="true">TM</span><span><b>Toshmatov Muhammad</b><small>' + T('Informatika o‘qituvchisi, AI mutaxassisi · Ohangaron, 5-maktab') + '</small></span></div>' +
@@ -946,6 +950,7 @@
       profilTanla(id);
     });
     Array.prototype.forEach.call(ilova.querySelectorAll('.profil-tanla'), function (b) { b.addEventListener('click', function () { profilTanla(b.getAttribute('data-id')); }); });
+    if (window.KABINET) KABINET.kirishUla();
   }
   function bosh2(ism) { return String(ism || '?').split(' ').filter(Boolean).slice(0, 2).map(function (s) { return s[0]; }).join('').toUpperCase(); }
   function profilTanla(id) {
@@ -1025,7 +1030,7 @@
 
   /* ---------- Yo‘naltirish ---------- */
   function yonalt() {
-    document.body.classList.remove('keng', 'ishda', 'vkda', 'oyinda', 'eshikda', 'landingda');
+    document.body.classList.remove('keng', 'ishda', 'vkda', 'oyinda', 'eshikda', 'landingda', 'kabinetda');
     if (window.PY && PY.holat === 'tayyor') PY.toxtat();
     var q = (location.hash || '#/').replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
     if (oyinTinglovchi && q[0] !== 'a') { window.removeEventListener('message', oyinTinglovchi); oyinTinglovchi = null; }
@@ -1044,7 +1049,7 @@
     else if (q[0] === 'lab' && LABLAR[q[1]]) labSahifa(q[1]);
     else if (q[0] === 'm' && q[2]) mavzuSahifa(q[1], q[2]);
     else if (q[0] === 'a' && q[3]) amaliyotSahifa(q[1], q[2], q[3]);
-    else if (q[0] === 'profil' || q[0] === 'natijalar') profilSahifa();
+    else if (q[0] === 'profil' || q[0] === 'natijalar' || q[0] === 'kabinet') { if (window.KABINET) KABINET.sahifa(); else profilSahifa(); }
     else if (q[0] === 'oqituvchi') oqituvchiSahifa();
     else if (q[0] === 'yangiliklar') yangiliklarSahifa();
     else topilmadi();
@@ -1119,7 +1124,14 @@
     window.addEventListener('hashchange', function () { panel(false); });
   })();
   tepaMatn();
-  QULF.boshla(function () { window.addEventListener('hashchange', yonalt); yonalt(); });
+  /* Shaxsiy kabinet (js/kabinet.js) uchun ichki ma’lumot */
+  window.PLATFORMA_ICH = {
+    get S() { return S; }, BOSH: BOSH, DB: DB, saqla: saqla, tanla: profilTanla, sahifa: sahifa, yolak: yolak, esc: esc,
+    kursHisob: kursHisob, mavzular: mavzular, kNomi: kNomi, yulduz: yulduz, yulduzHtml: yulduzHtml, foiz: foiz,
+    yonalt: function () { yonalt(); }, tepaYangila: tepaYangila, kirish: kirishSahifa,
+    chiq: function () { DB.joriy = null; S = BOSH; keyinYol = '#/'; try { localStorage.setItem(KALIT, JSON.stringify(DB)); } catch (e) {} tepaYangila(); }
+  };
+  QULF.boshla(function () { window.addEventListener('hashchange', yonalt); if (window.KABINET) KABINET.boshla(); yonalt(); });
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
