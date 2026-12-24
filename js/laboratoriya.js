@@ -124,6 +124,7 @@ LAB.temp = {};
 LAB.darsUla = function (el, kid, yol) {
   var tur = { python: 'python', web: 'web', 'scratch-logo': 'logo' }[kid]; if (!tur) return;
   Array.prototype.forEach.call(el.querySelectorAll('pre.kod'), function (p) {
+    if (p.classList.contains('nz-bq-yoz') || p.classList.contains('nz-bq-nat')) return;
     if (p.nextElementSibling && p.nextElementSibling.classList.contains('sinab')) return; var t = p.textContent, ok = tur === 'python' ? /print\s*\(|^\s*\w+\s*=[^=]|^(for|if|while|def|import) /m.test(t) : tur === 'web' ? /<[a-z!]/i.test(t) || /\{[^}]*:[^}]*\}/.test(t) : /\b(FD|REPEAT)\s+\d/i.test(t) && !LOGO.ishla(t).xato; if (!ok) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'sinab'; b.textContent = '▶ Sinab ko‘rish';
     b.addEventListener('click', function () { LAB.temp = { kod: tur === 'web' ? (/<[a-z!]/i.test(t) ? [t, '', ''] : ['', t, '']) : t, yol: yol }; location.hash = '#/lab/' + tur; }); p.insertAdjacentElement('afterend', b);

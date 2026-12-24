@@ -179,3 +179,12 @@ body.ide-toliq{overflow:hidden}
 .qollar .q-b{transition:transform .18s ease-out}
 .qollar .q-b.faol{opacity:1}
 .qollar .q-b.faol path:first-child{filter:drop-shadow(0 0 6px rgba(132,204,22,.9))}
+
+/* Buyruqlar kartalari */
+.nz-bq-iz{color:var(--sus);margin:0 0 12px}
+.nz-bq-r{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.nz-bq{border:1px solid var(--chiziq);border-radius:16px;padding:14px 16px;background:#fbfdff;font-size:15.5px;line-height:1.55}
+.nz-bq p{margin:0 0 6px}.nz-bq small{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sus);margin:8px 0 2px}
+.nz-bq .kod{margin:0;font-size:14px}.nz-bq .nz-bq-nat{background:#022c22;color:#a7f3d0}
+.nz-bq-nom{display:inline-block;font-size:17px;font-weight:700;background:#0f172a;color:#fde047;padding:4px 10px;border-radius:9px;margin-bottom:8px}
+.nz-bq-xato{background:#fff1f2;border-radius:10px;padding:6px 10px;margin-top:8px!important;color:#9f1239}

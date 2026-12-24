@@ -7,9 +7,9 @@
 var KUTISH = {}, KELDI = {};
 /* Qaysi kurs qaysi faylda. To‘liq platformada yopiq/data dan, bepul saytda faqat bepul sinov mavzusi. */
 var FAYL = {
-  'python': ['nazariya-python'], 'web': ['nazariya-web'], 'kompyuter-savodxonligi': ['nazariya-ks1', 'nazariya-ks2'],
+  'python': ['nazariya-python', 'buyruq-python'], 'web': ['nazariya-web', 'buyruq-web'], 'kompyuter-savodxonligi': ['nazariya-ks1', 'nazariya-ks2', 'buyruq-ks'],
   'kompyuter-0dan': ['nazariya-k0'], 'tez-yozish': ['nazariya-ty'], 'suniy-intellekt': ['nazariya-si'],
-  'scratch-logo': ['nazariya-scratch'], 'kichiklar': ['nazariya-kichiklar']
+  'scratch-logo': ['nazariya-scratch', 'buyruq-scratch'], 'kichiklar': ['nazariya-kichiklar']
 };
 var BEPUL = { 'kompyuter-0dan': ['data/nazariya-demo.js'] };
 var V = '?v=1';
@@ -40,6 +40,10 @@ window.NAZARIYA = function (kurs, obj) {
       am.splice(i, 0, { id: 'web-maydon', tur: 'webkod', qoshimcha: true, nomi: 'Web amaliyot maydoni', izoh: 'HTML, CSS va JS yozib vazifani bajaring.', vazifalar: q.web });
     }
   });
+};
+/* Har bir buyruq kartasi: { nom, nima, qiladi, yoz, misol, natija, xato } — oddiy matn */
+window.BUYRUQ = function (kurs, obj) {
+  Object.keys(obj).forEach(function (id) { var t = mavzuTop(kurs, id); if (t && obj[id] && obj[id].length) t.buyruqlar = obj[id]; });
 };
 /* Kurs fayllarini yuklash. tayyor() — bir marta chaqiriladi. */
 window.NZ = {
