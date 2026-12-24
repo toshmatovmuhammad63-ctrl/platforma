@@ -30,4 +30,4 @@ YANGI (2026-12-22): dizayn, 3 til, bildirishnomalar, yangiliklar
 - Narxlar to‘liq platformada botdagi PLATFORMA_REJALAR dan olinadi; bepul saytda js/qulf.js dagi Q.rejalar ro‘yxatidan.
 - Shriftlar (Inter, Noto Serif) shrift/ papkasida — internetsiz ham ishlaydi (SIL OFL litsenziyasi).
 - Saytdan arizalar: «Ariza qoldirish» formasi botga keladi (adminlarga xabar). Ro‘yxat: /parizalar
-- Google: Search Console'da https://toshmatovmuhammad63-ctrl.github.io/platforma/ ni qo‘shing va sitemap.xml ni yuboring.
+- Google: Search Console'da https://propc.uz/ ni qo‘shing va sitemap.xml ni yuboring.
