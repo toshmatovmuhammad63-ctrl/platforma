@@ -101,13 +101,13 @@
   }
 
   /* ---------- Amaliy ishlar: kurs va bosh sahifa tepasida ko‘rinadigan katta kartalar ---------- */
-  var AMALIY = { oyin: 'O‘ynash', kod: 'Kod yozish', pykod: 'Kod yozish', logo: 'Chizish', yozish: 'Yozish', vk: 'Boshlash' };
+  var AMALIY = { oyin: 'O‘ynash', kod: 'Kod yozish', pykod: 'Kod yozish', logo: 'Chizish', yozish: 'Yozish', vk: 'Boshlash', scratch: 'Bloklarni yig‘ish' };
   function tk(k) { return T(k.nomi); }
   function kNomi(k) { return TIL.kurs(k, 'nomi'); }
   function kTavsif(k) { return TIL.kurs(k, 'tavsif'); }
   function amaliyKarta(kid, t, a) {
     var n = S.amal[kid + '/' + t.id + '/' + a.id];
-    return '<a class="ish-karta ish-' + a.tur + '" href="#/a/' + kid + '/' + t.id + '/' + a.id + '"><span class="ish-rasm" aria-hidden="true">' + (ISH_RASM[a.id] || ISH_RASM[a.tur] || '') + '</span><span class="ish-matn"><strong>' + esc(a.nomi) + '</strong><small>' + esc(/^(oyin|vk)$/.test(a.tur) && a.izoh || t.nomi) + '</small><b class="ish-tugma">' + (n ? '✓ ' + n.eng + ' / ' + n.jami : '▶ ' + T(AMALIY[a.tur])) + '</b></span></a>';
+    return '<a class="ish-karta ish-' + a.tur + '" href="#/a/' + kid + '/' + t.id + '/' + a.id + '"><span class="ish-rasm" aria-hidden="true">' + (ISH_RASM[a.id] || ISH_RASM[a.tur] || '') + '</span><span class="ish-matn"><strong>' + esc(a.nomi) + '</strong><small>' + esc(/^(oyin|vk|scratch)$/.test(a.tur) && a.izoh || t.nomi) + '</small><b class="ish-tugma">' + (n ? '✓ ' + n.eng + ' / ' + n.jami : '▶ ' + T(AMALIY[a.tur])) + '</b></span></a>';
   }
   function amaliylar(kid, turlar) { var r = []; mavzular(kid).forEach(function (x) { (x.t.amaliyotlar || []).forEach(function (a) { if (turlar.indexOf(a.tur) >= 0) r.push(amaliyKarta(kid, x.t, a)); }); }); return r; }
   var ISH_RASM = (function () {
@@ -123,6 +123,8 @@
       yomgir: s('<rect width="96" height="72" rx="8" fill="#17505c"/><path d="M28 8c4 9 12 13 12 21a12 11 0 0 1-24 0c0-8 8-12 12-21ZM66 24c4 9 12 13 12 21a12 11 0 0 1-24 0c0-8 8-12 12-21Z" fill="#bae6fd"/><text x="28" y="35" font-size="13" font-weight="800" text-anchor="middle" fill="#0b2b33">A</text><text x="66" y="51" font-size="13" font-weight="800" text-anchor="middle" fill="#0b2b33">J</text>'),
       kod: kod('#f87171'), pykod: kod('#60a5fa'),
       logo: s('<rect x="6" y="5" width="84" height="62" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><path d="M48 12L72 54H24Z" fill="none" stroke="#0f766e" stroke-width="3"/><path d="M48 5l7 14H41Z" fill="#f59e0b"/>'),
+      scratch: s('<rect x="4" y="4" width="88" height="64" rx="7" fill="#fff" stroke="#e2e8f0"/><rect x="8" y="9" width="38" height="10" rx="5" fill="#ffbf00"/><rect x="8" y="21" width="34" height="9" rx="2" fill="#4c97ff"/><rect x="8" y="32" width="30" height="9" rx="2" fill="#ffab19"/><rect x="14" y="43" width="26" height="8" rx="2" fill="#4c97ff"/><rect x="8" y="53" width="30" height="5" rx="2" fill="#ffab19"/><rect x="50" y="9" width="38" height="52" rx="4" fill="#f8fafc" stroke="#e2e8f0"/><path d="M56 52h12V40h12" stroke="#2563eb" stroke-width="2.5" fill="none"/><circle cx="80" cy="34" r="6" fill="#0d9488"/><circle cx="80" cy="26" r="1.8" fill="#f59e0b"/>'),
+      ixtirochi: s('<rect x="4" y="4" width="88" height="64" rx="7" fill="#fbfaf6" stroke="#e7e2d6"/><rect x="12" y="14" width="22" height="22" rx="6" fill="#fff" stroke="#e2e8f0"/><text x="23" y="30" font-size="14" text-anchor="middle">⚡</text><text x="41" y="30" font-size="13" text-anchor="middle" fill="#64748b">+</text><rect x="48" y="14" width="22" height="22" rx="6" fill="#fff" stroke="#e2e8f0"/><text x="59" y="30" font-size="14" text-anchor="middle">🔩</text><rect x="30" y="42" width="36" height="20" rx="7" fill="#fff" stroke="#14b8a6" stroke-width="2"/><text x="48" y="56" font-size="12" text-anchor="middle">〰️</text><circle cx="78" cy="18" r="6" fill="#fde68a"/>'),
       vk: s('<rect x="8" y="4" width="80" height="52" rx="5" fill="#0f172a"/><rect x="12" y="8" width="72" height="44" fill="#2f8f9d"/><rect x="30" y="14" width="46" height="30" rx="2" fill="#fff"/><rect x="30" y="14" width="46" height="7" fill="#0f766e"/><path d="M17 14h8v7h-8ZM17 26h8v7h-8Z" fill="#fbbf24"/><path d="M40 56h16l3 10H37Z" fill="#475569"/>'),
       yozish: s('<rect x="6" y="14" width="84" height="50" rx="6" fill="#334155"/>' + kl)
     };
@@ -278,8 +280,11 @@
     }
     h += '<section class="dars" aria-label="' + T('Dars') + '"><div class="qadam-bosh"><span id="qadamSon"></span><div class="nuqtalar" id="nuqtalar"></div><button class="havola-tugma" id="hammasi" type="button">' + T('Hammasini bir sahifada') + '</button></div><div id="qadam"></div>' +
       '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="oldingi" type="button">' + T('← Oldingi') + '</button><button class="tugma" id="keyingi" type="button">' + T('Keyingi →') + '</button></div></section>';
-    h += '<section class="amaliyotlar' + (S.dars[kalit] ? ' ochildi' : '') + '" id="amaliyotlar"><h2>' + T('Amaliyotlar') + '</h2><p class="amal-izoh">' + (S.dars[kalit] ? T('Dars o‘qilgan ✓') + ' ' : '') + T('Darsni o‘qib bo‘lgach, bilimingizni shu amaliyotlarda mustahkamlang.') + '</p><div class="amal-royxat">';
-    (t.amaliyotlar || []).forEach(function (a, ai) {
+    var amalL = t.amaliyotlar || [], qolL = amalL.filter(function (a) { return AMALIY[a.tur]; }), testL = amalL.filter(function (a) { return !AMALIY[a.tur]; });
+    h += '<section class="amaliyotlar' + (S.dars[kalit] ? ' ochildi' : '') + '" id="amaliyotlar"><h2>' + T('Amaliyotlar') + '</h2><p class="amal-izoh">' + (S.dars[kalit] ? T('Dars o‘qilgan ✓') + ' ' : '') + T('Darsni o‘qib bo‘lgach, bilimingizni shu amaliyotlarda mustahkamlang.') + '</p>';
+    if (qolL.length) h += '<h3 class="amal-guruh">' + T('Amaliy ish — o‘zingiz bajarasiz') + '</h3><div class="ish-royxat amal-ishlar">' + qolL.map(function (a) { return amaliyKarta(kid, t, a); }).join('') + '</div>' + (testL.length ? '<h3 class="amal-guruh">' + T('Bilimni tekshirish') + '</h3>' : '');
+    h += '<div class="amal-royxat">';
+    testL.forEach(function (a, ai) {
       var n = S.amal[kalit + '/' + a.id], sn = amalHajm(a);
       h += '<a class="amal-karta" data-tur="' + esc(turRang(a.tur)) + '" href="#/a/' + kid + '/' + mid + '/' + a.id + '"><span class="amal-tile" aria-hidden="true">' + turBelgi(a.tur) + '</span><span class="amal-ich"><span class="amal-tepa"><strong>' + esc(a.nomi) + '</strong><span class="amal-nishon">' + T('{0}-amaliyot', ai + 1) + '</span></span><span class="amal-tur">' + turNomi(a.tur) + '</span>' +
         '<span class="amal-past">' + (n ? '<span class="amal-natija">' + yulduzHtml(yulduz(n.eng, n.jami)) + ' ' + n.eng + ' / ' + n.jami + '</span>' : '<span class="amal-natija yangi">' + (sn ? T('{0} ta savol', sn) : T('Hali bajarilmagan')) + '</span>') + '<span class="amal-och">' + T('Ochish') + '</span></span></span></a>';
@@ -366,15 +371,15 @@
     ham.addEventListener('click', function () { hammasi = !hammasi; ham.textContent = hammasi ? T('Bittadan ko‘rsatish') : T('Hammasini bir sahifada'); chiz(); });
     chiz();
   }
-  function turNomi(t) { return T({ test: 'Test', tf: 'To‘g‘ri yoki noto‘g‘ri', moslash: 'Moslashtirish', oyin: 'O‘yin', logo: 'Amaliy: LOGO', javob: 'Javobni yozing', kod: 'Amaliy: kod yozish', pykod: 'Amaliy: Python dasturi', yozish: 'Amaliy: tez yozish', rasm: 'Rasmli savollar', saralash: 'Saralash', tartib: 'Tartiblash', sichqon: 'Sichqoncha mashqi', tugma: 'Klaviatura mashqi', yol: 'Robot yo‘li', xotira: 'Xotira o‘yini', vk: 'Virtual kompyuter' }[t] || 'Amaliyot'); }
+  function turNomi(t) { return T({ test: 'Test', tf: 'To‘g‘ri yoki noto‘g‘ri', moslash: 'Moslashtirish', oyin: 'O‘yin', logo: 'Amaliy: LOGO', scratch: 'Amaliy: Scratch sahnasi', javob: 'Javobni yozing', kod: 'Amaliy: kod yozish', pykod: 'Amaliy: Python dasturi', yozish: 'Amaliy: tez yozish', rasm: 'Rasmli savollar', saralash: 'Saralash', tartib: 'Tartiblash', sichqon: 'Sichqoncha mashqi', tugma: 'Klaviatura mashqi', yol: 'Robot yo‘li', xotira: 'Xotira o‘yini', vk: 'Virtual kompyuter' }[t] || 'Amaliyot'); }
 
   /* Amaliyot kartasi: rangli plitka va belgi (tur bo‘yicha) */
-  function turRang(t) { return { test: 'kok', tf: 'sariq', moslash: 'binafsha', oyin: 'yashil', saralash: 'yashil', rasm: 'pushti', tartib: 'binafsha', javob: 'kok', logo: 'sariq', kod: 'qizil', pykod: 'kok', yozish: 'kulrang', vk: 'yashil', sichqon: 'pushti', tugma: 'kulrang', yol: 'sariq', xotira: 'binafsha' }[t] || 'kok'; }
+  function turRang(t) { return { test: 'kok', tf: 'sariq', moslash: 'binafsha', oyin: 'yashil', saralash: 'yashil', rasm: 'pushti', tartib: 'binafsha', javob: 'kok', logo: 'sariq', scratch: 'sariq', kod: 'qizil', pykod: 'kok', yozish: 'kulrang', vk: 'yashil', sichqon: 'pushti', tugma: 'kulrang', yol: 'sariq', xotira: 'binafsha' }[t] || 'kok'; }
   function turBelgi(t) {
     var d = { test: '<path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="4"/>', tf: '<path d="M5 12l3 3 5-6"/><path d="M15 9l5 5M20 9l-5 5"/>', moslash: '<circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="18" cy="17" r="2"/><path d="M8 7l8 10M8 17l8-10"/>',
       oyin: '<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10v5M5.5 12.5h5M15.5 11.5h.01M17.5 13.5h.01"/>', saralash: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
       rasm: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>', tartib: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', javob: '<path d="M4 20h4l10-10-4-4L4 16v4zM13 7l4 4"/>',
-      logo: '<path d="M12 3l8 15H4z"/>', kod: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>', pykod: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>', yozish: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+      logo: '<path d="M12 3l8 15H4z"/>', scratch: '<rect x="3" y="4" width="12" height="5" rx="2.5"/><rect x="3" y="11" width="10" height="4" rx="1"/><rect x="6" y="17" width="9" height="3" rx="1"/><path d="M18 8v12"/>', kod: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>', pykod: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>', yozish: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
       vk: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', sichqon: '<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/>', tugma: '<rect x="4" y="6" width="16" height="12" rx="3"/><path d="M8 12h8"/>', yol: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/>',
       xotira: '<rect x="3" y="4" width="8" height="11" rx="2"/><rect x="13" y="9" width="8" height="11" rx="2"/>' };
     return '<svg viewBox="0 0 24 24">' + (d[t] || d.test) + '</svg>';
@@ -394,7 +399,7 @@
     h += '<header class="mavzu-bosh"><span class="bolim-nomi">' + turNomi(a.tur) + '</span><h1>' + esc(a.nomi) + '</h1>' + (a.izoh ? '<p>' + esc(a.izoh) + '</p>' : '') + '</header><div id="amal"></div>';
     sahifa(h, a.nomi);
     var joy = document.getElementById('amal');
-    if (/^(kod|pykod|logo)$/.test(a.tur)) document.body.classList.add('keng', 'ishda');
+    if (/^(kod|pykod|logo|scratch)$/.test(a.tur)) document.body.classList.add('keng', 'ishda');
     var orqaga = '#/m/' + kid + '/' + mid;
     if (a.tur === 'test' || a.tur === 'tf' || a.tur === 'rasm' || a.tur === 'saralash') testIshla(joy, a, kalit, orqaga);
     else if (a.tur === 'moslash') moslashIshla(joy, a, kalit, orqaga);
@@ -404,6 +409,7 @@
     else if (a.tur === 'kod') kodIshla(joy, a, kalit, orqaga);
     else if (a.tur === 'pykod') vazifalar(joy, a, kalit, orqaga, a.vazifalar, function (el, v, ok) { LAB.python(el, v, ok, kalit + '#' + a.vazifalar.indexOf(v)); });
     else if (a.tur === 'yozish') yozishIshla(joy, a, kalit, orqaga);
+    else if (a.tur === 'scratch') vazifalar(joy, a, kalit, orqaga, a.vazifalar, function (el, v, ok) { window.SCRATCH.ishla(el, v, ok, kalit + '#' + a.vazifalar.indexOf(v)); });
     else if (OYINLAR[a.tur]) vazifalar(joy, a, kalit, orqaga, a.vazifalar, OYINLAR[a.tur]);
   }
 

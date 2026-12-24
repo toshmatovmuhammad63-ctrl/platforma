@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kompyuter ixtirochisi — birlashtiring va kashf qiling</title>
+<meta name="claude:search" content="Kompyuter mavzusidagi kashfiyot o‘yini: narsalarni bir-birining ustiga qo‘yib birlashtirasiz va yangi narsa ochasiz. Elektr, qum, metall va g‘oyadan boshlab kompyuter, internet va sun’iy intellektgacha 99 ta kashfiyot. Alkimyo uslubidagi birlashtirish o‘yini.">
+<meta name="theme-color" content="#0b2b33">
+<style>
+@font-face{font-family:"Inter";font-display:swap;font-weight:100 900;src:url(../shrift/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Inter";font-display:swap;font-weight:100 900;src:url(../shrift/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
+*{box-sizing:border-box}
+:root{--fon:#eef2f6;--karta:#fff;--matn:#0f172a;--sus:#64748b;--chiziq:#e2e8f0;--asos:#0d9488;--asos2:#0f766e;--binafsha:#6d28d9;--ok:#16a34a;--xato:#dc2626;--shrift:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+html,body{margin:0;height:100%;background:var(--fon);color:var(--matn);font:15px/1.45 var(--shrift);-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.ix{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;height:100vh;height:100dvh;padding:12px}
+/* Ish stoli */
+.st{position:relative;min-width:0;min-height:0;border-radius:20px;overflow:hidden;background:#fbfaf6;background-image:linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px);background-size:48px 48px;box-shadow:inset 0 0 0 1px #e7e2d6,0 6px 20px rgba(15,23,42,.06);touch-action:none;user-select:none;-webkit-user-select:none}
+.st-bosh{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#94a3b8;padding:24px;pointer-events:none;font-size:15px}
+.st-bosh b{display:block;color:#475569;font-size:18px;margin-bottom:6px}
+.el{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:2px;width:92px;margin:-34px 0 0 -46px;cursor:grab;touch-action:none;z-index:2;transition:filter .15s}
+.el .b{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:34px;line-height:1;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.08),0 4px 14px rgba(15,23,42,.08);overflow:hidden}
+.el .b img{width:100%;height:100%;object-fit:contain;background:#fff;padding:3px}
+.el .n{font-size:12.5px;font-weight:600;color:#334155;background:rgba(255,255,255,.88);padding:1px 7px;border-radius:8px;max-width:92px;text-align:center;line-height:1.25;word-break:break-word}
+.el.ush{cursor:grabbing;z-index:20;filter:drop-shadow(0 10px 18px rgba(15,23,42,.22))}
+.el.ush .b{transform:scale(1.08)}
+.el.tan .b{box-shadow:0 0 0 3px var(--asos),0 4px 14px rgba(15,23,42,.12)}
+.el.yaqin .b{box-shadow:0 0 0 3px #f59e0b,0 4px 14px rgba(15,23,42,.12)}
+.el.yangi .b{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.el.silk{animation:silk .4s}
+@keyframes pop{0%{transform:scale(.2)}100%{transform:scale(1)}}
+@keyframes silk{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.chaqin{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.55),rgba(250,204,21,0) 70%);pointer-events:none;animation:chaq .6s ease-out forwards;z-index:1}
+@keyframes chaq{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.info{position:absolute;left:12px;top:12px;width:min(330px,calc(100% - 24px));background:#fff;border-radius:16px;padding:12px 14px 12px;box-shadow:0 8px 28px rgba(15,23,42,.14);z-index:30;display:none}
+.info.bor{display:block;animation:kir .25s ease-out}
+@keyframes kir{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.info-t{display:flex;gap:10px;align-items:center}
+.info-t .b{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:28px;background:#f1f5f9;flex:none;overflow:hidden}
+.info-t .b img{width:100%;height:100%;object-fit:contain;background:#fff}
+.info-t strong{display:block;font-size:17px;line-height:1.2}
+.info-t small{color:var(--sus);font-size:12.5px}
+.info p{margin:8px 0 6px;color:#334155;font-size:14px}
+.info .tk{font-size:13px;color:var(--sus);display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.info .tk b{font-weight:600;color:#334155}
+.info .yop{position:absolute;right:6px;top:6px;border:0;background:transparent;width:32px;height:32px;border-radius:8px;color:#94a3b8;font-size:18px}
+.info .nishon{display:inline-block;background:#ecfdf5;color:#047857;font-weight:700;font-size:11.5px;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.past{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:25;pointer-events:none}
+.songgi{pointer-events:auto;background:rgba(255,255,255,.92);border:1px solid #e7e2d6;border-radius:12px;padding:6px 10px;font-size:13px;color:var(--sus);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.songgi b{color:var(--matn)}
+.past .bo{flex:1}
+.past button{pointer-events:auto;border:1px solid #e2e8f0;background:#fff;border-radius:12px;min-height:40px;padding:6px 12px;font-weight:600;font-size:13.5px;color:#334155;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.xabar{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.xabar.bor{opacity:1}
+.xabar.yangi{background:linear-gradient(135deg,#0d9488,#2563eb)}
+/* Panel */
+.pn{min-height:0;display:flex;flex-direction:column;background:var(--karta);border-radius:20px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 20px rgba(15,23,42,.05);overflow:hidden}
+.pn-bosh{padding:14px 14px 8px}
+.pn-q{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pn-q h1{margin:0;font-size:17px}
+.pn-q span{font-weight:700;font-variant-numeric:tabular-nums;color:var(--sus);font-size:14px}
+.pn-q span b{color:var(--matn)}
+.chiz{height:6px;border-radius:3px;background:#eef2f6;margin:8px 0 10px;overflow:hidden}
+.chiz i{display:block;height:100%;width:0;background:linear-gradient(90deg,#14b8a6,#2563eb);transition:width .4s}
+.yorliq{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.yorliq::-webkit-scrollbar{display:none}
+.yorliq button{flex:none;border:0;background:#f1f5f9;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;color:#475569;min-height:34px}
+.yorliq button[aria-pressed=true]{background:var(--binafsha);color:#fff}
+.izla{margin-top:8px;width:100%;border:1px solid var(--chiziq);border-radius:12px;padding:9px 12px;font-size:14px;background:#f8fafc}
+.izla:focus{outline:2px solid var(--asos);outline-offset:0;background:#fff}
+.tor{flex:1;min-height:0;overflow-y:auto;padding:6px 10px 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;align-content:start;touch-action:pan-y}
+.nr{border:0;background:transparent;border-radius:14px;padding:6px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:84px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.nr:hover{background:#f1f5f9}
+.nr .b{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:28px;line-height:1;background:#f8fafc;box-shadow:inset 0 0 0 1px #eef2f6;overflow:hidden}
+.nr .b img{width:100%;height:100%;object-fit:contain;background:#fff;padding:2px}
+.nr small{font-size:11.5px;font-weight:600;color:#334155;text-align:center;line-height:1.2;word-break:break-word}
+.nr.yangi .b{box-shadow:0 0 0 2px #14b8a6}
+.nr.maslahat .b{animation:puls 1s infinite}
+@keyframes puls{0%,100%{box-shadow:0 0 0 2px #f59e0b}50%{box-shadow:0 0 0 7px rgba(245,158,11,.25)}}
+.bosh-yoq{grid-column:1/-1;color:var(--sus);text-align:center;padding:20px 8px;font-size:14px}
+.pn-past{padding:10px 12px 12px;border-top:1px solid var(--chiziq);display:flex;flex-direction:column;gap:8px}
+.pn-past .tg{display:flex;gap:8px}
+.pn-past button{flex:1;border:0;border-radius:12px;min-height:44px;font-weight:700;font-size:14px}
+.m-tug{background:#fef3c7;color:#92400e}
+.q-tug{background:#f1f5f9;color:#334155}
+.m-matn{font-size:13px;color:#92400e;background:#fffbeb;border-radius:10px;padding:8px 10px;display:none}
+.m-matn.bor{display:block}
+.manba{font-size:11.5px;color:#94a3b8;text-align:center;text-decoration:none}.manba:hover{text-decoration:underline}
+.mq{display:grid;gap:6px;padding:6px 12px 12px;overflow-y:auto}
+.mq div{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:#f8fafc;font-size:14px}
+.mq div i{font-style:normal;font-size:22px;width:30px;text-align:center}
+.mq div.ok{background:#ecfdf5;color:#065f46}
+.mq div.ok::after{content:"✓";margin-left:auto;font-weight:800;color:var(--ok)}
+.mq h2{font-size:14px;margin:6px 0 0;color:var(--sus);font-weight:600}
+.parda{position:fixed;inset:0;background:rgba(15,23,42,.45);display:grid;place-items:center;z-index:100;padding:16px}
+.parda>div{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.parda h2{margin:6px 0 6px;font-size:21px}.parda p{color:#475569;margin:6px 0 14px}
+.parda .kb{font-size:52px}
+.parda button{border:0;border-radius:12px;min-height:46px;padding:0 18px;font-weight:700;background:var(--asos);color:#fff;font-size:15px;margin:4px}
+.parda button.ik{background:#f1f5f9;color:#334155}
+.sudr{position:fixed;left:0;top:0;pointer-events:none;z-index:200;margin:-34px 0 0 -46px}
+@media (max-width:760px){
+  .ix{grid-template-columns:1fr;grid-template-rows:minmax(260px,52vh) minmax(0,1fr);padding:8px;gap:8px;height:auto;min-height:100dvh}
+  .ix{height:100dvh}
+  .st{border-radius:16px}
+  .pn{border-radius:16px}
+  .tor{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  .info{padding:10px 12px}
+  .info p{font-size:13.5px;margin:6px 0 4px}
+  .el{width:84px;margin:-30px 0 0 -42px}
+  .el .b{width:50px;height:50px;font-size:30px;border-radius:14px}
+  .songgi{font-size:12px}
+  .past button{min-height:36px;padding:4px 10px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ix">
+  <main class="st" id="st" aria-label="Ish stoli">
+    <div class="st-bosh" id="stBosh"><div><b>Ikkita narsani bir-birining ustiga qo‘ying</b>O‘ngdagi ro‘yxatdan narsani bosing yoki sudrab olib keling.<br>Elektr + Metall = ?</div></div>
+    <div class="info" id="info" role="status"></div>
+    <div class="xabar" id="xabar" aria-live="polite"></div>
+    <div class="past"><span class="songgi" id="songgi" hidden></span><span class="bo"></span><button type="button" id="tartib" title="Narsalarni chiroyli joylash">⇲ Tartiblash</button><button type="button" id="tozala" title="Ish stolini tozalash">🧹 Tozalash</button></div>
+  </main>
+  <aside class="pn" aria-label="Narsalar">
+    <div class="pn-bosh">
+      <div class="pn-q"><h1>Kompyuter ixtirochisi</h1><span><b id="son">4</b> / <span id="jami"></span></span></div>
+      <div class="chiz"><i id="chiz"></i></div>
+      <div class="yorliq" id="yorliq" role="toolbar" aria-label="Bo‘limlar"></div>
+      <input class="izla" id="izla" type="search" placeholder="Qidirish…" aria-label="Narsani qidirish" autocomplete="off">
+    </div>
+    <div class="tor" id="tor"></div>
+    <div class="mq" id="mq" hidden></div>
+    <div class="pn-past">
+      <div class="m-matn" id="mMatn"></div>
+      <div class="tg"><button type="button" class="m-tug" id="maslahat">💡 Maslahat</button><button type="button" class="q-tug" id="maqsadTug" aria-pressed="false">🎯 Maqsadlar</button></div>
+      <a class="manba" href="foto/MUALLIFLIK.txt" target="_blank" rel="noopener">Suratlar manbasi, mualliflari va litsenziyalari</a>
+    </div>
+  </aside>
+</div>
+<script>
+/* Kompyuter ixtirochisi: narsalar va retseptlar. [id, nomi, belgi, bo'lim, izoh, foto?] ; retsept: [a, b, natija] */
+var IXT = {
+bolimlar: [['asos', 'Asos'], ['material', 'Materiallar'], ['qism', 'Qismlar'], ['qurilma', 'Qurilmalar'], ['malumot', 'Ma’lumot'], ['dastur', 'Dasturlar'], ['internet', 'Internet'], ['si', 'Sun’iy intellekt']],
+boshi: ['elektr', 'qum', 'metall', 'goya'],
+narsalar: [
+ ['elektr', 'Elektr', '⚡', 'asos', 'Kompyuterning har bir qismi elektr toki bilan ishlaydi.'],
+ ['qum', 'Qum', '🏜️', 'asos', 'Oddiy qumda kremniy ko‘p. Undan protsessor va xotira chiplari yasaladi.'],
+ ['metall', 'Metall', '🔩', 'asos', 'Mis, alyumin va oltin simlar, korpus va radiatorlar uchun kerak.'],
+ ['goya', 'G‘oya', '💡', 'asos', 'Har bir ixtiro inson fikridan boshlanadi.'],
+ ['sim', 'Sim', '〰️', 'material', 'Metall elektr tokini o‘tkazadi. Sim qismlarni bir-biriga ulaydi.'],
+ ['issiqlik', 'Issiqlik', '🔥', 'material', 'Simdan tok o‘tganda u qiziydi. Shuning uchun kompyuterni sovutish kerak.'],
+ ['kremniy', 'Kremniy', '🪨', 'material', 'Qumdan tozalab olinadigan yarimo‘tkazgich. Barcha mikrosxemalar asosi.'],
+ ['shisha', 'Shisha', '🪟', 'material', 'Qum juda qizdirilsa, shishaga aylanadi. Ekran va linzalar shishadan.'],
+ ['magnit', 'Magnit', '🧲', 'material', 'Simli g‘altakdan tok o‘tsa, u magnitga aylanadi (elektromagnit).'],
+ ['nur', 'Nur', '🔦', 'material', 'Elektr shisha lampada yorug‘lik beradi. Optik sichqoncha va skaner nur bilan ishlaydi.'],
+ ['mantiq', 'Mantiq', '🧠', 'malumot', 'G‘oyalarni tartib bilan bog‘lash: «agar … bo‘lsa, unda …».'],
+ ['signal', 'Signal', '〽️', 'malumot', 'Elektr orqali uzatilgan xabar. Bor yoki yo‘q bo‘lishi mumkin.'],
+ ['bit', 'Bit', '0️⃣', 'malumot', 'Eng kichik axborot birligi: 0 yoki 1. Signal bor — 1, yo‘q — 0.'],
+ ['bayt', 'Bayt', '🔢', 'malumot', '8 bit = 1 bayt. Bitta harf odatda 1 baytda saqlanadi.'],
+ ['kilobayt', 'Kilobayt', '📦', 'malumot', '1 KB = 1024 bayt. Qisqa matnli hujjat shuncha joy oladi.'],
+ ['megabayt', 'Megabayt', '🗃️', 'malumot', '1 MB = 1024 KB. Bitta surat yoki qo‘shiq bir necha MB bo‘ladi.'],
+ ['gigabayt', 'Gigabayt', '💽', 'malumot', '1 GB = 1024 MB. Bitta film taxminan 1–4 GB.'],
+ ['terabayt', 'Terabayt', '🏛️', 'malumot', '1 TB = 1024 GB. Zamonaviy qattiq disklar 1–4 TB bo‘ladi.'],
+ ['harf', 'Harf', '🔤', 'malumot', 'Kompyuter har bir harfni son (kod) bilan saqlaydi. Masalan, «A» = 65.'],
+ ['hujjat', 'Hujjat', '📄', 'malumot', 'Harflardan so‘z, so‘zlardan matn — hujjat hosil bo‘ladi.'],
+ ['tranzistor', 'Tranzistor', '🎛️', 'qism', 'Tokni yoqib-o‘chiradigan juda kichik kalit. Protsessorda milliardlab bor.'],
+ ['sxema', 'Mantiqiy sxema', '🔣', 'qism', 'Tranzistorlardan VA, YOKI, EMAS sxemalari yig‘iladi. Ular bitlar ustida amal bajaradi.'],
+ ['mikrosxema', 'Mikrosxema', '🔲', 'qism', 'Kremniy bo‘lagiga joylangan millionlab sxemalar. Uni «chip» ham deyishadi.'],
+ ['protsessor', 'Protsessor', '🧮', 'qism', 'Kompyuterning «miyasi»: hamma hisob-kitob va buyruqlarni bajaradi.', 'protsessor'],
+ ['ram', 'Operativ xotira', '🟩', 'qism', 'RAM ishlayotgan dasturlarni vaqtincha saqlaydi. Kompyuter o‘chsa, tozalanadi.', 'ram'],
+ ['hdd', 'Qattiq disk', '💿', 'qism', 'HDD aylanuvchi magnit disklarda ma’lumotni uzoq vaqt saqlaydi.', 'hdd'],
+ ['ssd', 'SSD disk', '💾', 'qism', 'Mikrosxemali disk: HDD dan bir necha barobar tez va shovqinsiz.', 'ssd-m2'],
+ ['plata', 'Elektron plata', '🟢', 'qism', 'Mikrosxemalar o‘rnatiladigan va mis yo‘lakchalar bilan ulangan taxta.'],
+ ['onaplata', 'Ona plata', '🧩', 'qism', 'Protsessor, xotira va boshqa qismlar ulanadigan asosiy plata.', 'ona-plata'],
+ ['korpus', 'Korpus', '🗳️', 'qism', 'Kompyuter qismlarini himoya qiladigan metall quti.', 'korpus-bosh'],
+ ['radiator', 'Radiator', '♨️', 'qism', 'Metall qanotchalar issiqlikni havoga tarqatadi.'],
+ ['kuler', 'Kuler', '🌀', 'qism', 'Radiator va ventilyator: protsessorni qizib ketishdan saqlaydi.', 'kuler'],
+ ['quvvat', 'Quvvat bloki', '🔌', 'qism', 'Rozetkadagi tokni kompyuter qismlari uchun mos tokka aylantiradi.', 'blok-pitaniya'],
+ ['batareya', 'Batareya', '🔋', 'qism', 'Elektrni saqlab turadi. Noutbuk va telefon rozetkasiz ishlaydi.', 'batareya'],
+ ['videokarta', 'Videokarta', '🎴', 'qism', 'Ekrandagi tasvirni hisoblaydi. O‘yin va video uchun muhim.', 'videokarta'],
+ ['ekran', 'Ekran', '📺', 'qism', 'Shisha va signal: nuqtalar (piksellar) yonib, tasvir hosil qiladi.'],
+ ['tugma', 'Tugma', '⏺️', 'qism', 'Bosilganda signal yuboradi. Klaviatura, sichqoncha tugmalari shunday ishlaydi.'],
+ ['motor', 'Motor', '⚙️', 'qism', 'Magnit va elektr harakat hosil qiladi. Disk, ventilyator va robotlar motor bilan aylanadi.'],
+ ['tizimbloki', 'Tizim bloki', '🖥️', 'qurilma', 'Korpus ichida ona plata, protsessor, xotira va disklar turadi.'],
+ ['monitor', 'Monitor', '🖥', 'qurilma', 'Chiqarish qurilmasi: kompyuter natijasini tasvir qilib ko‘rsatadi.', 'monitor'],
+ ['kompyuter', 'Kompyuter', '💻', 'qurilma', 'Ma’lumotni qabul qiladi, qayta ishlaydi, saqlaydi va natijani chiqaradi.', 'kompyuter'],
+ ['klaviatura', 'Klaviatura', '⌨️', 'qurilma', 'Kiritish qurilmasi: harf va buyruqlarni kompyuterga yuboradi.', 'klaviatura'],
+ ['sichqoncha', 'Sichqoncha', '🖱️', 'qurilma', 'Kiritish qurilmasi: nur bilan harakatni sezadi va ko‘rsatkichni yuritadi.', 'sichqoncha'],
+ ['karnay', 'Karnay', '🔈', 'qurilma', 'Chiqarish qurilmasi: magnit signalga qarab tebranib, tovush chiqaradi.', 'karnay'],
+ ['tovush', 'Tovush', '🎵', 'malumot', 'Havo tebranishi. Kompyuter uni raqamlarga aylantirib saqlaydi.'],
+ ['mikrofon', 'Mikrofon', '🎙️', 'qurilma', 'Kiritish qurilmasi: tovushni elektr signaliga aylantiradi.', 'mikrofon'],
+ ['quloqchin', 'Quloqchin', '🎧', 'qurilma', 'Ikkita kichik karnay: tovushni faqat siz eshitasiz.', 'quloqchin'],
+ ['printer', 'Printer', '🖨️', 'qurilma', 'Chiqarish qurilmasi: hujjatni qog‘ozga chop etadi. Lazer printer nur bilan ishlaydi.', 'printer'],
+ ['skaner', 'Skaner', '📠', 'qurilma', 'Kiritish qurilmasi: shisha ustidagi qog‘ozni nur bilan o‘qib, rasmga aylantiradi.', 'skaner'],
+ ['kamera', 'Kamera', '📷', 'qurilma', 'Linza (shisha) va sensor (mikrosxema) tasvirni raqamga aylantiradi.'],
+ ['sensorli', 'Sensorli ekran', '👆', 'qurilma', 'Ham kiritish, ham chiqarish: barmoq tekkan joyni sezadi.', 'sensorli'],
+ ['noutbuk', 'Noutbuk', '💻', 'qurilma', 'Batareyali, yig‘ma kompyuter: hamma qismi bitta korpusda.'],
+ ['smartfon', 'Smartfon', '📱', 'qurilma', 'Cho‘ntak kompyuteri: sensorli ekran, kamera, mikrofon va batareya bir joyda.', 'telefon'],
+ ['planshet', 'Planshet', '📲', 'qurilma', 'Katta ekranli smartfon: kitob o‘qish va dars uchun qulay.'],
+ ['algoritm', 'Algoritm', '📋', 'dastur', 'Masalani yechish uchun aniq qadamlar ketma-ketligi.'],
+ ['til', 'Dasturlash tili', '🧑‍💻', 'dastur', 'Algoritmni kompyuter tushunadigan qilib yozish tili: Python, JavaScript, Scratch.'],
+ ['dastur', 'Dastur', '📜', 'dastur', 'Dasturlash tilida yozilgan buyruqlar. Kompyuter ularni birma-bir bajaradi.'],
+ ['os', 'Operatsion tizim', '🪟', 'dastur', 'Boshqa dasturlarni boshqaradigan asosiy dastur: Windows, Android, macOS.'],
+ ['fayl', 'Fayl', '🗒️', 'dastur', 'Diskda nomi bilan saqlangan ma’lumot: hisobot.docx, rasm.png.'],
+ ['papka', 'Papka', '📁', 'dastur', 'Fayllarni tartib bilan guruhlash uchun joy.'],
+ ['arxiv', 'Arxiv (ZIP)', '🗜️', 'dastur', 'Siqish algoritmi papkani bitta kichik faylga joylaydi.'],
+ ['word', 'Matn muharriri', '📝', 'dastur', 'Hujjat yozish va bezash dasturi: Word, Google Docs.'],
+ ['kalkulyator', 'Kalkulyator', '🧮', 'dastur', 'Hisob-kitob dasturi. Protsessor sonlar bilan juda tez ishlaydi.'],
+ ['jadval', 'Elektron jadval', '📊', 'dastur', 'Kataklarda formulalar bilan hisoblaydigan dastur: Excel.'],
+ ['rasm', 'Raqamli rasm', '🖼️', 'malumot', 'Rasm — piksellar to‘plami. Har piksel rangi son bilan saqlanadi.'],
+ ['video', 'Video', '🎬', 'malumot', 'Sekundiga 24–60 ta rasm ketma-ket ko‘rsatiladi.'],
+ ['taqdimot', 'Taqdimot', '📽️', 'dastur', 'Slaydlarda matn va rasm: PowerPoint, Google Slides.'],
+ ['oyin', 'Kompyuter o‘yini', '🎮', 'dastur', 'Dastur va videokarta birgalikda jonli tasvir yaratadi.'],
+ ['virus', 'Virus', '🦠', 'dastur', 'O‘zini fayllarga ko‘chirib tarqaladigan zararli dastur.'],
+ ['antivirus', 'Antivirus', '🛡️', 'dastur', 'Zararli dasturlarni topib, yo‘q qiladigan himoya dasturi.'],
+ ['qulf', 'Qulf', '🔒', 'material', 'Faqat egasi ocha oladigan himoya.'],
+ ['parol', 'Parol', '🔑', 'dastur', 'Hisobni himoya qiladigan maxfiy so‘z. Kamida 12 belgi, harf, raqam va belgi aralash bo‘lsin.'],
+ ['tarmoq', 'Tarmoq', '🕸️', 'internet', 'Ikki va undan ortiq kompyuter ulansa, tarmoq hosil bo‘ladi.'],
+ ['lan', 'Tarmoq kabeli', '🔗', 'internet', 'Ichida 8 ta sim bor (RJ-45). Kompyuterni routerga ulaydi.', 'lan'],
+ ['kommutator', 'Kommutator', '🔀', 'internet', 'Bitta xonadagi ko‘p kompyuterni bir tarmoqqa ulaydi.', 'kommutator'],
+ ['router', 'Router', '📡', 'internet', 'Tarmoqlarni bog‘laydi va ma’lumotni to‘g‘ri manzilga yo‘naltiradi.', 'router'],
+ ['modem', 'Modem', '📟', 'internet', 'Uyingizni provayder liniyasi orqali internetga ulaydi.', 'modem'],
+ ['wifi', 'Wi-Fi', '📶', 'internet', 'Simsiz tarmoq: radio to‘lqinlar orqali ma’lumot uzatiladi.'],
+ ['internet', 'Internet', '🌐', 'internet', 'Butun dunyodagi tarmoqlarning tarmog‘i.'],
+ ['brauzer', 'Brauzer', '🧭', 'internet', 'Veb-saytlarni ochadigan dastur: Chrome, Edge, Firefox.'],
+ ['html', 'HTML', '🏷️', 'internet', 'Veb-sahifa tuzilishini teglar bilan yozadigan til.'],
+ ['sayt', 'Veb-sayt', '🗺️', 'internet', 'Internetga joylangan HTML sahifalar to‘plami.'],
+ ['pochta', 'Elektron pochta', '📧', 'internet', 'Internet orqali xat yuborish: ism@pochta.uz.'],
+ ['fishing', 'Fishing', '🎣', 'internet', 'Parolingizni o‘g‘irlash uchun yuborilgan soxta xat. Havolani tekshirmasdan bosmang!'],
+ ['bulut', 'Bulut', '☁️', 'internet', 'Fayllaringiz internetdagi serverlarda saqlanadi: Google Drive.'],
+ ['qidiruv', 'Qidiruv tizimi', '🔎', 'internet', 'Milliardlab sahifa ichidan kerakligini algoritm bilan topadi.'],
+ ['videoaloqa', 'Video qo‘ng‘iroq', '📹', 'internet', 'Kamera va internet: uzoqdagi odam bilan yuzma-yuz gaplashish.'],
+ ['ijtimoiy', 'Ijtimoiy tarmoq', '💬', 'internet', 'Rasm va xabar almashadigan saytlar. Shaxsiy ma’lumotingizni ehtiyot qiling.'],
+ ['server', 'Server', '🗄️', 'internet', 'Kechayu kunduz ishlab, saytlar va fayllarni boshqalarga beradigan kuchli kompyuter.'],
+ ['kattamalumot', 'Katta ma’lumot', '🌊', 'si', 'Millionlab rasm, matn va raqamlar. SI shulardan o‘rganadi.'],
+ ['neyron', 'Neyron tarmoq', '🧬', 'si', 'Miyadagi neyronlarga o‘xshab ulangan hisob tugunlari.'],
+ ['si', 'Sun’iy intellekt', '🤖', 'si', 'Ma’lumotdan o‘rganib, o‘zi xulosa qiladigan dastur.'],
+ ['chatbot', 'Chatbot', '🗨️', 'si', 'Matn bilan suhbatlashadigan SI. Javobini doim tekshiring!'],
+ ['ovozli', 'Ovozli yordamchi', '🗣️', 'si', 'Gapingizni tushunib, ovoz bilan javob beradigan SI.'],
+ ['tarjimon', 'Tarjimon', '🌍', 'si', 'Bir tildagi matnni boshqa tilga o‘giradigan SI.'],
+ ['rassomsi', 'Rasm chizuvchi SI', '🎨', 'si', 'So‘z bilan tasvirlangan rasmni yaratadigan SI.'],
+ ['robot', 'Robot', '🦾', 'si', 'Motor, sensor va SI: o‘zi harakatlanib ish bajaradigan mashina.'],
+ ['dron', 'Dron', '🚁', 'si', 'Kamera va motorli uchuvchi robot.'],
+ ['avtomobil', 'Uchuvchisiz avtomobil', '🚗', 'si', 'Kameralar va SI yo‘lni ko‘rib, mashinani o‘zi boshqaradi.']
+],
+retseptlar: [
+ ['elektr', 'metall', 'sim'], ['elektr', 'sim', 'issiqlik'], ['qum', 'elektr', 'kremniy'], ['qum', 'issiqlik', 'shisha'], ['sim', 'metall', 'magnit'], ['elektr', 'shisha', 'nur'],
+ ['goya', 'goya', 'mantiq'], ['goya', 'elektr', 'signal'], ['signal', 'mantiq', 'bit'], ['bit', 'bit', 'bayt'], ['bayt', 'bayt', 'kilobayt'], ['kilobayt', 'kilobayt', 'megabayt'], ['megabayt', 'megabayt', 'gigabayt'], ['gigabayt', 'gigabayt', 'terabayt'],
+ ['bayt', 'goya', 'harf'], ['harf', 'harf', 'hujjat'],
+ ['kremniy', 'sim', 'tranzistor'], ['tranzistor', 'mantiq', 'sxema'], ['sxema', 'kremniy', 'mikrosxema'], ['mikrosxema', 'mantiq', 'protsessor'], ['mikrosxema', 'bayt', 'ram'], ['magnit', 'bayt', 'hdd'], ['mikrosxema', 'gigabayt', 'ssd'],
+ ['mikrosxema', 'sim', 'plata'], ['plata', 'protsessor', 'onaplata'], ['metall', 'metall', 'korpus'], ['metall', 'issiqlik', 'radiator'], ['radiator', 'motor', 'kuler'], ['elektr', 'plata', 'quvvat'], ['elektr', 'korpus', 'batareya'],
+ ['mikrosxema', 'ekran', 'videokarta'], ['shisha', 'signal', 'ekran'], ['metall', 'signal', 'tugma'], ['magnit', 'elektr', 'motor'],
+ ['korpus', 'onaplata', 'tizimbloki'], ['ekran', 'plata', 'monitor'], ['tizimbloki', 'monitor', 'kompyuter'],
+ ['tugma', 'harf', 'klaviatura'], ['tugma', 'nur', 'sichqoncha'], ['magnit', 'signal', 'karnay'], ['karnay', 'signal', 'tovush'], ['tovush', 'magnit', 'mikrofon'], ['karnay', 'karnay', 'quloqchin'],
+ ['hujjat', 'nur', 'printer'], ['shisha', 'nur', 'skaner'], ['shisha', 'mikrosxema', 'kamera'], ['ekran', 'tugma', 'sensorli'], ['kompyuter', 'batareya', 'noutbuk'], ['noutbuk', 'sensorli', 'smartfon'], ['smartfon', 'ekran', 'planshet'],
+ ['mantiq', 'goya', 'algoritm'], ['algoritm', 'harf', 'til'], ['til', 'kompyuter', 'dastur'], ['dastur', 'dastur', 'os'], ['hujjat', 'hdd', 'fayl'], ['hujjat', 'ssd', 'fayl'], ['fayl', 'fayl', 'papka'], ['papka', 'algoritm', 'arxiv'],
+ ['dastur', 'hujjat', 'word'], ['dastur', 'protsessor', 'kalkulyator'], ['kalkulyator', 'dastur', 'jadval'], ['kamera', 'ram', 'rasm'], ['kamera', 'bayt', 'rasm'], ['rasm', 'rasm', 'video'], ['rasm', 'word', 'taqdimot'], ['dastur', 'videokarta', 'oyin'],
+ ['dastur', 'fayl', 'virus'], ['virus', 'dastur', 'antivirus'], ['metall', 'mantiq', 'qulf'], ['qulf', 'harf', 'parol'],
+ ['kompyuter', 'kompyuter', 'tarmoq'], ['sim', 'bayt', 'lan'], ['tarmoq', 'lan', 'kommutator'], ['tarmoq', 'mikrosxema', 'router'], ['signal', 'lan', 'modem'], ['router', 'signal', 'wifi'], ['tarmoq', 'tarmoq', 'internet'], ['router', 'modem', 'internet'],
+ ['dastur', 'internet', 'brauzer'], ['til', 'hujjat', 'html'], ['html', 'internet', 'sayt'], ['hujjat', 'internet', 'pochta'], ['pochta', 'parol', 'fishing'], ['internet', 'hdd', 'bulut'], ['internet', 'ssd', 'bulut'], ['brauzer', 'algoritm', 'qidiruv'],
+ ['kamera', 'internet', 'videoaloqa'], ['rasm', 'internet', 'ijtimoiy'], ['kompyuter', 'internet', 'server'],
+ ['terabayt', 'internet', 'kattamalumot'], ['mantiq', 'tarmoq', 'neyron'], ['neyron', 'kattamalumot', 'si'], ['si', 'hujjat', 'chatbot'], ['si', 'mikrofon', 'ovozli'], ['chatbot', 'harf', 'tarjimon'], ['si', 'rasm', 'rassomsi'], ['si', 'motor', 'robot'], ['robot', 'kamera', 'dron'], ['si', 'kamera', 'avtomobil']
+]
+};
+
+</script>
+<script>
+(function () {
+'use strict';
+var $ = function (s) { return document.querySelector(s); };
+var N = {}, BOL = {}, R = {}, TARKIB = {};
+IXT.bolimlar.forEach(function (b) { BOL[b[0]] = b[1]; });
+IXT.narsalar.forEach(function (n) { N[n[0]] = { id: n[0], nom: n[1], belgi: n[2], bol: n[3], izoh: n[4], foto: n[5] }; });
+function kal(a, b) { return a < b ? a + '+' + b : b + '+' + a; }
+IXT.retseptlar.forEach(function (r) { R[kal(r[0], r[1])] = r[2]; (TARKIB[r[2]] = TARKIB[r[2]] || []).push([r[0], r[1]]); });
+var JAMI = IXT.narsalar.length;
+var MAQSAD = [['kompyuter', 'Birinchi kompyuterni yig‘ing'], ['klaviatura', 'Kiritish qurilmasini yarating'], ['printer', 'Chop etish qurilmasini yarating'], ['dastur', 'Birinchi dasturni yozing'], ['internet', 'Internetni kashf qiling'], ['sayt', 'Veb-sayt yarating'], ['antivirus', 'Kompyuterni viruslardan himoya qiling'], ['smartfon', 'Smartfon ixtiro qiling'], ['si', 'Sun’iy intellekt yarating'], ['robot', 'Robot yasang'], ['terabayt', 'Bitdan terabaytgacha boring']];
+
+/* Saqlash */
+var KALIT = 'ixtirochi-v1', H;
+try { H = JSON.parse(localStorage.getItem(KALIT)); } catch (e) {}
+if (!H || !H.top) H = { top: IXT.boshi.slice(), maslahat: 0, songgi: null };
+H.top = H.top.filter(function (x) { return N[x]; });
+IXT.boshi.forEach(function (x) { if (H.top.indexOf(x) < 0) H.top.push(x); });
+function saqla() { try { localStorage.setItem(KALIT, JSON.stringify(H)); } catch (e) {} }
+function yubor() { try { if (window.parent !== window) window.parent.postMessage({ platforma: 'amaliyot-tugadi', ball: H.top.length, jami: JAMI }, '*'); } catch (e) {} }
+
+/* Tovush */
+var ovoz = null;
+function tovush(f, d, t) { try { ovoz = ovoz || new (window.AudioContext || window.webkitAudioContext)(); var o = ovoz.createOscillator(), g = ovoz.createGain(); o.type = t || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.05, ovoz.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ovoz.currentTime + d); o.connect(g); g.connect(ovoz.destination); o.start(); o.stop(ovoz.currentTime + d); } catch (e) {} }
+
+function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function belgi(n) { return n.foto ? '<img src="foto/' + n.foto + '.jpg" alt="" draggable="false" loading="lazy" onerror="this.replaceWith(document.createTextNode(\'' + n.belgi + '\'))">' : n.belgi; }
+
+/* Panel */
+var bolim = 'hammasi', yangilar = {};
+function yorliqChiz() {
+  var bor = {}; H.top.forEach(function (x) { bor[N[x].bol] = 1; });
+  var l = [['hammasi', 'Hammasi']].concat(IXT.bolimlar.filter(function (b) { return bor[b[0]]; }));
+  $('#yorliq').innerHTML = l.map(function (b) { return '<button type="button" data-b="' + b[0] + '" aria-pressed="' + (b[0] === bolim) + '">' + esc(b[1]) + '</button>'; }).join('');
+}
+function torChiz() {
+  var q = $('#izla').value.trim().toLowerCase().replace(/[‘’ʻʼ`']/g, "'");
+  var l = H.top.map(function (x) { return N[x]; }).filter(function (n) { return (bolim === 'hammasi' || n.bol === bolim) && (!q || n.nom.toLowerCase().replace(/[‘’ʻʼ`']/g, "'").indexOf(q) >= 0); });
+  $('#tor').innerHTML = l.length ? l.map(function (n) { return '<button type="button" class="nr' + (yangilar[n.id] ? ' yangi' : '') + (masl && masl.a === n.id ? ' maslahat' : '') + '" data-id="' + n.id + '" title="' + esc(n.nom) + '"><span class="b">' + belgi(n) + '</span><small>' + esc(n.nom) + '</small></button>'; }).join('') : '<p class="bosh-yoq">Hech narsa topilmadi.</p>';
+  $('#son').textContent = H.top.length; $('#jami').textContent = JAMI;
+  $('#chiz').style.width = (H.top.length / JAMI * 100) + '%';
+}
+function maqsadChiz() {
+  $('#mq').innerHTML = '<h2>Kashf qiling — keyin nima bilan birlashishini o‘zingiz toping</h2>' + MAQSAD.map(function (m) { var ok = H.top.indexOf(m[0]) >= 0; return '<div class="' + (ok ? 'ok' : '') + '"><i>' + (ok ? N[m[0]].belgi : '❔') + '</i><span>' + esc(m[1]) + (ok ? ' — <b>' + esc(N[m[0]].nom) + '</b>' : '') + '</span></div>'; }).join('');
+}
+$('#yorliq').addEventListener('click', function (e) { var b = e.target.closest('[data-b]'); if (!b) return; bolim = b.getAttribute('data-b'); yorliqChiz(); torChiz(); });
+$('#izla').addEventListener('input', torChiz);
+$('#maqsadTug').addEventListener('click', function () { var o = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', o); $('#mq').hidden = !o; $('#tor').hidden = o; if (o) maqsadChiz(); });
+
+/* Ish stoli */
+var st = $('#st'), EL = [], tanlangan = null, zz = 3;
+function stOl() { return st.getBoundingClientRect(); }
+function joyla(e, x, y) { var r = stOl(); x = Math.max(40, Math.min(r.width - 40, x)); y = Math.max(40, Math.min(r.height - 60, y)); e.x = x; e.y = y; e.d.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+function yangiEl(id, x, y, yangi) {
+  var n = N[id], d = document.createElement('div');
+  d.className = 'el' + (yangi ? ' yangi' : ''); d.innerHTML = '<span class="b">' + belgi(n) + '</span><span class="n">' + esc(n.nom) + '</span>';
+  d.setAttribute('role', 'button'); d.setAttribute('aria-label', n.nom); d.tabIndex = 0;
+  st.appendChild(d); var e = { id: id, d: d, x: 0, y: 0 }; EL.push(e); joyla(e, x, y); ula(e);
+  $('#stBosh').hidden = true; return e;
+}
+function olib(e) { EL.splice(EL.indexOf(e), 1); e.d.remove(); if (tanlangan === e) tanlangan = null; if (!EL.length) $('#stBosh').hidden = false; }
+function boshJoy() { var r = stOl(); for (var k = 0; k < 40; k++) { var x = r.width * (0.25 + Math.random() * 0.5), y = r.height * (0.3 + Math.random() * 0.45); if (EL.every(function (e) { return Math.hypot(e.x - x, e.y - y) > 80; })) return [x, y]; } return [r.width / 2 + (Math.random() - 0.5) * 60, r.height / 2 + (Math.random() - 0.5) * 60]; }
+function yaqini(e) { var eng = null, m = 58; EL.forEach(function (o) { if (o === e) return; var d = Math.hypot(o.x - e.x, o.y - e.y); if (d < m) { m = d; eng = o; } }); return eng; }
+
+var xt;
+function xabar(t, yangi) { var x = $('#xabar'); x.innerHTML = t; x.className = 'xabar bor' + (yangi ? ' yangi' : ''); clearTimeout(xt); xt = setTimeout(function () { x.className = 'xabar'; }, 2200); }
+function info(id, yangi) {
+  var n = N[id], t = TARKIB[id], i = $('#info');
+  var tk = t ? '<div class="tk">Tarkibi: ' + t.filter(function (p) { return H.top.indexOf(p[0]) >= 0 && H.top.indexOf(p[1]) >= 0; }).slice(0, 2).map(function (p) { return '<b>' + N[p[0]].belgi + ' ' + esc(N[p[0]].nom) + '</b> + <b>' + N[p[1]].belgi + ' ' + esc(N[p[1]].nom) + '</b>'; }).join(' &nbsp;yoki&nbsp; ') + '</div>' : '<div class="tk">Boshlang‘ich narsa</div>';
+  i.innerHTML = '<button type="button" class="yop" aria-label="Yopish">✕</button><div class="info-t"><span class="b">' + belgi(n) + '</span><div><strong>' + esc(n.nom) + (yangi ? '<span class="nishon">Yangi!</span>' : '') + '</strong><small>' + esc(BOL[n.bol]) + '</small></div></div><p>' + esc(n.izoh) + '</p>' + tk;
+  i.className = 'info bor';
+  i.querySelector('.yop').addEventListener('click', function () { i.className = 'info'; });
+}
+function birlashtir(a, b) {
+  var c = R[kal(a.id, b.id)];
+  if (!c) { [a, b].forEach(function (e) { e.d.classList.remove('silk'); void e.d.offsetWidth; e.d.classList.add('silk'); }); tovush(180, 0.18, 'triangle'); xabar(esc(N[a.id].nom) + ' + ' + esc(N[b.id].nom) + ' — birikmadi'); return false; }
+  var x = b.x, y = b.y, yangi = H.top.indexOf(c) < 0;
+  olib(a); olib(b);
+  var ch = document.createElement('div'); ch.className = 'chaqin'; ch.style.left = x + 'px'; ch.style.top = y + 'px'; st.appendChild(ch); setTimeout(function () { ch.remove(); }, 700);
+  var e = yangiEl(c, x, y, true);
+  H.songgi = [a.id, b.id, c];
+  $('#songgi').hidden = false; $('#songgi').innerHTML = 'So‘nggi: ' + esc(N[a.id].nom) + ' + ' + esc(N[b.id].nom) + ' = <b>' + esc(N[c].nom) + '</b>';
+  if (yangi) {
+    H.top.push(c); yangilar[c] = 1; saqla(); yubor();
+    tovush(660, 0.12); setTimeout(function () { tovush(880, 0.18); }, 110);
+    xabar('✨ Yangi kashfiyot: ' + esc(N[c].nom), true);
+    if (masl && masl.c === c) maslTozala();
+    yorliqChiz(); torChiz(); if (!$('#mq').hidden) maqsadChiz();
+    var m = MAQSAD.filter(function (q) { return q[0] === c; })[0];
+    if (m) setTimeout(function () { tabrik(N[c].belgi, 'Maqsad bajarildi!', m[1] + ' — ' + N[c].nom + '. ' + N[c].izoh); }, 650);
+    if (H.top.length === JAMI) setTimeout(function () { tabrik('🏆', 'Hammasini kashf qildingiz!', JAMI + ' ta narsaning hammasini topdingiz. Siz haqiqiy kompyuter ixtirochisisiz!'); }, 900);
+  } else { tovush(520, 0.12); saqla(); }
+  info(c, yangi);
+  return e;
+}
+function tanla(e) { if (tanlangan) tanlangan.d.classList.remove('tan'); tanlangan = e; if (e) e.d.classList.add('tan'); }
+
+/* Sudrash */
+function ula(e) {
+  var d = e.d;
+  d.addEventListener('pointerdown', function (ev) {
+    if (ev.button > 0) return; ev.preventDefault();
+    var r = stOl(), dx = ev.clientX - r.left - e.x, dy = ev.clientY - r.top - e.y, x0 = ev.clientX, y0 = ev.clientY, sur = false, yq = null;
+    d.style.zIndex = ++zz; try { d.setPointerCapture(ev.pointerId); } catch (x) {}
+    function harakat(m) {
+      if (!sur && Math.hypot(m.clientX - x0, m.clientY - y0) < 6) return;
+      sur = true; d.classList.add('ush');
+      var r2 = stOl(); joyla(e, m.clientX - r2.left - dx, m.clientY - r2.top - dy);
+      var y2 = yaqini(e); if (y2 !== yq) { if (yq) yq.d.classList.remove('yaqin'); yq = y2; if (yq) yq.d.classList.add('yaqin'); }
+    }
+    function tamom(m) {
+      d.removeEventListener('pointermove', harakat); d.removeEventListener('pointerup', tamom); d.removeEventListener('pointercancel', tamom);
+      d.classList.remove('ush'); if (yq) yq.d.classList.remove('yaqin');
+      if (!sur) { /* bosish */
+        if (tanlangan && tanlangan !== e) { var t = tanlangan; tanla(null); if (EL.indexOf(t) >= 0) birlashtir(t, e); return; }
+        if (tanlangan === e) { tanla(null); return; }
+        tanla(e); info(e.id); return;
+      }
+      var pn = document.querySelector('.pn').getBoundingClientRect();
+      if (m.type === 'pointerup' && m.clientX >= pn.left && m.clientX <= pn.right && m.clientY >= pn.top && m.clientY <= pn.bottom) { olib(e); return; }
+      var o = yaqini(e); if (o) { tanla(null); birlashtir(e, o); }
+    }
+    d.addEventListener('pointermove', harakat); d.addEventListener('pointerup', tamom); d.addEventListener('pointercancel', tamom);
+  });
+  d.addEventListener('dblclick', function () { var n = yangiEl(e.id, e.x + 34, e.y + 24); tanla(null); void n; });
+  d.addEventListener('keydown', function (k) { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); if (tanlangan && tanlangan !== e) { var t = tanlangan; tanla(null); birlashtir(t, e); } else { tanla(e); info(e.id); } } if (k.key === 'Delete' || k.key === 'Backspace') olib(e); });
+}
+
+/* Paneldan olish: bosish — stolga qo‘yadi, sichqoncha bilan sudrash ham mumkin */
+var tor = $('#tor');
+tor.addEventListener('pointerdown', function (ev) {
+  var b = ev.target.closest('.nr'); if (!b || ev.button > 0) return;
+  var id = b.getAttribute('data-id'), x0 = ev.clientX, y0 = ev.clientY, sur = null, sichq = ev.pointerType === 'mouse' || ev.pointerType === 'pen';
+  if (!sichq) return; /* telefonda: bosish bilan qo‘shiladi (click), ro‘yxat esa erkin aylanadi */
+  ev.preventDefault();
+  function harakat(m) {
+    if (!sur) { if (Math.hypot(m.clientX - x0, m.clientY - y0) < 6) return; sur = document.createElement('div'); sur.className = 'el ush sudr'; sur.innerHTML = '<span class="b">' + belgi(N[id]) + '</span><span class="n">' + esc(N[id].nom) + '</span>'; document.body.appendChild(sur); }
+    sur.style.transform = 'translate(' + m.clientX + 'px,' + m.clientY + 'px)';
+  }
+  function tamom(m) {
+    document.removeEventListener('pointermove', harakat); document.removeEventListener('pointerup', tamom);
+    if (!sur) { qoshStolga(id); return; }
+    sur.remove(); var r = stOl();
+    if (m.clientX >= r.left && m.clientX <= r.right && m.clientY >= r.top && m.clientY <= r.bottom) { var e = yangiEl(id, m.clientX - r.left, m.clientY - r.top); var o = yaqini(e); if (o) birlashtir(e, o); }
+  }
+  document.addEventListener('pointermove', harakat); document.addEventListener('pointerup', tamom);
+});
+tor.addEventListener('click', function (ev) {
+  var b = ev.target.closest('.nr'); if (!b) return;
+  if (ev.pointerType === 'mouse' || ev.pointerType === 'pen') return; /* sichqoncha pointerup'da qo‘shildi */
+  qoshStolga(b.getAttribute('data-id'));
+});
+tor.addEventListener('keydown', function (k) { var b = k.target.closest('.nr'); if (b && (k.key === 'Enter' || k.key === ' ')) { k.preventDefault(); qoshStolga(b.getAttribute('data-id')); } });
+function qoshStolga(id) {
+  var j = boshJoy(), e = yangiEl(id, j[0], j[1], true);
+  if (yangilar[id]) { delete yangilar[id]; torChiz(); }
+  if (tanlangan && tanlangan !== e && EL.indexOf(tanlangan) >= 0) { var t = tanlangan; tanla(null); birlashtir(t, e); return; }
+  tanla(e); info(id);
+}
+
+$('#tozala').addEventListener('click', function () { EL.slice().forEach(olib); $('#info').className = 'info'; });
+$('#tartib').addEventListener('click', function () { var r = stOl(), q = Math.max(1, Math.floor((r.width - 40) / 100)); EL.forEach(function (e, i) { joyla(e, 60 + (i % q) * 100, 110 + Math.floor(i / q) * 96); }); });
+window.addEventListener('resize', function () { EL.forEach(function (e) { joyla(e, e.x, e.y); }); });
+
+/* Maslahat: avval bitta qism, keyin ikkinchisi */
+var masl = null;
+function maslTop() {
+  var bor = {}, l = []; H.top.forEach(function (x) { bor[x] = 1; });
+  IXT.retseptlar.forEach(function (r) { if (bor[r[0]] && bor[r[1]] && !bor[r[2]]) l.push(r); });
+  return l.length ? l[Math.floor(Math.random() * Math.min(l.length, 4))] : null;
+}
+function maslTozala() { masl = null; $('#mMatn').className = 'm-matn'; torChiz(); }
+$('#maslahat').addEventListener('click', function () {
+  if (masl && !masl.ikki) { masl.ikki = true; $('#mMatn').innerHTML = '<b>' + N[masl.a].belgi + ' ' + esc(N[masl.a].nom) + '</b> + <b>' + N[masl.b].belgi + ' ' + esc(N[masl.b].nom) + '</b> — ikkalasini ish stolida birlashtiring.'; return; }
+  var r = maslTop(); if (!r) { $('#mMatn').innerHTML = 'Hammasi topildi!'; $('#mMatn').className = 'm-matn bor'; return; }
+  H.maslahat++; saqla();
+  masl = { a: r[0], b: r[1], c: r[2], ikki: false };
+  bolim = 'hammasi'; $('#izla').value = ''; yorliqChiz(); torChiz();
+  $('#mMatn').innerHTML = '<b>' + N[r[0]].belgi + ' ' + esc(N[r[0]].nom) + '</b> bilan yangi narsa yasash mumkin. U nima bilan birlashadi? (Yana bosing — ikkinchi qism ham ko‘rinadi.)';
+  $('#mMatn').className = 'm-matn bor';
+  var el = tor.querySelector('[data-id="' + r[0] + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
+});
+
+function tabrik(b, s, t) {
+  var p = document.createElement('div'); p.className = 'parda';
+  p.innerHTML = '<div role="dialog" aria-modal="true"><div class="kb">' + b + '</div><h2>' + esc(s) + '</h2><p>' + esc(t) + '</p><button type="button">Davom etish</button></div>';
+  document.body.appendChild(p); tovush(523, 0.15); setTimeout(function () { tovush(659, 0.15); }, 140); setTimeout(function () { tovush(784, 0.25); }, 280);
+  var b2 = p.querySelector('button'); b2.focus(); b2.addEventListener('click', function () { p.remove(); });
+}
+
+/* Boshlash */
+yorliqChiz(); torChiz();
+if (H.songgi && N[H.songgi[2]]) { $('#songgi').hidden = false; $('#songgi').innerHTML = 'So‘nggi: ' + esc(N[H.songgi[0]].nom) + ' + ' + esc(N[H.songgi[1]].nom) + ' = <b>' + esc(N[H.songgi[2]].nom) + '</b>'; }
+setTimeout(function () { if (!EL.length) { var r = stOl(); IXT.boshi.forEach(function (id, i) { yangiEl(id, r.width * (0.2 + 0.2 * i), r.height * 0.42); }); } }, 0);
+if (H.top.length > 4) yubor();
+window.IXT_O = { H: H, EL: EL, birlashtir: birlashtir, qoshStolga: qoshStolga };
+})();
+</script>
+</body>
+</html>

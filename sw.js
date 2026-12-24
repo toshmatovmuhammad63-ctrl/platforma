@@ -1,10 +1,10 @@
 /* Internetsiz ishlash uchun. Fayllar o‘zgarsa VERSIYA raqamini oshiring. */
-var VERSIYA = 'platforma-v21';
+var VERSIYA = 'platforma-v22';
 /* Python (Pyodide) birinchi yuklangandan keyin shu yerda saqlanadi va internetsiz ham ishlaydi. */
 var PYMANZIL = 'https://cdn.jsdelivr.net/pyodide/v0.29.0/full/', PYXOTIRA = 'pyodide-0.29.0';
 var FAYLLAR = [
   './', 'index.html', 'manifest.json', 'css/uslub.css', 'js/ilova.js', 'js/qulf.js', 'js/til.js', 'data/xabarlar.js', 'shrift/inter-latin.woff2', 'shrift/inter-latin-ext.woff2', 'shrift/inter-cyrillic.woff2', 'shrift/noto-serif-latin.woff2', 'shrift/noto-serif-latin-ext.woff2', 'shrift/noto-serif-cyrillic.woff2',
-  'js/logo.js', 'data/katalog.js', 'data/kompyuter-savodxonligi.js', 'data/scratch-logo.js', 'data/web.js', 'data/python.js', 'data/tez-yozish.js',
+  'js/logo.js', 'js/scratch.js', 'amaliyot/ixtirochi.html', 'data/katalog.js', 'data/kompyuter-savodxonligi.js', 'data/scratch-logo.js', 'data/web.js', 'data/python.js', 'data/tez-yozish.js',
   'data/kompyuter-qoshimcha.js', 'data/web-qoshimcha.js', 'data/python-qoshimcha.js', 'data/suniy-intellekt.js', 'data/kichiklar.js',
   'data/oyinlar.js', 'data/virtual-kompyuter.js', 'js/ofis.js', 'js/excel-oyna.js', 'js/vk.js', 'js/vk-vazifa.js', 'data/python-amaliy.js', 'js/python.js', 'js/python-ishchi.js', 'js/ekran-klav.js', 'js/muharrir.js', 'js/laboratoriya.js',
   'amaliyot/umumiy.css', 'amaliyot/umumiy.js', 'amaliyot/chizma.js', 'amaliyot/kompyuter-yigish.html', 'rasm/vk-kompyuter.webp', 'rasm/karta/oyin.jpg', 'rasm/karta/portlar.jpg', 'rasm/karta/tarmoq.jpg', 'rasm/karta/kirit-chiqar.jpg', 'rasm/karta/yozish.jpg', 'rasm/karta/ekran-tanishuv.jpg', 'rasm/karta/ekran-klaviatura.jpg', 'rasm/karta/ekran-fayllar.jpg', 'rasm/karta/ekran-kalk.jpg', 'rasm/karta/ekran-rassom.jpg', 'rasm/karta/ekran-python.jpg', 'rasm/karta/ekran-matn.jpg', 'rasm/karta/ekran-jadval.jpg', 'rasm/karta/ekran-kod.jpg', 'rasm/karta/ekran-cmd.jpg', 'rasm/karta/ekran-fishing.jpg', 'rasm/karta/ekran-parol.jpg', 'rasm/karta/ekran-yorliqlar.jpg', 'rasm/karta/ekran-kabel.jpg', 'amaliyot/klaviatura.js', 'rasm/belgi-192.png', 'rasm/belgi-512.png',
