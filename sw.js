@@ -1,5 +1,5 @@
 /* Internetsiz ishlash uchun. Fayllar o‘zgarsa VERSIYA raqamini oshiring. */
-var VERSIYA = 'platforma-v28';
+var VERSIYA = 'platforma-v29';
 /* Python (Pyodide) birinchi yuklangandan keyin shu yerda saqlanadi va internetsiz ham ishlaydi. */
 var PYMANZIL = 'https://cdn.jsdelivr.net/pyodide/v0.29.0/full/', PYXOTIRA = 'pyodide-0.29.0';
 var FAYLLAR = [
@@ -30,6 +30,7 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  if (/\.(mp4|webm)$/i.test(new URL(e.request.url).pathname)) return; /* video — to‘g‘ridan-to‘g‘ri serverdan (qismlab yuklanadi) */
   if (/\/(kirish|holat|sotib|chiqish)$|\/kabinet\/|\/s\/[^/]+$/.test(new URL(e.request.url).pathname) || /[?&]kod=/.test(e.request.url)) return; /* kirish — doim serverdan */
   /* Avval internetdan yangisini olishga harakat qiladi, bo‘lmasa saqlanganini beradi. */
   /* Internet juda sekin bo‘lsa (4 soniyada javob yo‘q), saqlangan nusxa darhol beriladi, yangisi orqada keladi. */
