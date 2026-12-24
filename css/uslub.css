@@ -1258,3 +1258,21 @@ body.panelli main>.yolak{display:none}
 .oyin-past .oyin-yp span{flex:none;min-width:0;color:inherit;font-weight:700;font-size:13.5px}
 .oyin-past .oyin-yp .yp-t{height:36px}
 @media (max-width:760px),(max-height:500px){body.oyinda .oyin-past #oyinHolat{order:2;flex:1 1 100%;min-width:0;font-size:12px;line-height:1.3;color:var(--asos2)}}
+
+/* «Texnika qanday yasaladi» darsliklari: haqiqiy suratlar, qismlar va dasturlar kartalari */
+.dars-rasm.foto{background:#fff}
+.dars-rasm.foto img{max-height:440px;object-fit:contain;background:#fff}
+.tx-qismlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 18px}
+.tx-qism{background:#fff;border:1px solid var(--chiziq);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tx-qism img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-bottom:1px solid var(--chiziq)}
+.tx-qism b{display:block;padding:8px 10px 2px;font-size:15px;line-height:1.25;color:var(--matn)}
+.tx-qism span{display:block;padding:0 10px 10px;font-size:13.5px;line-height:1.4;color:var(--sus)}
+.tx-dasturlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:6px 0 16px}
+.tx-dastur{background:#f8fafc;border:1px solid var(--chiziq);border-left:5px solid var(--asos);border-radius:12px;padding:10px 14px}
+.tx-dastur b{display:block;font-size:16px;color:var(--matn)}
+.tx-dastur small{display:block;color:var(--asos2);font-weight:600;font-size:12.5px;margin:2px 0 4px}
+.tx-dastur p{margin:0!important;font-size:14.5px!important;line-height:1.5!important;font-family:inherit!important;color:#334155!important}
+.tx-sxema{display:block;width:100%;max-width:640px;height:auto;margin:8px auto 14px;background:#f8fafc;border:1px solid var(--chiziq);border-radius:14px}
+pre.kod.tx-kod{font-size:13px;line-height:1.5;background:#0f172a;color:#e2e8f0;border-radius:12px;max-height:520px}
+@media (max-width:480px){.tx-qismlar{grid-template-columns:repeat(2,1fr);gap:8px}.tx-qism b{font-size:14px}.tx-qism span{font-size:12.5px}pre.kod.tx-kod{font-size:11.5px}}
+.dars-rasm.foto.kichik{max-width:460px;margin-left:auto;margin-right:auto}

@@ -11,6 +11,8 @@ window.PLATFORMA = {
       tavsif: 'Har kuni bitta amaliy dars: Gmail, Telegram, Word, Excel, PDF, davlat xizmatlari, firibgarlikdan himoya va sun’iy intellekt.' },
     { id: 'kompyuter-savodxonligi', nomi: 'Kompyuter savodxonligi', belgi: 'kompyuter', rang: '#0f766e',
       tavsif: 'Axborot, kompyuter qismlari, fayllar, ofis dasturlari va internet xavfsizligi.' },
+    { id: 'texnika', nomi: 'Texnika qanday yasaladi', belgi: 'texnika', rang: '#0369a1',
+      tavsif: 'Robot, smartfon va dron: nimadan yasaladi, qanday yig‘iladi va qaysi dasturlar bilan boshqariladi.' },
     { id: 'web', nomi: 'Web dasturlash', belgi: 'web', rang: '#dc2626',
       tavsif: 'HTML va CSS yordamida o‘z veb-sahifangizni yarating.' },
     { id: 'python', nomi: 'Python', belgi: 'python', rang: '#2563eb',

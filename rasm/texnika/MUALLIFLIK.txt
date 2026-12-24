@@ -1,0 +1,12 @@
+«Texnika qanday yasaladi» kursidagi rasmlar
+
+1) Chizma rasmlar (arduino, sensor, drayver, motor, gildirak, batareya, simlar, kalit, shassi,
+   otvyortka, kavsharlagich, multimetr, maket, erkin va ularning -katta nusxalari):
+   Informatika platformasi uchun maxsus chizilgan (o‘z ishimiz). Muallif: Toshmatov Muhammad, Informatika platformasi.
+
+2) robot-tayyor.webp (Arduino robot-mashina)
+  Asl fayl: Bluetooth Arduino Car.jpg
+  Muallif: shreyansh232
+  Litsenziya: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  Manba: https://commons.wikimedia.org/wiki/File:Bluetooth_Arduino_Car.jpg
+  O‘zgartirish: kichraytirilgan va webp formatiga o‘tkazilgan. O‘zgartirilgan nusxa ham CC BY-SA 4.0 ostida.

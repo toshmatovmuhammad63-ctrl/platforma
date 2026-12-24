@@ -92,6 +92,7 @@
     mantiq: '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 8l3.5 8M16.5 8L13 16M8.5 6h7"/></svg>',
     ai: '<svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01M9.5 15h5"/></svg>',
     kichik: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><path d="M6 20l6-6 6 6"/></svg>',
+    texnika: '<svg viewBox="0 0 24 24"><rect x="6" y="8" width="12" height="9" rx="2"/><path d="M12 8V5M9 12h.01M15 12h.01M4 12h2M18 12h2M8 17l-1 3M16 17l1 3"/><circle cx="12" cy="4" r="1"/></svg>',
     klaviatura: '<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>'
   };
   function belgi(k) { return '<span class="belgi" style="--r:' + k.rang + '">' + (BELGI[k.belgi] || BELGI.kompyuter) + '</span>'; }
@@ -1026,7 +1027,7 @@
     h += lndYangi();
     h += '<section class="lnd-bolim" id="qanday"><h2 class="lnd-sarlavha">' + T('Qanday ishlaydi?') + '</h2><p class="lnd-tavsif">' + T('To‘rt qadam. Bepul sinovni hoziroq, ro‘yxatdan o‘tmasdan ochishingiz mumkin.') + '</p><ol class="qadamlar">' +
       [['Ariza qoldiring yoki botga yozing', 'Savolingiz bo‘lsa, pastdagi formani to‘ldiring yoki Telegram botga yozing. Biz siz bilan bog‘lanamiz.'],
-       ['Bepul sinab ko‘ring', '«Kompyuterni 0 dan» kursining 1-kuni va «Kompyuter ixtirochisi» o‘yini bepul ochiq.'],
+       ['Bepul sinab ko‘ring', '«Kompyuterni 0 dan» kursining 1-kuni va «Kompyuter ixtirochisi» va «Robotni yig‘» o‘yinlari bepul ochiq.'],
        ['Rejani tanlang', 'Telegram botda 1 oy, 3 oy yoki 1 yillik rejani tanlab to‘laysiz. To‘lov tasdiqlangach, bot kirish kodini yuboradi.'],
        ['Kod bilan kiring va o‘qing', '«Kodim bor» tugmasi orqali kodni kiriting. Natijalar, XP va yulduzlar qurilmangizda saqlanadi.']].map(function (q, i) {
         return '<li><span class="qd-raqam">' + (i + 1) + '</span><strong>' + T(q[0]) + '</strong><p>' + T(q[1]) + '</p></li>'; }).join('') + '</ol></section>';
