@@ -56,7 +56,7 @@ PLATFORMA.mazmun['kompyuter-0dan'] = {
       },
       {
        "s": "Klaviaturaning eng kerakli tugmalari",
-       "m": "<ul><li><b>Enter</b> — tasdiqlash, yangi qatorga o‘tish.</li><li><b>Backspace ⌫</b> — kursordan chapdagi harfni o‘chirish.</li><li><b>Probel</b> (eng uzun tugma) — so‘zlar orasidagi bo‘sh joy.</li><li><b>Shift</b> — bosib turib harf bosilsa, bosh harf chiqadi.</li><li><b>Caps Lock</b> — hamma harf katta bo‘lib qoladi; yana bosilsa o‘chadi.</li></ul><p> <a href=\"#/kompyuter\">Virtual kompyuterda sinab ko‘ring →</a></p>",
+       "m": "<div class=\"dars-video\"><video controls preload=\"none\" playsinline poster=\"video/02-klaviatura.jpg\" src=\"https://toshmatovmuhammad63-ctrl.github.io/platforma/video/02-klaviatura.mp4\"></video><p class=\"dv-izoh\">2-video: klaviaturaning 5 ta eng kerakli tugmasi (1 daqiqa)</p></div><ul><li><b>Enter</b> — tasdiqlash, yangi qatorga o‘tish.</li><li><b>Backspace ⌫</b> — kursordan chapdagi harfni o‘chirish.</li><li><b>Probel</b> (eng uzun tugma) — so‘zlar orasidagi bo‘sh joy.</li><li><b>Shift</b> — bosib turib harf bosilsa, bosh harf chiqadi.</li><li><b>Caps Lock</b> — hamma harf katta bo‘lib qoladi; yana bosilsa o‘chadi.</li></ul><p> <a href=\"#/kompyuter\">Virtual kompyuterda sinab ko‘ring →</a></p>",
        "q": "Bitta bosh harf uchun Shift, ko‘p bosh harf uchun Caps Lock.",
        "t": {
         "s": "«Toshkent» so‘zining birinchi harfini katta yozish uchun?",
