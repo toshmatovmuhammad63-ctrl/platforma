@@ -42,6 +42,7 @@ window.MUHARRIR = function (joy, c) {
   function izohla() { var Z = { py: ['# ', ''], js: ['// ', ''], css: ['/* ', ' */'], html: ['<!-- ', ' -->'], logo: ['; ', ''] }[c.til] || ['# ', '']; var v = m.value, a = m.selectionStart, b = m.selectionEnd, l0 = v.lastIndexOf('\n', a - 1) + 1, l1 = v.indexOf('\n', b); if (l1 < 0) l1 = v.length; var hammasi = v.slice(l0, l1).split('\n').filter(function (l) { return l.trim(); }).every(function (l) { return l.trim().indexOf(Z[0].trim()) === 0; });
     qatorlar(function (l) { if (!l.trim()) return l; var bo = l.match(/^\s*/)[0], t = l.slice(bo.length); if (hammasi) { t = t.replace(new RegExp('^' + Z[0].trim().replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') + ' ?'), ''); if (Z[1]) t = t.replace(new RegExp(' ?' + Z[1].trim().replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') + '$'), ''); return bo + t; } return bo + Z[0] + t + Z[1]; }); }
   if (window.EKLAV) EKLAV.ula(m);
+  if (window.TAKLIF && c.taklif !== false) TAKLIF.ula(m, c.til, yoz);
   joy.addEventListener('pointerdown', function (e) { var b = e.target.closest('[data-b]'); if (b) e.preventDefault(); });
   joy.addEventListener('click', function (e) { var b = e.target.closest('[data-b]'); if (b) { var t = b.getAttribute('data-b'); yoz(t === '⇥' ? ' '.repeat(chek) : t); } });
   m.value = c.qiymat || ''; chiz();
