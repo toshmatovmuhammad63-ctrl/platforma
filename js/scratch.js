@@ -282,7 +282,9 @@ function ishla(el, v, ok, kalit) {
   function yoriq() {
     var o = document.createElement('div'); o.className = 'sc-yor'; o.setAttribute('role', 'dialog');
     o.innerHTML = '<div><h3>Qanday bajariladi?</h3><ol><li><em>1</em><span><b>Bloklar</b> bo‘limidagi rangli blokni bosing. U <b>Skriptingiz</b> ga qo‘shiladi.</span></li><li><em>2</em><span>Blokdagi oq joyga kerakli <b>sonni yozing</b>. Keraksiz blokni tanlab, 🗑 bilan o‘chiring.</span></li><li><em>3</em><span>Yashil <b>Ishga tushirish</b> tugmasini bosing. Mushuk skriptni bajaradi va natija tekshiriladi.</span></li></ol><button type="button">Tushunarli</button></div>';
-    document.body.appendChild(o); o.querySelector('button').addEventListener('click', function () { o.remove(); }); o.addEventListener('click', function (e) { if (e.target === o) o.remove(); });
+    document.body.appendChild(o); function yop() { o.remove(); window.removeEventListener('hashchange', yop); }
+    o.querySelector('button').addEventListener('click', yop); o.addEventListener('click', function (e) { if (e.target === o) yop(); });
+    window.addEventListener('hashchange', yop); /* boshqa sahifaga o‘tilganda oyna qolib ketmasin */
   }
   el.querySelector('#scYor').addEventListener('click', yoriq);
   try { if (!localStorage.getItem('scratch-yoriq-v1')) { localStorage.setItem('scratch-yoriq-v1', '1'); yoriq(); } } catch (e) {}

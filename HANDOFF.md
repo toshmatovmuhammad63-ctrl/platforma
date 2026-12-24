@@ -11,9 +11,10 @@ Shu `release-2412` shoxchasi (platforma va attestatsiya-bot repolarida bir xil n
 5. **Pastki qator**: «© 2026 PROPC.uz — Toshmatov Muhammad · Telegram · Instagram»; maktab va lavozim olib tashlandi (ofertadagi rasmiy ma’lumot qoldirildi). Server sahifalari (kabinet.py, platforma_sayt.py) ham.
 6. **Sertifikat**: zamonaviy, QR kod tekshirish sahifasini ochadi (`js/qrcode.js` — qrcode-generator 1.4.4, MIT). Manzil: `QULF.tekshirAsos` (bo‘sh = hozirgi sayt).
 
+7. **sw.js v27** (`js/qrcode.js` qo‘shildi) va Scratch yo‘riqnoma oynasi boshqa sahifaga o‘tganda yopiladi.
+
 ## Hali qilinmagan
-- Robot/telefon/dron loyihalari va darslari (`loyihalar` shoxchasi, boshqa sessiya) — qo‘shilmagan. Qo‘shilganda: yangi mavzular qulfda bo‘ladi (Q.demo ga kiritilmasa), `SON.mavzu` ni yangilang.
-- `sw.js`: VERSIYA ni bir marta oshiring (v26 → v27) va `FAYLLAR` ga `'js/qrcode.js'` qo‘shing (ikkala repoda).
+- Robot/telefon/dron loyihalari va darslari (`loyihalar` shoxchasi, boshqa sessiya) — qo‘shilmagan: 2026-12-24 da bu shoxcha GitHub’dagi ikkala repoda ham yo‘q edi (yuklanmagan). Qo‘shilganda: yangi mavzular qulfda bo‘ladi (Q.demo ga kiritilmasa), `SON.mavzu` ni yangilang.
 - `QULF.tekshirAsos = 'https://app.propc.uz/platforma/'` — faqat app.propc.uz Render’da ishlaganidan keyin.
 - Imzo: sertifikatdagi imzo chizig‘i bo‘sh (foydalanuvchi rasm yuborsa qo‘yiladi).
 
