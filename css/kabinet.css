@@ -163,3 +163,11 @@ body.kabinetda main{max-width:1120px}
   .kb-blok{padding:14px;border-radius:18px}
   .kb-shkala{margin-left:0}
 }
+/* Haftalik reyting */
+.kb-reyting-royxat{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+.kb-reyting-royxat li{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px}
+.kb-reyting-royxat li.men{background:#ecfdf5;outline:1px solid #a7f3d0}
+.kb-reyting-royxat .kr-o{width:26px;text-align:center;font-weight:700;color:#64748b}
+.kb-reyting-royxat .kr-ism{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kb-reyting-men{margin:4px 0 8px;font-weight:600}
+.kb-belgi{display:flex;align-items:center;gap:8px;font-size:13px;color:#475569;cursor:pointer}

@@ -7,6 +7,8 @@ window.PLATFORMA = {
   shior: 'O‘qing. O‘ylang. Bajaring.',
   muallif: 'Toshmatov Muhammad, Toshkent viloyati Ohangaron shahar 5-maktab informatika o‘qituvchisi, AI mutaxassisi',
   kurslar: [
+    { id: 'kompyuter-0dan', nomi: 'Kompyuterni 0 dan: 14 kunlik yo‘l', belgi: 'kompyuter', rang: '#ea580c',
+      tavsif: 'Har kuni bitta amaliy dars: Gmail, Telegram, Word, Excel, PDF, davlat xizmatlari, firibgarlikdan himoya va sun’iy intellekt.' },
     { id: 'kompyuter-savodxonligi', nomi: 'Kompyuter savodxonligi', belgi: 'kompyuter', rang: '#0f766e',
       tavsif: 'Axborot, kompyuter qismlari, fayllar, ofis dasturlari va internet xavfsizligi.' },
     { id: 'web', nomi: 'Web dasturlash', belgi: 'web', rang: '#dc2626',
@@ -21,6 +23,10 @@ window.PLATFORMA = {
       tavsif: 'Toshbaqa buyruqlari va Scratch bloklari bilan algoritm tuzishni o‘rganamiz.' },
     { id: 'tez-yozish', nomi: 'Tez yozish', belgi: 'klaviatura', rang: '#475569',
       tavsif: 'O‘n barmoq bilan klaviaturada tez va xatosiz yozish mashqlari.' }
+  ],
+  /* O‘quvchilar fikri: faqat haqiqiy fikrlar, o‘quvchi roziligi bilan. Ism o‘rniga bosh harflar. */
+  fikrlar: [
+    { matn: 'Zo‘r! Kompyuterim yo‘q edi, o‘zim zo‘r o‘rganyapman.', kim: 'B.A., o‘quvchi' }
   ],
   mazmun: {}
 };

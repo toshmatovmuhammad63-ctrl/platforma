@@ -103,7 +103,17 @@
     'Tekshirish': ['Проверка', 'Verify at'],
     'Muallif va o‘qituvchi': ['Автор и преподаватель', 'Author and instructor'],
     'Informatika o‘qituvchisi, AI mutaxassisi': ['Учитель информатики, AI-специалист', 'Computer science teacher, AI specialist'],
-    'Toshkent viloyati Ohangaron shahar 5-maktab': ['Ташкентская обл., г. Ахангаран, школа № 5', 'School No. 5, Ohangaron, Tashkent region']
+    'Toshkent viloyati Ohangaron shahar 5-maktab': ['Ташкентская обл., г. Ахангаран, школа № 5', 'School No. 5, Ohangaron, Tashkent region'],
+    /* haftalik reyting */
+    'Haftalik reyting': ['Рейтинг недели', 'Weekly ranking'],
+    'So‘nggi 7 kun': ['Последние 7 дней', 'Last 7 days'],
+    'Reyting yuklanmoqda…': ['Загрузка рейтинга…', 'Loading the ranking…'],
+    'Bu hafta hali hech kim XP yig‘magan. Birinchi bo‘ling!': ['На этой неделе ещё никто не набрал XP. Будьте первым!', 'No one has earned XP this week yet. Be the first!'],
+    'Siz: {0}-o‘rin, {1} XP': ['Вы: {0}-е место, {1} XP', 'You: place {0}, {1} XP'],
+    'Siz hali reytingda yo‘qsiz: bitta dars o‘qing.': ['Вас пока нет в рейтинге: пройдите один урок.', 'You are not ranked yet: finish one lesson.'],
+    'Reytingda ismim ko‘rinmasin': ['Не показывать моё имя в рейтинге', 'Hide my name from the ranking'],
+    'Reyting hozir ochilmadi.': ['Рейтинг сейчас недоступен.', 'The ranking is unavailable right now.'],
+    'siz': ['вы', 'you']
   };
   function t(uz) {
     var i = window.TIL ? TIL.tillar.indexOf(TIL.kod) - 1 : -1, r = i >= 0 && L[uz] ? L[uz][i] : uz, a = arguments;
@@ -364,6 +374,28 @@
       (QULF.narxlar ? QULF.narxlar() : '') +
       '<div class="kb-tugmalar"><a class="tugma" data-sotib href="' + QULF.havola + '"' + (QULF.server ? '' : ' target="_blank" rel="noopener"') + '>' + t('Obuna bo‘lish') + '</a><a class="tugma ikkinchi" href="' + QULF.kodHavola + '">' + t('Kodim bor') + '</a></div></section>';
   }
+  /* Haftalik reyting: faqat to‘liq platformada, server so‘nggi 7 kunlik XP ni hisoblaydi */
+  function reytingHtml(S) {
+    if (!bulutda()) return '';
+    return '<section class="kb-blok kb-reyting"><div class="kb-blok-bosh"><h2>' + t('Haftalik reyting') + '</h2><span class="kb-kichik">' + t('So‘nggi 7 kun') + '</span></div>' +
+      '<div id="kbReytingIch"><p class="kb-kichik">' + t('Reyting yuklanmoqda…') + '</p></div>' +
+      '<label class="kb-belgi"><input type="checkbox" id="kbReytingYashir"' + (S.reytingYashir ? ' checked' : '') + '> ' + t('Reytingda ismim ko‘rinmasin') + '</label></section>';
+  }
+  function reytingYukla() {
+    var e = document.getElementById('kbReytingIch'); if (!e) return;
+    var esc = I().esc, medal = { 1: '🥇', 2: '🥈', 3: '🥉' };
+    fetch('kabinet/reyting', { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (j) {
+        if (!document.body.contains(e)) return;
+        var top = j.top || [];
+        e.innerHTML = (top.length ? '<ol class="kb-reyting-royxat">' + top.map(function (x) {
+          return '<li' + (x.men ? ' class="men"' : '') + '><span class="kr-o">' + (medal[x.o] || x.o) + '</span><span class="kr-ism">' + esc(x.ism) + (x.men ? ' <small>(' + t('siz') + ')</small>' : '') + '</span><b>' + x.xp + ' XP</b></li>';
+        }).join('') + '</ol>' : '<p class="kb-kichik">' + t('Bu hafta hali hech kim XP yig‘magan. Birinchi bo‘ling!') + '</p>') +
+          '<p class="kb-reyting-men">' + (j.men ? t('Siz: {0}-o‘rin, {1} XP', j.men.o, j.men.xp) : t('Siz hali reytingda yo‘qsiz: bitta dars o‘qing.')) + '</p>';
+      })
+      .catch(function () { if (document.body.contains(e)) e.innerHTML = '<p class="kb-kichik">' + t('Reyting hozir ochilmadi.') + '</p>'; });
+  }
   function sertTop(kid) { return ((BULUT && BULUT.sertifikatlar) || []).filter(function (s) { return s.kurs === kid; })[0]; }
   function kurslarHtml(u) {
     var X = I(), esc = X.esc;
@@ -441,7 +473,7 @@
       '<div class="kb-chiplar"><span class="kb-chip olov">🔥 ' + t('{0} kun ketma-ket', u.seriya.joriy) + '</span><span class="kb-chip">★ ' + u.yulduz + ' ' + t('yulduz') + '</span>' + sinxHtml() + '</div></div></section>' +
       '<div class="kb-stat"><div><b>' + u.mavzu + '<small>/' + u.mavzuJami + '</small></b><span>' + t('mavzu bajarildi') + '</span></div><div><b>' + u.amal + '</b><span>' + t('amaliyot bajarildi') + '</span></div><div><b>' + u.ortacha + '%</b><span>' + t('o‘rtacha natija') + '</span></div><div><b>' + u.kunlar + '</b><span>' + t('faol kun') + '</span></div></div>' +
       '<div class="kb-panjara"><div class="kb-ustun">' + faollikHtml(S) + kurslarHtml(u) + tarixHtml(S) + '</div>' +
-      '<div class="kb-ustun kb-yon">' + obunaHtml() + sertlarHtml() + yutuqlarHtml(u, S) + sozlamaHtml(S) + '</div></div>';
+      '<div class="kb-ustun kb-yon">' + obunaHtml() + reytingHtml(S) + sertlarHtml() + yutuqlarHtml(u, S) + sozlamaHtml(S) + '</div></div>';
     X.sahifa(h, t('Shaxsiy kabinet'));
     document.body.classList.add('kabinetda');
     ulaHodisalar();
@@ -450,6 +482,8 @@
     var X = I(), ilova = document.getElementById('ilova');
     function b(id, fn) { var e = document.getElementById(id); if (e) e.addEventListener(e.tagName === 'FORM' ? 'submit' : e.type === 'file' ? 'change' : 'click', fn); }
     b('kbHammasi', function () { tarixHammasi = true; sahifa(); });
+    b('kbReytingYashir', function () { X.S.reytingYashir = this.checked; X.saqla(); ozgardi(); });
+    reytingYukla();
     b('kbIsm', function (e) { e.preventDefault(); var v = this.elements.ism.value.trim().replace(/\s+/g, ' '); if (v.length < 2) return; X.S.ism = v.slice(0, 40); X.saqla(); X.tepaYangila(); sahifa(); });
     b('kbAlmashtir', function () { X.chiq(); X.kirish('Kim o‘qiydi?'); });
     b('kbChiqish', function () { if (!confirm(t('Shu qurilmada profildan chiqasizmi? Natijalar saqlanib qoladi.'))) return; X.chiq(); location.hash = '#/'; X.yonalt(); });

@@ -865,27 +865,92 @@
       '<input class="vh" name="sayt" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button class="tugma" type="submit">' + T('Ariza yuborish') + '</button><p class="ariza-izoh">' + T('Ma’lumotlaringiz faqat siz bilan bog‘lanish uchun ishlatiladi va boshqalarga berilmaydi.') + '</p><div id="arizaXabar" aria-live="polite"></div></form></div></section>';
   }
+  /* ---------- Landing: nima o‘rganasiz, 14 kunlik yo‘l, taqqoslash, sertifikat, fikrlar, savollar ---------- */
+  var KONIKMA = [
+    ['pochta', 'Gmail ochish va xat yuborish', 'Ishga rezyume, hujjat va arizalarni pochta orqali yuborasiz.'],
+    ['tg', 'Telegram kompyuterda', 'QR kod bilan kirish, fayl yuborish, begona qurilmadan chiqish.'],
+    ['word', 'Word: ariza va rezyume', 'To‘g‘ri tuzilgan hujjat yozib, uni PDF qilasiz.'],
+    ['excel', 'Excel: xarajat jadvali', 'Oilaviy yoki ish hisobini formulalar bilan yuritasiz.'],
+    ['bulut', 'Google Drive va fayllar', 'Telefon va kompyuter o‘rtasida fayllarni yo‘qotmay saqlaysiz.'],
+    ['pdf', 'PDF, skaner va printer', 'Qog‘oz hujjatni telefonda skanerlab, chop etasiz.'],
+    ['davlat', 'Davlat xizmatlari', 'Onlayn ariza va to‘lovlarni xavfsiz bajarasiz.'],
+    ['qalqon', 'Firibgarlikdan himoya', 'Soxta xabar, havola va «SMS kod» aldovlarini tanib olasiz.']
+  ];
+  var KB = {
+    pochta: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
+    tg: '<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/>',
+    word: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    excel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/>',
+    bulut: '<path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18z"/>',
+    pdf: '<path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/>',
+    davlat: '<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+    qalqon: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'
+  };
+  function lndYangi() {
+    var K0 = P.mazmun['kompyuter-0dan'], kunlar = K0 ? K0.bolimlar : [];
+    var h = '<section class="lnd-bolim" id="organasiz"><h2 class="lnd-sarlavha">' + T('Nima o‘rganasiz') + '</h2><p class="lnd-tavsif">' + T('Kundalik hayotda va ishda kerak bo‘ladigan aniq ko‘nikmalar. Nazariya emas, amaliyot.') + '</p><div class="konikmalar">' +
+      KONIKMA.map(function (k) { return '<div class="konikma"><span class="kn-belgi" aria-hidden="true"><svg viewBox="0 0 24 24">' + KB[k[0]] + '</svg></span><strong>' + T(k[1]) + '</strong><p>' + T(k[2]) + '</p></div>'; }).join('') + '</div></section>';
+    if (kunlar.length) h += '<section class="lnd-bolim" id="yol14"><h2 class="lnd-sarlavha">' + T('14 kunlik yo‘l') + '</h2><p class="lnd-tavsif">' + T('Har kuni 20–30 daqiqa. Birinchi kun bepul, ro‘yxatdan o‘tish shart emas.') + '</p><ol class="kun-yol">' +
+      kunlar.map(function (b, i) { var n = String(b.nomi).replace(/^\d+-kun:\s*/, ''); return '<li><span class="ky-kun">' + T('{0}-kun', i + 1) + '</span><span class="ky-nom">' + esc(T(n)) + '</span>' + (i ? '' : '<span class="ky-bepul">' + T('Bepul') + '</span>') + '</li>'; }).join('') +
+      '</ol><div class="q-tugmalar lnd-markaz"><a class="tugma" href="#/k/kompyuter-0dan">' + T('1-kunni bepul boshlash') + ' <span aria-hidden="true">→</span></a></div></section>';
+    return h;
+  }
+  function lndNega() {
+    var r = (QULF.rejalar || [])[0], oyiga = r ? String(r.narx).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + T('so‘m') : '';
+    var Q = [
+      ['Narx', oyiga ? T('Oyiga {0}dan, hamma kurslar birga', oyiga) : T('Hamma kurslar bitta obunada'), T('Bitta kurs 500 000 so‘m va undan qimmat')],
+      ['Amaliyot', T('Virtual kompyuterda o‘zingiz bajarasiz, javob darhol tekshiriladi'), T('Ko‘pincha video ko‘rasiz, amaliyot kam')],
+      ['Vaqt', T('Istalgan vaqtda, telefon yoki kompyuterda'), T('Dars jadvaliga bog‘lanib qolasiz')],
+      ['Natija', T('XP, yutuqlar va tekshiriladigan sertifikat'), T('Har doim ham sertifikat berilmaydi')]
+    ];
+    return '<section class="lnd-bolim" id="nega"><h2 class="lnd-sarlavha">' + T('Nega bu platforma?') + '</h2><p class="lnd-tavsif">' + T('O‘quv markazi yoki oddiy video kurs bilan solishtiring.') + '</p>' +
+      '<div class="taqqos" role="table"><div class="tq-qator tq-bosh" role="row"><span role="columnheader"></span><span role="columnheader">' + T('Bu platformada') + '</span><span role="columnheader">' + T('Odatdagi kurslarda') + '</span></div>' +
+      Q.map(function (q) { return '<div class="tq-qator" role="row"><b role="rowheader">' + T(q[0]) + '</b><span class="tq-biz" role="cell">' + q[1] + '</span><span class="tq-ular" role="cell">' + q[2] + '</span></div>'; }).join('') + '</div></section>';
+  }
+  function lndSertifikat() {
+    return '<section class="lnd-bolim" id="sertifikat"><div class="sert-lnd"><div class="sert-namuna" aria-hidden="true"><small>' + T('Sertifikat namunasi') + '</small><b>' + T('SERTIFIKAT') + '</b><span>' + T('Ism Familiya') + '</span><em>' + T('Kompyuterni 0 dan: 14 kunlik yo‘l') + '</em><code>IP-26-XXXXXX</code></div>' +
+      '<div><h2 class="lnd-sarlavha chap">' + T('Tugatsangiz, sertifikat olasiz') + '</h2><p>' + T('Kursni tugatgach, shaxsiy kabinetingizda raqamli sertifikat olasiz. Ish beruvchi yoki istalgan odam uni sayt orqali raqami bilan tekshira oladi.') + '</p></div></div></section>';
+  }
+  function lndFikrlar() {
+    var f = P.fikrlar || []; if (!f.length) return '';
+    return '<section class="lnd-bolim" id="fikrlar"><h2 class="lnd-sarlavha">' + T('O‘quvchilar fikri') + '</h2><div class="fikrlar">' +
+      f.map(function (x) { return '<figure class="fikr"><blockquote>«' + esc(x.matn) + '»</blockquote><figcaption>' + esc(T(x.kim)) + '</figcaption></figure>'; }).join('') + '</div></section>';
+  }
+  var SAVOLLAR = [
+    ['Kompyuterim yo‘q. O‘rgana olamanmi?', 'Ha. Platforma telefonda ham ishlaydi, ichidagi virtual kompyuterda papka, Word va Excel bilan ishlashni mashq qilasiz.'],
+    ['Oldin umuman kompyuter ishlatmaganman.', '«Kompyuterni 0 dan» kursi aynan siz uchun: sichqoncha va klaviaturadan boshlanadi, har kuni bitta kichik qadam.'],
+    ['Qanday to‘layman?', 'Telegram botda rejani tanlaysiz va kartaga to‘laysiz. Chek tasdiqlangach, bot kirish kodini yuboradi.'],
+    ['Obuna tugasa natijalarim yo‘qoladimi?', 'Yo‘q. Bepul qism ochiq qoladi, natijalaringiz saqlanadi. Obunani uzaytirsangiz, hammasi davom etadi.'],
+    ['Bitta kodni bir nechta qurilmada ishlatsa bo‘ladimi?', 'Ha, telefon va kompyuterda. Natijalar bulutda saqlanadi, ikkalasida bir xil kabinetni ko‘rasiz.']
+  ];
+  function lndSavollar() {
+    return '<section class="lnd-bolim" id="savollar"><h2 class="lnd-sarlavha">' + T('Ko‘p beriladigan savollar') + '</h2><div class="savollar">' +
+      SAVOLLAR.map(function (q) { return '<details class="savol-j"><summary>' + T(q[0]) + '</summary><p>' + T(q[1]) + '</p></details>'; }).join('') + '</div></section>';
+  }
   function landingSahifa(joy) {
     var mv = 0, am = 0; P.kurslar.forEach(function (k) { var x = kursHisob(k.id); mv += x.tayyor + x.yopiq; am += x.amaliyot; });
     var bot = 'https://t.me/Muhammad_otaona_Bot?start=platforma';
     var h = '<section class="lnd-qahramon"><div class="lnd-grid"><div>' +
       '<span class="q-yorliq">' + T('Kompyuterni o‘rganmoqchi bo‘lgan har bir kishi uchun') + '</span>' +
-      '<h1>' + T('Informatikani o‘ynab, amalda o‘rganing') + '</h1>' +
-      '<p class="q-matn">' + T('Darslar, o‘yinlar, virtual kompyuter va laboratoriyalar. Har mavzu avval tushuntiriladi, keyin amaliyotda mustahkamlanadi.') + '</p>' +
+      '<h1>' + T('Kompyuterni noldan, amalda o‘rganing') + '</h1>' +
+      '<p class="q-matn">' + T('Gmail, Telegram, Word, Excel, PDF va davlat xizmatlari: har kuni bitta hayotiy dars. Avval sodda tushuntiramiz, keyin virtual kompyuterda o‘zingiz bajarasiz.') + '</p>' +
       '<div class="q-tugmalar"><a class="tugma" href="#/kirish">' + T('Bepul boshlash') + ' <span aria-hidden="true">→</span></a><button type="button" class="tugma ikkinchi" data-bor="qanday">' + T('Qanday ishlaydi?') + '</button></div>' +
-      '<ul class="lnd-afzal"><li>' + T('Hech narsa o‘rnatilmaydi: brauzerda, internetsiz ham ishlaydi') + '</li><li>' + T('{0} ta kurs, {1} ta mavzu, {2} dan ortiq amaliyot', P.kurslar.length, mv, am) + '</li><li>' + T('Interfeys o‘zbek, rus va ingliz tilida') + '</li></ul>' +
+      '<ul class="lnd-afzal"><li>' + T('Kompyuteringiz bo‘lmasa ham bo‘ladi: telefonda virtual kompyuter ishlaydi') + '</li><li>' + T('Hech narsa o‘rnatilmaydi: brauzerda, internetsiz ham ishlaydi') + '</li><li>' + T('{0} ta kurs, {1} ta mavzu, {2} dan ortiq amaliyot', P.kurslar.length, mv, am) + '</li><li>' + T('Interfeys o‘zbek, rus va ingliz tilida') + '</li></ul>' +
       '</div><div class="lnd-karusel" aria-roledescription="carousel" aria-label="' + T('Platforma ko‘rinishi') + '"><div class="lk-ramka"><div class="lk-ekran" id="lkEkran">' +
       EKRANLAR.map(function (e, i) { var r = 'rasm/ekran-' + e[0], a = i ? 'data-' : ''; /* 1-slayddan boshqalari kerak bo‘lganda yuklanadi */ return '<figure class="lk-slayd" aria-label="' + (i + 1) + ' / ' + EKRANLAR.length + '"><picture><source media="(max-width:959px)" ' + a + 'srcset="' + r + '-800.webp"><img ' + a + 'src="' + r + '.webp" alt="' + esc(T(e[1])) + '"' + (i ? '' : ' fetchpriority="high"') + ' width="1280" height="800" decoding="async"></picture><figcaption>' + esc(T(e[1])) + '</figcaption></figure>'; }).join('') +
       '</div></div><div class="lk-nuqtalar">' + EKRANLAR.map(function (e, i) { return '<button type="button" aria-label="' + esc(T(e[1])) + '" data-i="' + i + '"' + (i ? '' : ' class="faol"') + '></button>'; }).join('') + '</div></div></div></section>';
+    h += lndYangi();
     h += '<section class="lnd-bolim" id="qanday"><h2 class="lnd-sarlavha">' + T('Qanday ishlaydi?') + '</h2><p class="lnd-tavsif">' + T('To‘rt qadam. Bepul qismni hoziroq, ro‘yxatdan o‘tmasdan ochishingiz mumkin.') + '</p><ol class="qadamlar">' +
       [['Ariza qoldiring yoki botga yozing', 'Savolingiz bo‘lsa, pastdagi formani to‘ldiring yoki Telegram botga yozing. Biz siz bilan bog‘lanamiz.'],
        ['Bepul qismni sinab ko‘ring', 'Har kursning birinchi bobi, «Kompyuterni yig‘» o‘yini va virtual kompyuterning topshiriqlari bepul ochiq.'],
        ['Rejani tanlang', 'Telegram botda 1 oy, 3 oy yoki 1 yillik rejani tanlab to‘laysiz. To‘lov tasdiqlangach, bot kirish kodini yuboradi.'],
        ['Kod bilan kiring va o‘qing', '«Kodim bor» tugmasi orqali kodni kiriting. Natijalar, XP va yulduzlar qurilmangizda saqlanadi.']].map(function (q, i) {
         return '<li><span class="qd-raqam">' + (i + 1) + '</span><strong>' + T(q[0]) + '</strong><p>' + T(q[1]) + '</p></li>'; }).join('') + '</ol></section>';
+    h += lndNega() + lndSertifikat() + lndFikrlar();
     h += '<section class="lnd-bolim" id="mavzular"><h2 class="lnd-sarlavha">' + T('Kurslar') + '</h2><section class="kurslar">' + P.kurslar.map(kursKarta).join('') + '</section></section>';
     if (!QULF.ochiq) h += '<section class="lnd-bolim" id="narxlar"><h2 class="lnd-sarlavha">' + T('Narxlar') + '</h2><p class="lnd-tavsif">' + T('Bepul qism doim ochiq. To‘liq platforma uchun qulay rejani tanlang.') + '</p>' + QULF.narxlar() +
       QULF.oferta() + '<div class="q-tugmalar lnd-markaz"><a class="tugma rozi-yoq" data-sotib data-rozi-kerak aria-disabled="true" href="' + QULF.havola + '"' + (QULF.server ? '' : ' target="_blank" rel="noopener"') + '>' + T('Telegram orqali obuna bo‘lish') + '</a><a class="tugma ikkinchi" href="' + QULF.kodHavola + '">' + T('Kodim bor') + '</a></div></section>';
+    h += lndSavollar();
     h += arizaHtml(bot);
     h += '<footer class="lnd-past"><div class="lp-ich"><div class="lp-brend"><span class="logo"><span class="logo-belgi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="2.5"/><path d="M9 19.5h6M12 15.5v4M8.5 8.5l2.5 2-2.5 2M13 12.5h2.5"/></svg></span><span class="logo-matn"><b>' + esc(T(P.nomi)) + '</b><small>' + esc(T(P.shior)) + '</small></span></span>' +
       '<p>' + T('Kompyuterni noldan o‘rganish uchun darslar, amaliy mashqlar va o‘yinlar platformasi. Yosh chegarasi yo‘q.') + '</p><a class="lp-tg" href="' + bot + '" target="_blank" rel="noopener">Telegram: @Muhammad_otaona_Bot</a></div>' +
@@ -895,7 +960,7 @@
       '<a class="ariza-yopishqoq tugma" href="#/ariza" data-bor="ariza">' + T('Ariza qoldirish') + '</a>';
     document.body.classList.add('landingda');
     sahifa(h, '');
-    document.title = T('Informatika platformasi') + ' — ' + T('Informatikani o‘ynab, amalda o‘rganing');
+    document.title = T('Informatika platformasi') + ' — ' + T('Kompyuterni noldan, amalda o‘rganing');
     Array.prototype.forEach.call(ilova.querySelectorAll('[data-bor]'), function (b) { b.addEventListener('click', function (e) { e.preventDefault(); var el = document.getElementById(b.getAttribute('data-bor')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
     Array.prototype.forEach.call(ilova.querySelectorAll('[data-tl]'), function (b) { b.addEventListener('click', function () { TIL.qoy(b.getAttribute('data-tl')); }); });
     karuselUla();
