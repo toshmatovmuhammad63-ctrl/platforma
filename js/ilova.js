@@ -75,6 +75,9 @@
     l.forEach(function (x) { if (qulfli(kid, x.t)) yo++; else if (tayyor(x.t)) { tay++; am += amalSoni(x.t); sv += savolSoni(x.t); if (mavzuTugadi(kid, x.t)) tug++; } });
     return { jami: l.length, yopiq: yo, tayyor: tay, tugadi: tug, amaliyot: am, savol: sv };
   }
+  /* Eski qulf.js keshdan kelsa ham sahifa ochilsin */
+  if (!QULF.bepul) QULF.bepul = function () { return true; };
+  if (!QULF.boshYol) QULF.boshYol = '#/k/kompyuter-0dan';
   /* Bepul sinov: QULF.bepul() ro‘yxatidagi mavzu/amaliyotdan boshqasi to‘liq platformada */
   function qulfli(kid, t) { return !!t.yopiq || (tayyor(t) && !QULF.bepul(kid, t.id)); }
   function amalQulf(kid, t, a) { return !QULF.bepul(kid, t.id, a.id); }
