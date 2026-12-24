@@ -33,9 +33,18 @@
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   /* Ommaviy oferta havolasi — sotib olish tugmalari yonida */
-  Q.oferta = function () { return '<p class="narx-izoh oferta-izoh">' + T('To‘lov qilish orqali {0} shartlarini qabul qilasiz.', '<a href="oferta.html">' + T('ommaviy oferta') + '</a>') + '</p>'; };
+  /* Xaridor avval ofertani o‘qib, «roziman» belgisini qo‘yadi — shundan keyingina obuna tugmasi ishlaydi */
+  Q.oferta = function () { return '<label class="oferta-rozi"><input type="checkbox" data-oferta-rozi> <span>' + T('{0} shartlarini o‘qidim va roziman', '<a href="oferta.html" target="_blank" rel="noopener">' + T('Ommaviy oferta') + '</a>') + '</span></label>'; };
+  function roziJoy(el) { return el.closest('.qulf-karta, .qulf-blok, #narxlar') || document; }
+  function roziYangila(joy) { var c = joy.querySelector('[data-oferta-rozi]'), ok = !c || c.checked; Array.prototype.forEach.call(joy.querySelectorAll('[data-rozi-kerak]'), function (a) { a.classList.toggle('rozi-yoq', !ok); a.setAttribute('aria-disabled', ok ? 'false' : 'true'); }); }
+  document.addEventListener('change', function (e) { if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-oferta-rozi')) { var j = roziJoy(e.target); j.classList.remove('rozi-eslat'); roziYangila(j); } });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-rozi-kerak]'); if (!a) return;
+    var j = roziJoy(a), c = j.querySelector('[data-oferta-rozi]');
+    if (c && !c.checked) { e.preventDefault(); e.stopImmediatePropagation(); j.classList.remove('rozi-eslat'); void j.offsetWidth; j.classList.add('rozi-eslat'); c.focus(); }
+  }, true);
   function tugmalar() {
-    return '<div class="qadam-tugmalar"><a class="tugma" data-sotib href="' + (server ? 'sotib' : 'https://t.me/' + BOT) + '"' + (server ? '' : ' target="_blank" rel="noopener"') + '>' + T('Telegram orqali obuna bo‘lish') + '</a><a class="tugma ikkinchi" href="' + Q.kodHavola + '">' + T('Kodim bor') + '</a><a class="tugma ikkinchi" href="#/ariza">' + T('Ariza qoldirish') + '</a></div>' + Q.oferta();
+    return Q.oferta() + '<div class="qadam-tugmalar"><a class="tugma rozi-yoq" data-sotib data-rozi-kerak aria-disabled="true" href="' + (server ? 'sotib' : 'https://t.me/' + BOT) + '"' + (server ? '' : ' target="_blank" rel="noopener"') + '>' + T('Telegram orqali obuna bo‘lish') + '</a><a class="tugma ikkinchi" href="' + Q.kodHavola + '">' + T('Kodim bor') + '</a><a class="tugma ikkinchi" href="#/ariza">' + T('Ariza qoldirish') + '</a></div>';
   }
   /* Bosh sahifa va kurs sahifasidagi taklif */
   Q.karta = function () {

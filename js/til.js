@@ -265,7 +265,7 @@
     'Ommaviy oferta': ['Публичная оферта', 'Public offer'],
     'Yuklanmoqda…': ['Загрузка…', 'Loading…'],
     'ommaviy oferta': ['публичной оферты', 'public offer'],
-    'To‘lov qilish orqali {0} shartlarini qabul qilasiz.': ['Оплачивая, вы принимаете условия {0}.', 'By paying, you accept the terms of the {0}.'],
+    '{0} shartlarini o‘qidim va roziman': ['Я прочитал(а) условия: {0} — и согласен(на)', 'I have read and agree to the {0}'],
     'Til': ['Язык', 'Language'],
     'Ismingizni yozing.': ['Напишите своё имя.', 'Please enter your name.'],
     'Telefon raqamini to‘liq yozing, masalan +998 90 123 45 67.': ['Введите номер полностью, например +998 90 123 45 67.', 'Enter the full number, e.g. +998 90 123 45 67.'],

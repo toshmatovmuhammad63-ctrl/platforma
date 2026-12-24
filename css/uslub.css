@@ -1124,7 +1124,9 @@ body.ek-ochiq .ek-almash{display:none}.ek-almash[hidden]{display:none}
 .amal-guruh+.amal-royxat{margin-top:0}
 /* --- 2026-12-24: oferta havolasi, karusel suratlari, katta ekranlar --- */
 .past-havola{margin:0 0 6px}.past-havola a{color:inherit;font-weight:600}
-.oferta-izoh a{color:inherit;text-decoration:underline}
+.oferta-rozi{display:flex;align-items:flex-start;gap:10px;margin:14px auto 4px;max-width:520px;padding:12px 14px;border:1.5px solid var(--chiziq);border-radius:14px;background:var(--karta);cursor:pointer;font-size:15px;line-height:1.45;text-align:left;color:var(--matn)}.oferta-rozi input{width:22px;height:22px;flex:0 0 22px;margin:0;accent-color:var(--asos);cursor:pointer}.oferta-rozi a{color:var(--asos2);font-weight:700;text-decoration:underline}.oferta-rozi:has(input:checked){border-color:var(--asos);background:var(--ochiq)}
+.tugma.rozi-yoq{opacity:.45;filter:grayscale(.4)}
+.rozi-eslat .oferta-rozi{border-color:var(--xato);animation:rozi-silk .4s}@keyframes rozi-silk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .lk-slayd picture{display:block;width:100%;height:100%}
 .lk-nuqtalar button{position:relative}.lk-nuqtalar button::after{content:"";position:absolute;inset:-14px -4px}
 .lp-ich [data-tl]{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
