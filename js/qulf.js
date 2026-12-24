@@ -17,6 +17,7 @@
      Obuna bo‘lganlarga hammasi ochiq. Ro‘yxat o‘zgarsa, SON dagi sonlarni ham yangilang. */
   Q.demo = { mavzu: ['kompyuter-0dan/k0-yoqish'], amal: ['kompyuter-savodxonligi/kompyuter-ishi/ixtirochi'] };
   Q.boshYol = '#/m/kompyuter-0dan/k0-yoqish';
+  Q.tekshirAsos = ''; /* sertifikatdagi QR kod manzili, masalan 'https://app.propc.uz/platforma/'. Bo‘sh — hozirgi sayt manzili */
   Q.amalJami = 139; /* bosh sahifadagi «amaliyot» soni uchun: kamida shuncha (bepul sinovda ular qulfda ko‘rinmaydi) */
   Q.bepul = function (kid, mid, aid) { if (Q.ochiq) return true; var y = kid + '/' + mid; return Q.demo.mavzu.indexOf(y) >= 0 || (!!aid && Q.demo.amal.indexOf(y + '/' + aid) >= 0); };
   function som(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + T('so‘m'); }

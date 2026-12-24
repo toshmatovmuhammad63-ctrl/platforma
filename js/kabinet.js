@@ -104,6 +104,12 @@
     'Muallif va o‘qituvchi': ['Автор и преподаватель', 'Author and instructor'],
     'Platforma muallifi': ['Автор платформы', 'Platform author'],
     'PROPC.uz platformasi': ['Платформа PROPC.uz', 'PROPC.uz platform'],
+    'Onlayn o‘quv platformasi': ['Онлайн-платформа обучения', 'Online learning platform'],
+    'Haqiqiyligini tekshiring': ['Проверьте подлинность', 'Verify authenticity'],
+    'Telefon kamerasi bilan QR kodni skanerlang': ['Отсканируйте QR-код камерой телефона', 'Scan the QR code with your phone camera'],
+    'Ushbu sertifikat egasi': ['Владелец сертификата', 'This certifies that'],
+    'quyidagi kursni muvaffaqiyatli tamomladi:': ['успешно окончил(а) курс:', 'has successfully completed the course:'],
+    'o‘rtacha natija': ['средний результат', 'average score'],
     'Informatika o‘qituvchisi, AI mutaxassisi': ['Учитель информатики, AI-специалист', 'Computer science teacher, AI specialist'],
     'Toshkent viloyati Ohangaron shahar 5-maktab': ['Ташкентская обл., г. Ахангаран, школа № 5', 'School No. 5, Ohangaron, Tashkent region'],
     /* haftalik reyting */
@@ -538,7 +544,8 @@
         .catch(function () { bt.disabled = false; o.el.querySelector('#kbSertX').textContent = t('Sertifikat yaratilmadi. Internetni tekshirib, qayta urinib ko‘ring.'); });
     });
   }
-  function tekshirHavola(id) { return location.origin + location.pathname.replace(/[^/]*$/, '') + 's/' + id; }
+  /* Tekshirish manzili: js/qulf.js dagi QULF.tekshirAsos (masalan 'https://app.propc.uz/platforma/'); bo‘sh bo‘lsa — hozirgi sayt */
+  function tekshirHavola(id) { var a = window.QULF && QULF.tekshirAsos; return (a || location.origin + location.pathname.replace(/[^/]*$/, '')) + 's/' + id; }
   function sertKorsat(s, q) {
     var X = I();
     var o = oyna('<div class="kb-sert-rasm" id="kbSertJoy"><span class="kb-kichik">…</span></div><div class="kb-tugmalar"><button class="tugma" type="button" id="kbSertPng">' + t('Yuklab olish (PNG)') + '</button><button class="tugma ikkinchi" type="button" id="kbSertChop">' + t('Chop etish yoki PDF') + '</button><button class="tugma ikkinchi" type="button" id="kbSertNus">' + t('Tekshirish havolasini nusxalash') + '</button><button class="tugma ikkinchi" type="button" data-yop>' + t('Yopish') + '</button></div>', 'keng');
@@ -560,61 +567,91 @@
       if (navigator.clipboard) navigator.clipboard.writeText(v).then(ok, function () { prompt('', v); }); else prompt('', v);
     });
   }
+  /* QR kod kutubxonasi (js/qrcode.js, MIT, Kazuhiko Arase) — faqat sertifikat chizilganda yuklanadi */
+  var qrVada = null;
+  function qrYukla() {
+    if (window.qrcode) return Promise.resolve(window.qrcode);
+    if (!qrVada) qrVada = new Promise(function (ok) { var s = document.createElement('script'); s.src = 'js/qrcode.js'; s.onload = function () { ok(window.qrcode || null); }; s.onerror = function () { qrVada = null; ok(null); }; document.head.appendChild(s); });
+    return qrVada;
+  }
+  function qrChiz(c, qrc, matn, x, y, o) {
+    var q = qrc(0, 'M'); q.addData(matn); q.make();
+    var n = q.getModuleCount(), m = o / n;
+    c.fillStyle = '#fff'; c.fillRect(x, y, o, o);
+    c.fillStyle = '#0b1f2a';
+    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(Math.floor(x + k * m), Math.floor(y + r * m), Math.ceil(m), Math.ceil(m));
+  }
+  /* Zamonaviy sertifikat: chapda to‘q panel (logo, QR kod, raqam), o‘ngda ism, kurs, natija, sana va imzo joyi. A4 yotiq (2000×1414). */
   function sertChiz(s, q) {
     var W = 2000, H = 1414, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d'), X = I();
-    var shriftlar = document.fonts && document.fonts.load ? Promise.all(['700 80px "Noto Serif"', '400 40px "Noto Serif"', '600 30px Inter', '400 26px Inter', '800 30px Inter'].map(function (x) { return document.fonts.load(x, 'Aa‘ʻЯё'); })).catch(function () {}) : Promise.resolve();
-    return shriftlar.then(function () {
-      var SERIF = '"Noto Serif", Georgia, serif', SANS = 'Inter, "Segoe UI", Arial, sans-serif';
+    var shriftlar = document.fonts && document.fonts.load ? Promise.all(['800 80px Inter', '700 30px Inter', '600 30px Inter', '400 26px Inter'].map(function (x) { return document.fonts.load(x, 'Aa‘ʻЯё'); })).catch(function () {}) : Promise.resolve();
+    return Promise.all([shriftlar, qrYukla()]).then(function (n) {
+      var qrc = n[1], SANS = 'Inter, "Segoe UI", Arial, sans-serif', havola = tekshirHavola(s.id), P = 640;
       /* fon */
-      var g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#fffdf7'); g.addColorStop(1, '#f6f1e4');
-      c.fillStyle = g; c.fillRect(0, 0, W, H);
-      /* guilosh naqsh */
-      c.save(); c.globalAlpha = .07; c.strokeStyle = '#0f766e'; c.lineWidth = 1.2;
-      for (var i = 0; i < 46; i++) { c.beginPath(); for (var x = 0; x <= W; x += 8) { var y = 120 + i * 26 + Math.sin(x / 70 + i * .6) * 18 + Math.sin(x / 23 + i) * 4; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+      c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
+      /* chap panel */
+      var g = c.createLinearGradient(0, 0, P, H); g.addColorStop(0, '#0b1f2a'); g.addColorStop(.55, '#0f3d3e'); g.addColorStop(1, '#0f766e');
+      c.fillStyle = g; c.fillRect(0, 0, P, H);
+      c.save(); c.globalAlpha = .08; c.strokeStyle = '#ffffff'; c.lineWidth = 2;
+      for (var i = -H; i < P; i += 44) { c.beginPath(); c.moveTo(i, H); c.lineTo(i + H, 0); c.stroke(); }
       c.restore();
-      /* ramkalar */
-      c.strokeStyle = '#0f766e'; c.lineWidth = 14; c.strokeRect(40, 40, W - 80, H - 80);
-      c.strokeStyle = '#c9a24a'; c.lineWidth = 3; c.strokeRect(72, 72, W - 144, H - 144);
-      c.lineWidth = 1.5; c.strokeRect(84, 84, W - 168, H - 168);
-      [[84, 84], [W - 84, 84], [84, H - 84], [W - 84, H - 84]].forEach(function (p) { c.save(); c.translate(p[0], p[1]); c.rotate(Math.PI / 4); c.fillStyle = '#c9a24a'; c.fillRect(-14, -14, 28, 28); c.fillStyle = '#fffdf7'; c.fillRect(-7, -7, 14, 14); c.restore(); });
       /* logo */
-      c.save(); c.translate(W / 2 - 46, 140); yumaloq(c, 0, 0, 92, 92, 24); var lg = c.createLinearGradient(0, 0, 92, 92); lg.addColorStop(0, '#14b8a6'); lg.addColorStop(1, '#2563eb'); c.fillStyle = lg; c.fill();
-      c.strokeStyle = '#fff'; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round'; c.scale(3.83, 3.83);
-      yumaloq(c, 3.5, 4.5, 17, 11, 2.5); c.lineWidth = 1.6; c.stroke(); c.beginPath(); c.moveTo(9, 19.5); c.lineTo(15, 19.5); c.moveTo(12, 15.5); c.lineTo(12, 19.5); c.moveTo(8.5, 8.5); c.lineTo(11, 10.5); c.lineTo(8.5, 12.5); c.moveTo(13, 12.5); c.lineTo(15.5, 12.5); c.stroke(); c.restore();
-      c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-      c.fillStyle = '#0f766e'; c.font = '700 26px ' + SANS; harfli(c, T('Informatika platformasi').toUpperCase(), W / 2, 282, 6);
-      /* sarlavha */
-      c.fillStyle = '#0f172a'; c.font = '700 120px ' + SERIF; harfli(c, t('SERTIFIKAT'), W / 2, 420, 18);
-      c.fillStyle = '#8a6a1f'; c.font = 'italic 400 36px ' + SERIF; c.fillText(t('kursni muvaffaqiyatli tamomlaganligi haqida'), W / 2, 478);
-      chiziqBezak(c, W / 2, 520);
-      c.fillStyle = '#475569'; c.font = '400 34px ' + SANS; c.fillText(t('Ushbu sertifikat'), W / 2, 600);
-      /* ism */
-      var o = 104; c.font = '700 ' + o + 'px ' + SERIF; while (c.measureText(s.ism).width > W - 500 && o > 54) { o -= 4; c.font = '700 ' + o + 'px ' + SERIF; }
-      c.fillStyle = '#0f3d3a'; c.fillText(s.ism, W / 2, 720);
-      c.strokeStyle = '#c9a24a'; c.lineWidth = 2; c.beginPath(); c.moveTo(W / 2 - 520, 752); c.lineTo(W / 2 + 520, 752); c.stroke();
-      c.fillStyle = '#475569'; c.font = '400 34px ' + SANS; c.fillText(TIL.kod === 'uz' ? '' : t('kursini to‘liq o‘zlashtirganini tasdiqlaydi'), W / 2, 812);
-      var kursY = TIL.kod === 'uz' ? 830 : 885;
-      c.fillStyle = '#0f172a'; c.font = '700 54px ' + SERIF; c.fillText('«' + s.kursNomi + '»', W / 2, kursY);
-      if (TIL.kod === 'uz') { c.fillStyle = '#475569'; c.font = '400 34px ' + SANS; c.fillText(t('kursini to‘liq o‘zlashtirganini tasdiqlaydi'), W / 2, kursY + 60); }
-      c.fillStyle = '#0f766e'; c.font = '600 30px ' + SANS; c.fillText(t('{0} ta mavzu · o‘rtacha natija {1}% · {2} XP', s.mavzu || (q && q.x.tayyor) || 0, s.foiz, X.S.xp || 0), W / 2, kursY + (TIL.kod === 'uz' ? 128 : 100));
-      /* muhr */
-      muhr(c, W - 420, H - 330, SANS);
-      /* pastki chap: sana va raqam */
+      c.save(); c.translate(90, 100); yumaloq(c, 0, 0, 88, 88, 22); var lg = c.createLinearGradient(0, 0, 88, 88); lg.addColorStop(0, '#14b8a6'); lg.addColorStop(1, '#2563eb'); c.fillStyle = lg; c.fill();
+      c.strokeStyle = '#fff'; c.lineCap = 'round'; c.lineJoin = 'round'; c.scale(3.67, 3.67);
+      yumaloq(c, 3.5, 4.5, 17, 11, 2.5); c.lineWidth = 1.7; c.stroke(); c.beginPath(); c.moveTo(9, 19.5); c.lineTo(15, 19.5); c.moveTo(12, 15.5); c.lineTo(12, 19.5); c.moveTo(8.5, 8.5); c.lineTo(11, 10.5); c.lineTo(8.5, 12.5); c.moveTo(13, 12.5); c.lineTo(15.5, 12.5); c.stroke(); c.restore();
+      c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+      c.fillStyle = '#fff'; c.font = '800 44px ' + SANS; c.fillText('PROPC.uz', 200, 145);
+      c.fillStyle = '#99f6e4'; c.font = '600 22px ' + SANS; c.fillText(t('Onlayn o‘quv platformasi'), 200, 180);
+      /* QR */
+      var qo = 380, qx = (P - qo) / 2, qy = 560;
+      c.fillStyle = '#fff'; yumaloq(c, qx - 26, qy - 26, qo + 52, qo + 52, 28); c.fill();
+      if (qrc) { try { qrChiz(c, qrc, havola, qx, qy, qo); } catch (e) { qrc = null; } }
+      if (!qrc) { c.fillStyle = '#0b1f2a'; c.font = '600 24px ' + SANS; c.textAlign = 'center'; c.fillText(s.id, P / 2, qy + qo / 2); c.textAlign = 'left'; }
+      c.textAlign = 'center';
+      c.fillStyle = '#fff'; c.font = '700 28px ' + SANS; c.fillText(t('Haqiqiyligini tekshiring'), P / 2, qy + qo + 90);
+      c.fillStyle = '#ccfbf1'; c.font = '400 23px ' + SANS; c.fillText(t('Telefon kamerasi bilan QR kodni skanerlang'), P / 2, qy + qo + 128);
+      c.fillStyle = '#94a3b8'; c.font = '600 20px ' + SANS; c.fillText(t('Sertifikat raqami'), P / 2, H - 150);
+      c.fillStyle = '#fff'; c.font = '700 34px ' + SANS; c.fillText(s.id, P / 2, H - 104);
+      /* o‘ng qism: burchakda yengil fon belgisi */
+      c.save(); c.globalAlpha = .045; c.strokeStyle = '#0f766e'; c.lineWidth = 26; c.lineCap = 'round'; c.lineJoin = 'round'; c.translate(W - 470, 120); c.scale(17, 17);
+      yumaloq(c, 3.5, 4.5, 17, 11, 2.5); c.lineWidth = 1.4; c.stroke(); c.beginPath(); c.moveTo(9, 19.5); c.lineTo(15, 19.5); c.moveTo(12, 15.5); c.lineTo(12, 19.5); c.moveTo(8.5, 8.5); c.lineTo(11, 10.5); c.lineTo(8.5, 12.5); c.moveTo(13, 12.5); c.lineTo(15.5, 12.5); c.stroke(); c.restore();
+      var L = P + 130, R = W - 120;
       c.textAlign = 'left';
-      var px = 200, py = H - 330;
-      [[t('Berilgan sana'), sanaYoz(s.sana)], [t('Sertifikat raqami'), s.id], [t('Tekshirish'), tekshirHavola(s.id).replace(/^https?:\/\//, '')]].forEach(function (r, i) {
-        c.fillStyle = '#64748b'; c.font = '400 24px ' + SANS; c.fillText(r[0], px, py + i * 82);
-        c.fillStyle = '#0f172a'; c.font = (i === 2 ? '600 24px ' : '700 32px ') + SANS; c.fillText(r[1], px, py + 36 + i * 82);
+      c.fillStyle = '#0f766e'; c.font = '800 28px ' + SANS; harfliChap(c, t('SERTIFIKAT'), L, 240, 10);
+      c.fillStyle = '#0f172a'; c.font = '400 36px ' + SANS; c.fillText(t('Ushbu sertifikat egasi'), L, 350);
+      var o = 112; c.font = '800 ' + o + 'px ' + SANS; while (c.measureText(s.ism).width > R - L && o > 56) { o -= 4; c.font = '800 ' + o + 'px ' + SANS; }
+      c.fillStyle = '#0b1f2a'; c.fillText(s.ism, L, 350 + o + 24);
+      var y = 350 + o + 80;
+      c.fillStyle = '#14b8a6'; c.fillRect(L, y, 120, 8);
+      c.fillStyle = '#475569'; c.font = '400 34px ' + SANS; c.fillText(t('quyidagi kursni muvaffaqiyatli tamomladi:'), L, y + 100);
+      var ko = 56; c.font = '800 ' + ko + 'px ' + SANS; while (c.measureText(s.kursNomi).width > R - L && ko > 34) { ko -= 2; c.font = '800 ' + ko + 'px ' + SANS; }
+      c.fillStyle = '#0f172a'; c.fillText(s.kursNomi, L, y + 185);
+      /* natija kartalari */
+      var kartalar = [[String(s.mavzu || (q && q.x.tayyor) || 0), T('mavzu')], [s.foiz + '%', t('o‘rtacha natija')], [String(X.S.xp || 0), 'XP']];
+      var ky = y + 250, kw = 260, kh = 150;
+      kartalar.forEach(function (k, i) {
+        var kx = L + i * (kw + 26);
+        c.fillStyle = '#f0fdfa'; yumaloq(c, kx, ky, kw, kh, 22); c.fill(); c.strokeStyle = '#ccfbf1'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = '#0f766e'; c.font = '800 58px ' + SANS; c.fillText(k[0], kx + 30, ky + 80);
+        c.fillStyle = '#475569'; c.font = '600 23px ' + SANS; c.fillText(k[1], kx + 30, ky + 120);
       });
+      /* past: sana va imzo */
+      var py = H - 190;
+      c.strokeStyle = '#e2e8f0'; c.lineWidth = 2; c.beginPath(); c.moveTo(L, py - 90); c.lineTo(R, py - 90); c.stroke();
+      c.fillStyle = '#64748b'; c.font = '600 22px ' + SANS; c.fillText(t('Berilgan sana'), L, py - 30);
+      c.fillStyle = '#0f172a'; c.font = '700 36px ' + SANS; c.fillText(sanaYoz(s.sana), L, py + 16);
+      c.fillStyle = '#64748b'; c.font = '600 20px ' + SANS; c.fillText(havola.replace(/^https?:\/\//, ''), L, py + 60);
       /* imzo joyi (muallifning haqiqiy imzosi rasmi keyin qo‘yilishi mumkin) */
-      var ix = W / 2 + 40, iy = H - 250;
-      c.strokeStyle = '#94a3b8'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(ix - 230, iy + 18); c.lineTo(ix + 230, iy + 18); c.stroke();
-      c.textAlign = 'center'; c.fillStyle = '#0f172a'; c.font = '700 30px ' + SANS; c.fillText('Toshmatov Muhammad To‘lqin o‘g‘li', ix, iy + 60);
-      c.fillStyle = '#64748b'; c.font = '400 22px ' + SANS; c.fillText(t('Platforma muallifi'), ix, iy + 94); c.fillText(t('PROPC.uz platformasi'), ix, iy + 124);
+      var ix = R - 300;
+      c.strokeStyle = '#94a3b8'; c.lineWidth = 2; c.beginPath(); c.moveTo(ix - 260, py - 4); c.lineTo(R, py - 4); c.stroke();
+      c.textAlign = 'right'; c.fillStyle = '#0f172a'; c.font = '700 30px ' + SANS; c.fillText('Toshmatov Muhammad To‘lqin o‘g‘li', R, py + 40);
+      c.fillStyle = '#64748b'; c.font = '600 22px ' + SANS; c.fillText(t('Platforma muallifi') + ' · PROPC.uz', R, py + 74);
+      c.textAlign = 'left';
       return cv;
     });
   }
+  function harfliChap(c, s, x, y, ora) { for (var i = 0; i < s.length; i++) { c.fillText(s[i], x, y); x += c.measureText(s[i]).width + ora; } }
   function yumaloq(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function harfli(c, s, x, y, ora) { var w = 0, i; for (i = 0; i < s.length; i++) w += c.measureText(s[i]).width + ora; w -= ora; var sx = x - w / 2, al = c.textAlign; c.textAlign = 'left'; for (i = 0; i < s.length; i++) { c.fillText(s[i], sx, y); sx += c.measureText(s[i]).width + ora; } c.textAlign = al; }
   function chiziqBezak(c, x, y) { c.save(); c.strokeStyle = '#c9a24a'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 260, y); c.lineTo(x - 30, y); c.moveTo(x + 30, y); c.lineTo(x + 260, y); c.stroke(); c.translate(x, y); c.rotate(Math.PI / 4); c.fillStyle = '#c9a24a'; c.fillRect(-10, -10, 20, 20); c.restore(); }
@@ -633,5 +670,5 @@
     c.restore();
   }
 
-  window.KABINET = { sahifa: sahifa, boshla: boshla, ozgardi: ozgardi, kirishKarta: kirishKarta, kirishUla: kirishUla, qosh: qosh, daraja: daraja, seriyalar: seriyalar, _bulut: function (b) { if (b !== undefined) BULUT = b; return BULUT; } };
+  window.KABINET = { sahifa: sahifa, boshla: boshla, ozgardi: ozgardi, kirishKarta: kirishKarta, kirishUla: kirishUla, qosh: qosh, sertChiz: sertChiz, daraja: daraja, seriyalar: seriyalar, _bulut: function (b) { if (b !== undefined) BULUT = b; return BULUT; } };
 })();
