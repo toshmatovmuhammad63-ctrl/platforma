@@ -102,6 +102,8 @@
     'Sertifikat raqami': ['Номер сертификата', 'Certificate No.'],
     'Tekshirish': ['Проверка', 'Verify at'],
     'Muallif va o‘qituvchi': ['Автор и преподаватель', 'Author and instructor'],
+    'Platforma muallifi': ['Автор платформы', 'Platform author'],
+    'PROPC.uz platformasi': ['Платформа PROPC.uz', 'PROPC.uz platform'],
     'Informatika o‘qituvchisi, AI mutaxassisi': ['Учитель информатики, AI-специалист', 'Computer science teacher, AI specialist'],
     'Toshkent viloyati Ohangaron shahar 5-maktab': ['Ташкентская обл., г. Ахангаран, школа № 5', 'School No. 5, Ohangaron, Tashkent region'],
     /* haftalik reyting */
@@ -609,7 +611,7 @@
       var ix = W / 2 + 40, iy = H - 250;
       c.strokeStyle = '#94a3b8'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(ix - 230, iy + 18); c.lineTo(ix + 230, iy + 18); c.stroke();
       c.textAlign = 'center'; c.fillStyle = '#0f172a'; c.font = '700 30px ' + SANS; c.fillText('Toshmatov Muhammad To‘lqin o‘g‘li', ix, iy + 60);
-      c.fillStyle = '#64748b'; c.font = '400 22px ' + SANS; c.fillText(t('Muallif va o‘qituvchi') + ' · ' + t('Informatika o‘qituvchisi, AI mutaxassisi'), ix, iy + 94); c.fillText(t('Toshkent viloyati Ohangaron shahar 5-maktab'), ix, iy + 124);
+      c.fillStyle = '#64748b'; c.font = '400 22px ' + SANS; c.fillText(t('Platforma muallifi'), ix, iy + 94); c.fillText(t('PROPC.uz platformasi'), ix, iy + 124);
       return cv;
     });
   }
