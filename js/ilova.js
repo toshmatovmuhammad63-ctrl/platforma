@@ -1215,7 +1215,7 @@
       '<form id="kirForm" class="eshik-forma"><label class="vh" for="ism">' + T('Ism va familiya') + '</label>' +
       '<input id="ism" required maxlength="40" autocomplete="name" enterkeyhint="go" placeholder="' + T('Ismingiz, masalan: Sardor Aliyev') + '">' +
       '<button class="tugma" type="submit">' + T('Boshlash') + ' <span aria-hidden="true">→</span></button></form>' +
-      (window.KABINET ? KABINET.kirishKarta() : '') +
+      (window.GKIRISH ? GKIRISH.karta('eshik') : '') + (window.KABINET ? KABINET.kirishKarta() : '') +
       (royxat ? '<div class="eshik-royxat"><span class="eshik-kichik">' + T('Yoki shu qurilmadagi profilni tanlang') + '</span>' + royxat + '</div>' : '') +
       '<ul class="eshik-afzal"><li><b>' + P.kurslar.length + '</b>' + T('kurs') + '</li><li><b>' + mv + '</b>' + T('mavzu') + '</li><li><b>3</b>' + T('til') + '</li><li><b>✓</b>' + T('internetsiz') + '</li></ul>' +
       '<div class="eshik-muallif"><span class="em-avatar" aria-hidden="true">TM</span><span><b>Toshmatov Muhammad</b><small>' + T('Platforma muallifi') + '</small></span></div>' +
@@ -1232,6 +1232,7 @@
     });
     Array.prototype.forEach.call(ilova.querySelectorAll('.profil-tanla'), function (b) { b.addEventListener('click', function () { profilTanla(b.getAttribute('data-id')); }); });
     if (window.KABINET) KABINET.kirishUla();
+    if (window.GKIRISH) GKIRISH.ula();
   }
   function bosh2(ism) { return String(ism || '?').split(' ').filter(Boolean).slice(0, 2).map(function (s) { return s[0]; }).join('').toUpperCase(); }
   function profilTanla(id) {
@@ -1317,6 +1318,7 @@
     document.body.classList.remove('ideda', 'ide-toliq', 'keng', 'ishda', 'vkda', 'oyinda', 'eshikda', 'landingda', 'kabinetda', 'oqishda');
     if (window.PY && PY.holat === 'tayyor') PY.toxtat();
     var h0 = location.hash, q = (location.hash || '#/').replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+    if (q[0] === 'gkirish' && q[1] && window.GKIRISH) return GKIRISH.bilet(q[1]);
     if (oyinTinglovchi && q[0] !== 'a') { window.removeEventListener('message', oyinTinglovchi); oyinTinglovchi = null; }
     if (S === BOSH && q[0] !== 'oqituvchi') {
       if (!q.length || q[0] === 'haqida') return landingSahifa();

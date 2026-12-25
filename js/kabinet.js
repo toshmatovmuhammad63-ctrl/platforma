@@ -489,6 +489,7 @@
       '<form class="ism-ozgar" id="kbIsm"><label>' + t('Ismni o‘zgartirish') + '<input name="ism" maxlength="40" required minlength="2" autocomplete="name" value="' + X.esc(S.ism) + '"></label><button class="tugma ikkinchi" type="submit">' + t('Saqlash') + '</button></form>' +
       '<div class="kb-tugmalar"><button class="tugma ikkinchi" id="kbAlmashtir" type="button">' + t('Boshqa profil') + '</button><a class="tugma ikkinchi" href="#/oqituvchi">' + t('O‘qituvchi uchun natijalar') + '</a></div>' +
       '<div class="kb-nusxa"><span>' + t('Natijalar nusxasi') + '</span><button class="havola-tugma" id="kbYukla" type="button">' + t('Nusxani yuklab olish') + '</button><label class="havola-tugma">' + t('Nusxadan tiklash') + '<input type="file" id="kbTikla" accept=".json,application/json" hidden></label></div>' +
+      (window.GKIRISH ? GKIRISH.karta('kabinet') : '') +
       '<div class="kb-tugmalar"><button class="tugma ikkinchi xavfli" id="kbChiqish" type="button">' + t('Chiqish') + '</button></div></section>';
   }
   function tanlovHtml() {
@@ -505,7 +506,7 @@
     var u = umumiy(), dj = daraja(S.xp || 0);
     var h = X.yolak([[T('Kurslar'), '#/'], [t('Shaxsiy kabinet')]]) + tanlovHtml() +
       '<section class="kb-qahramon"><div class="kb-q-fon" aria-hidden="true"></div>' +
-      '<div class="kb-av-quti"><div class="kb-avatar" aria-hidden="true">' + (rasmBor() ? '<img src="kabinet/r/' + BULUT.rasm + '" alt="" width="96" height="96">' : X.esc(avatar(S.ism))) + '<span class="kb-dr">' + dj.n + '</span></div>' + rasmTugmalar() + '</div>' +
+      '<div class="kb-av-quti"><div class="kb-avatar" aria-hidden="true">' + (rasmBor() ? '<img src="kabinet/r/' + BULUT.rasm + '" alt="" width="96" height="96">' : S.grasm ? '<img src="' + X.esc(S.grasm) + '" alt="" width="96" height="96" referrerpolicy="no-referrer">' : X.esc(avatar(S.ism))) + '<span class="kb-dr">' + dj.n + '</span></div>' + rasmTugmalar() + '</div>' +
       '<div class="kb-q-m"><span class="kb-q-yorliq">' + t('Shaxsiy kabinet') + '</span><h1>' + X.esc(S.ism) + '</h1>' +
       '<p class="kb-unvon">' + t('{0}-daraja', dj.n) + ' · ' + t(dj.unvon) + '</p>' +
       '<div class="kb-xp"><span class="kb-xp-ch"><i style="width:' + dj.foiz + '%"></i></span><small>' + (S.xp || 0) + ' XP · ' + (dj.qoldi ? t('Keyingi darajagacha {0} XP', dj.qoldi) : t('Eng yuqori daraja')) + '</small></div>' +
@@ -536,6 +537,7 @@
     b('kbRasmOchir', function () { if (!confirm(t('Profil rasmini olib tashlaysizmi?'))) return; rasmYubor({ ochir: true }).then(function () { BULUT.rasm = null; sahifa(); }).catch(function () {}); });
     b('kbReytingYashir', function () { X.S.reytingYashir = this.checked; X.saqla(); ozgardi(); });
     reytingYukla();
+    if (window.GKIRISH) GKIRISH.ula();
     b('kbIsm', function (e) { e.preventDefault(); var v = this.elements.ism.value.trim().replace(/\s+/g, ' '); if (v.length < 2) return; X.S.ism = v.slice(0, 40); X.saqla(); X.tepaYangila(); sahifa(); });
     b('kbAlmashtir', function () { X.chiq(); X.kirish('Kim o‘qiydi?'); });
     b('kbChiqish', function () { if (!confirm(t('Shu qurilmada profildan chiqasizmi? Natijalar saqlanib qoladi.'))) return; X.chiq(); location.hash = '#/'; X.yonalt(); });

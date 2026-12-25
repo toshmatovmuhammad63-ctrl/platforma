@@ -179,3 +179,9 @@ body.kabinetda main{max-width:1120px}
 .kb-rasm-b.ikki{background:transparent;border-color:rgba(255,255,255,.3)}
 .kb-reyting-royxat .kr-av{flex:none;width:32px;height:32px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#e2e8f0;color:#334155;font:700 13px/1 var(--shrift)}
 .kb-reyting-royxat .kr-av img{width:100%;height:100%;object-fit:cover}
+/* Google bilan kirish */
+.g-kir{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px auto;width:100%;max-width:340px}
+.g-tugma{min-height:44px;width:100%;display:flex;justify-content:center}
+.g-xato{color:#b91c1c;font-size:14px;margin:0;text-align:center}
+.g-izoh{margin:0;font-size:14px;color:#64748b;text-align:center}
+.g-bog{font-size:14px;color:#047857;margin:10px 0}
