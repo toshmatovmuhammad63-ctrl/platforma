@@ -121,7 +121,15 @@
     'Siz hali reytingda yo‘qsiz: bitta dars o‘qing.': ['Вас пока нет в рейтинге: пройдите один урок.', 'You are not ranked yet: finish one lesson.'],
     'Reytingda ismim ko‘rinmasin': ['Не показывать моё имя в рейтинге', 'Hide my name from the ranking'],
     'Reyting hozir ochilmadi.': ['Рейтинг сейчас недоступен.', 'The ranking is unavailable right now.'],
-    'siz': ['вы', 'you']
+    'siz': ['вы', 'you'],
+    /* profil rasmi */
+    'Rasm qo‘yish': ['Добавить фото', 'Add photo'],
+    'Rasmni almashtirish': ['Сменить фото', 'Change photo'],
+    'Rasmni olib tashlash': ['Удалить фото', 'Remove photo'],
+    'Rasmingiz haftalik reytingda boshqa o‘quvchilarga ham ko‘rinadi. O‘zingizning yoki chiroyli rasm tanlang. Davom etasizmi?': ['Ваше фото увидят другие ученики в рейтинге недели. Выберите своё или красивое фото. Продолжить?', 'Other learners will see your photo in the weekly ranking. Pick your own or a nice picture. Continue?'],
+    'Rasm saqlanmadi. Boshqa rasm tanlab ko‘ring.': ['Фото не сохранилось. Попробуйте другое.', 'The photo was not saved. Try another one.'],
+    'Rasm yuklanmoqda…': ['Фото загружается…', 'Uploading the photo…'],
+    'Profil rasmini olib tashlaysizmi?': ['Удалить фото профиля?', 'Remove your profile photo?']
   };
   function t(uz) {
     var i = window.TIL ? TIL.tillar.indexOf(TIL.kod) - 1 : -1, r = i >= 0 && L[uz] ? L[uz][i] : uz, a = arguments;
@@ -343,6 +351,29 @@
 
   /* ---------- Kabinet sahifasi ---------- */
   var tarixHammasi = false;
+  /* Profil rasmi: faqat bulutga ulangan kabinetda; telefonda 256×256 JPEG qilib kichraytiriladi */
+  function rasmBor() { return ulanganmi() && BULUT && BULUT.rasm; }
+  function rasmTugmalar() {
+    if (!ulanganmi()) return '';
+    return '<div class="kb-rasm-t"><label class="kb-rasm-b">📷 ' + t(rasmBor() ? 'Rasmni almashtirish' : 'Rasm qo‘yish') + '<input type="file" id="kbRasm" accept="image/*" hidden></label>' +
+      (rasmBor() ? '<button type="button" class="kb-rasm-b ikki" id="kbRasmOchir">' + t('Rasmni olib tashlash') + '</button>' : '') + '</div>';
+  }
+  function rasmKichrayt(fayl, tayyor) {
+    var u = URL.createObjectURL(fayl), im = new Image();
+    im.onload = function () {
+      var o = 256, c = document.createElement('canvas'), k = Math.min(im.width, im.height); c.width = c.height = o;
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, o, o);
+      x.drawImage(im, (im.width - k) / 2, (im.height - k) / 2, k, k, 0, 0, o, o); URL.revokeObjectURL(u);
+      var q = 0.85, d = c.toDataURL('image/jpeg', q); while (d.length > 100000 && q > 0.4) { q -= 0.15; d = c.toDataURL('image/jpeg', q); }
+      tayyor(d);
+    };
+    im.onerror = function () { URL.revokeObjectURL(u); tayyor(null); };
+    im.src = u;
+  }
+  function rasmYubor(tana) {
+    return fetch('kabinet/rasm', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tana) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw 0; return j; }); });
+  }
   function avatar(ism) { return String(ism || '?').split(' ').filter(Boolean).slice(0, 2).map(function (s) { return s[0]; }).join('').toUpperCase(); }
   function halqa(p, rang) {
     var r = 26, c = 2 * Math.PI * r;
@@ -398,7 +429,7 @@
         if (!document.body.contains(e)) return;
         var top = j.top || [];
         e.innerHTML = (top.length ? '<ol class="kb-reyting-royxat">' + top.map(function (x) {
-          return '<li' + (x.men ? ' class="men"' : '') + '><span class="kr-o">' + (medal[x.o] || x.o) + '</span><span class="kr-ism">' + esc(x.ism) + (x.men ? ' <small>(' + t('siz') + ')</small>' : '') + '</span><b>' + x.xp + ' XP</b></li>';
+          return '<li' + (x.men ? ' class="men"' : '') + '><span class="kr-o">' + (medal[x.o] || x.o) + '</span><span class="kr-av" aria-hidden="true">' + (x.rasm ? '<img src="kabinet/r/' + esc(x.rasm) + '" alt="" width="32" height="32" loading="lazy">' : esc(avatar(x.ism))) + '</span><span class="kr-ism">' + esc(x.ism) + (x.men ? ' <small>(' + t('siz') + ')</small>' : '') + '</span><b>' + x.xp + ' XP</b></li>';
         }).join('') + '</ol>' : '<p class="kb-kichik">' + t('Bu hafta hali hech kim XP yig‘magan. Birinchi bo‘ling!') + '</p>') +
           '<p class="kb-reyting-men">' + (j.men ? t('Siz: {0}-o‘rin, {1} XP', j.men.o, j.men.xp) : t('Siz hali reytingda yo‘qsiz: bitta dars o‘qing.')) + '</p>';
       })
@@ -474,7 +505,7 @@
     var u = umumiy(), dj = daraja(S.xp || 0);
     var h = X.yolak([[T('Kurslar'), '#/'], [t('Shaxsiy kabinet')]]) + tanlovHtml() +
       '<section class="kb-qahramon"><div class="kb-q-fon" aria-hidden="true"></div>' +
-      '<div class="kb-avatar" aria-hidden="true">' + X.esc(avatar(S.ism)) + '<span class="kb-dr">' + dj.n + '</span></div>' +
+      '<div class="kb-av-quti"><div class="kb-avatar" aria-hidden="true">' + (rasmBor() ? '<img src="kabinet/r/' + BULUT.rasm + '" alt="" width="96" height="96">' : X.esc(avatar(S.ism))) + '<span class="kb-dr">' + dj.n + '</span></div>' + rasmTugmalar() + '</div>' +
       '<div class="kb-q-m"><span class="kb-q-yorliq">' + t('Shaxsiy kabinet') + '</span><h1>' + X.esc(S.ism) + '</h1>' +
       '<p class="kb-unvon">' + t('{0}-daraja', dj.n) + ' · ' + t(dj.unvon) + '</p>' +
       '<div class="kb-xp"><span class="kb-xp-ch"><i style="width:' + dj.foiz + '%"></i></span><small>' + (S.xp || 0) + ' XP · ' + (dj.qoldi ? t('Keyingi darajagacha {0} XP', dj.qoldi) : t('Eng yuqori daraja')) + '</small></div>' +
@@ -490,6 +521,19 @@
     var X = I(), ilova = document.getElementById('ilova');
     function b(id, fn) { var e = document.getElementById(id); if (e) e.addEventListener(e.tagName === 'FORM' ? 'submit' : e.type === 'file' ? 'change' : 'click', fn); }
     b('kbHammasi', function () { tarixHammasi = true; sahifa(); });
+    var kr = document.getElementById('kbRasm');
+    if (kr) {
+      kr.parentNode.addEventListener('click', function (e) { if (e.target === kr) return; if (!confirm(t('Rasmingiz haftalik reytingda boshqa o‘quvchilarga ham ko‘rinadi. O‘zingizning yoki chiroyli rasm tanlang. Davom etasizmi?'))) e.preventDefault(); });
+      kr.addEventListener('change', function () {
+        var f = kr.files && kr.files[0]; if (!f) return;
+        kr.parentNode.firstChild.textContent = t('Rasm yuklanmoqda…');
+        rasmKichrayt(f, function (d) {
+          if (!d) { alert(t('Rasm saqlanmadi. Boshqa rasm tanlab ko‘ring.')); return sahifa(); }
+          rasmYubor({ rasm: d }).then(function (j) { BULUT.rasm = j.rasm; sahifa(); }).catch(function () { alert(t('Rasm saqlanmadi. Boshqa rasm tanlab ko‘ring.')); sahifa(); });
+        });
+      });
+    }
+    b('kbRasmOchir', function () { if (!confirm(t('Profil rasmini olib tashlaysizmi?'))) return; rasmYubor({ ochir: true }).then(function () { BULUT.rasm = null; sahifa(); }).catch(function () {}); });
     b('kbReytingYashir', function () { X.S.reytingYashir = this.checked; X.saqla(); ozgardi(); });
     reytingYukla();
     b('kbIsm', function (e) { e.preventDefault(); var v = this.elements.ism.value.trim().replace(/\s+/g, ' '); if (v.length < 2) return; X.S.ism = v.slice(0, 40); X.saqla(); X.tepaYangila(); sahifa(); });
