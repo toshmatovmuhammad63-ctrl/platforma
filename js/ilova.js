@@ -153,6 +153,7 @@
   function foiz(a, b) { return b ? Math.round(a * 100 / b) : 0; }
 
   var BELGI = {
+    jadval: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.7h18M9 9.5V20M15 9.5V20"/></svg>',
     kompyuter: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
     bloklar: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="11" height="6" rx="2"/><rect x="8" y="12" width="13" height="7" rx="2"/></svg>',
     web: '<svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',

@@ -9,6 +9,8 @@ window.PLATFORMA = {
   kurslar: [
     { id: 'kompyuter-0dan', nomi: 'Kompyuterni 0 dan: 14 kunlik yo‘l', belgi: 'kompyuter', rang: '#ea580c',
       tavsif: 'Har kuni bitta amaliy dars: Gmail, Telegram, Word, Excel, PDF, davlat xizmatlari, firibgarlikdan himoya va sun’iy intellekt.' },
+    { id: 'excel', nomi: 'Excel 0 dan: video darslar', belgi: 'jadval', rang: '#107c41',
+      tavsif: 'Katakdan boshlab jadval, formulalar, SUM, IF, VLOOKUP, saralash va diagrammagacha. Har darsda amaliy ish va test.' },
     { id: 'kompyuter-savodxonligi', nomi: 'Kompyuter savodxonligi', belgi: 'kompyuter', rang: '#0f766e',
       tavsif: 'Axborot, kompyuter qismlari, fayllar, ofis dasturlari va internet xavfsizligi.' },
     { id: 'texnika', nomi: 'Texnika qanday yasaladi', belgi: 'texnika', rang: '#0369a1',
