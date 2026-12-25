@@ -8,7 +8,7 @@ var KUTISH = {}, KELDI = {};
 /* Qaysi kurs qaysi faylda. To‘liq platformada yopiq/data dan, bepul saytda faqat bepul sinov mavzusi. */
 var FAYL = {
   'python': ['nazariya-python', 'buyruq-python'], 'web': ['nazariya-web', 'buyruq-web'], 'kompyuter-savodxonligi': ['nazariya-ks1', 'nazariya-ks2', 'buyruq-ks'],
-  'kompyuter-0dan': ['nazariya-k0'], 'tez-yozish': ['nazariya-ty'], 'suniy-intellekt': ['nazariya-si'],
+  'kompyuter-0dan': ['nazariya-k0'], 'tez-yozish': ['nazariya-ty'], 'suniy-intellekt': ['nazariya-si', 'si-amaliy'],
   'scratch-logo': ['nazariya-scratch', 'buyruq-scratch'], 'kichiklar': ['nazariya-kichiklar']
 };
 var BEPUL = { 'kompyuter-0dan': ['data/nazariya-demo.js'] };

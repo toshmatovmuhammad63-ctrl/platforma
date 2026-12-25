@@ -8,12 +8,16 @@ function T(s, a, b) { return window.T ? window.T(s, a, b) : s; }
 function daraja(d) { d = d || 1; return '<span class="ide-daraja d' + d + '"><i></i><i></i><i></i><b>' + T(['Oson', 'O‘rta', 'Qiyin'][d - 1]) + '</b></span>'; }
 var BELGI = {
   py: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#1e3a5f"/><path d="M15 17l-6 7 6 7" fill="none" stroke="#7dd3fc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 17l6 7-6 7" fill="none" stroke="#fcd34d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="29" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="14" fill="#fff">py</text></svg>',
+  prompt: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#4c1d95"/><path d="M11 13h26a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H22l-7 6v-6h-4a3 3 0 0 1-3-3V16a3 3 0 0 1 3-3z" fill="#ede9fe"/><path d="M15 20h18M15 25h12" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  xato: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#78350f"/><rect x="10" y="11" width="28" height="26" rx="4" fill="#fffbeb"/><path d="M15 18h18M15 24h10M15 30h14" stroke="#d6a65a" stroke-width="2.4" stroke-linecap="round"/><circle cx="33" cy="31" r="7" fill="#dc2626"/><path d="M30.5 28.5l5 5M35.5 28.5l-5 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
   web: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="12" fill="#7c2d12"/><rect x="9" y="11" width="30" height="26" rx="4" fill="#fff7ed"/><path d="M9 17h30" stroke="#fb923c" stroke-width="3"/><path d="M19 23l-4 4 4 4M29 23l4 4-4 4M25.5 21.5l-3 11" fill="none" stroke="#c2410c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 window.IDE = { belgi: BELGI, daraja: daraja };
 
 IDE.ochish = function (joy, o) {
-  var v = o.v, py = o.tur === 'py', testlar = py ? (v.sinov || []).map(function (s, i) { return { nom: s[0].length ? T('{0}-sinov: kiritish {1}', i + 1, s[0].join(', ')) : T('Natija to‘g‘ri chiqadi'), sinov: s }; }).concat((v.shart || []).map(function (s) { return { nom: s[0], shart: s }; })) : (v.testlar || []);
+  var v = o.v, mt = o.tur === 'prompt' || o.tur === 'xato';
+  if (mt) return IDE.matn(joy, o);
+  var py = o.tur === 'py', testlar = py ? (v.sinov || []).map(function (s, i) { return { nom: s[0].length ? T('{0}-sinov: kiritish {1}', i + 1, s[0].join(', ')) : T('Natija to‘g‘ri chiqadi'), sinov: s }; }).concat((v.shart || []).map(function (s) { return { nom: s[0], shart: s }; })) : (v.testlar || []);
   var tablar = py ? ['py'] : ['html', 'css', 'js'];
   var nomi = { py: 'PYTHON', html: 'HTML', css: 'CSS', js: 'JS' };
   joy.innerHTML = '<div class="ide" id="ide">' +
@@ -147,5 +151,59 @@ IDE.ochish = function (joy, o) {
   mh[tablar[0]].maydon.focus({ preventScroll: true });
   /* Sahifadan chiqqanda tinglovchini olib tashlash */
   var kuz = setInterval(function () { if (!document.body.contains(ide)) { clearInterval(kuz); window.removeEventListener('message', logla); document.body.classList.remove('ide-toliq'); } }, 1500);
+};
+
+/* Matnli amaliyot: so‘rov (prompt) yozish yoki SI javobidagi xatoni topish */
+function sozSoni(t) { return (String(t).trim().match(/[^\s]+/g) || []).length; }
+IDE.matn = function (joy, o) {
+  var v = o.v, pr = o.tur === 'prompt';
+  var testlar = pr ? [{ nom: T('Kamida {0} ta so‘z', v.min || 8) }].concat((v.qoidalar || []).map(function (q) { return { nom: q[0], q: q }; })) : v.xato.map(function (n, i) { return { nom: T('{0}-xato gap topildi', i + 1) }; }).concat([{ nom: T('To‘g‘ri gaplar belgilanmagan') }]);
+  joy.innerHTML = '<div class="ide ide-matnli" id="ide">' +
+    '<div class="ide-tepa"><span class="ide-raqam">' + T('{0}-amaliyot', o.raqam) + '</span><b class="ide-nom">' + esc(o.nomi || v.nomi || '') + '</b><span class="ide-hisob" id="ideHisob"><i></i>0/' + testlar.length + '</span><a class="ide-tb" href="' + o.orqaga + '" aria-label="' + T('Yopish') + '"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div>' +
+    '<div class="ide-ich"><div class="ide-chap">' +
+      '<section class="ide-topshiriq"><div class="ide-yorliq">' + T('Topshiriq') + daraja(v.daraja) + '</div><div class="ide-matn">' + v.s + '</div></section>' +
+      '<div class="ide-tugmalar"><button type="button" class="ide-t ikki" id="ideQayta"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>' + T('Qayta') + '</button><button type="button" class="ide-t asos" id="ideTop2">' + T('Topshirish') + '</button></div>' +
+      (pr ? '<div class="ide-prompt"><label for="idePr">' + T('So‘rovingiz (prompt)') + '</label><textarea id="idePr" rows="7" placeholder="' + T('Chatbotga yozadigan so‘rovingizni shu yerga yozing…') + '"></textarea><div class="ide-soz" id="ideSoz">0 ' + T('so‘z') + '</div></div>'
+        : '<ol class="ide-gaplar" id="ideGap">' + v.gaplar.map(function (g, i) { return '<li><button type="button" data-g="' + i + '" aria-pressed="false"><i></i><span>' + esc(g) + '</span></button></li>'; }).join('') + '</ol>') +
+    '</div><div class="ide-ong">' +
+      '<section class="ide-testlar"><div class="ide-chiq-bosh"><b>' + T('Tekshiruv') + '</b><span>' + T('{0} ta', testlar.length) + '</span></div><ol id="ideTl">' + testlar.map(function (t, i) { return '<li data-t="' + i + '"><i></i><span>' + esc(t.nom) + '</span></li>'; }).join('') + '</ol>' +
+      (pr ? '<p class="ide-halol">' + T('Bu tekshiruv so‘rovingizda kerakli qismlar borligini qoidalar bo‘yicha tekshiradi. Ma’noni to‘liq baholay olmaydi, shuning uchun namunaga ham qarang.') + '</p>' : '') +
+      '<div id="ideXabar" aria-live="polite"></div></section></div></div></div>';
+  var ide = I('ide'), xab = I('ideXabar'), otdi = false, kalit = o.kalit;
+  function belgila(natija) {
+    var n = 0; Array.prototype.forEach.call(I('ideTl').children, function (li, i) { var r = natija ? natija[i] : undefined; li.className = r === true ? 'ok' : r === false ? 'yoq' : ''; if (r === true) n++; });
+    var h = I('ideHisob'); h.innerHTML = '<i></i>' + n + '/' + testlar.length; h.className = 'ide-hisob' + (natija ? n === testlar.length ? ' ok' : ' yoq' : ''); return n;
+  }
+  function yakun(natija) {
+    var n = belgila(natija), hamma = n === testlar.length;
+    var nam = pr && v.namuna ? '<details' + (hamma ? ' open' : '') + '><summary>' + T('Namuna so‘rov') + '</summary><p class="ide-namuna">' + esc(v.namuna) + '</p></details>' : '';
+    if (hamma) {
+      xab.innerHTML = '<div class="ide-ok"><b>' + T('100% — barcha tekshiruvlardan o‘tdingiz!') + '</b>' + (v.i ? '<p>' + esc(v.i) + '</p>' : '') + nam + '<div class="ide-ok-t">' + (o.keyingi ? '<a class="ide-t asos" href="' + o.keyingi + '">' + T('Keyingi amaliyot →') + '</a>' : '') + '<a class="ide-t ikki" href="' + o.orqaga + '">' + T('Amaliyotlar ro‘yxati') + '</a></div></div>';
+      if (!otdi) { otdi = true; if (o.otdi) o.otdi(); }
+    } else xab.innerHTML = '<div class="ide-yoq"><b>' + T('{0} ta tekshiruvdan {1} tasi o‘tdi.', testlar.length, n) + '</b>' + (v.maslahat ? '<p>' + esc(v.maslahat) + '</p>' : '') + (!pr && v.i && n ? '' : '') + nam + '</div>';
+    xab.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  if (pr) {
+    var ta = I('idePr'), s0 = LAB.ol(kalit); ta.value = s0 !== undefined ? s0 : '';
+    var soz = function () { I('ideSoz').textContent = sozSoni(ta.value) + ' ' + T('so‘z'); };
+    ta.addEventListener('input', function () { LAB.saqla(kalit, ta.value); soz(); }); soz();
+    I('ideQayta').addEventListener('click', function () { ta.value = ''; LAB.saqla(kalit, ''); soz(); belgila(); xab.innerHTML = ''; ta.focus(); });
+    I('ideTop2').addEventListener('click', function () {
+      var t = ta.value, r = [sozSoni(t) >= (v.min || 8)];
+      (v.qoidalar || []).forEach(function (q) { var x = false; try { x = new RegExp(q[1], 'i').test(t); } catch (e) {} r.push(q[2] === 'yoq' ? !x : x); });
+      yakun(r);
+    });
+  } else {
+    var tan = {};
+    I('ideGap').addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (!b) return; var i = +b.getAttribute('data-g'); tan[i] = !tan[i]; b.setAttribute('aria-pressed', !!tan[i]); b.parentNode.className = tan[i] ? 'tan' : ''; });
+    I('ideQayta').addEventListener('click', function () { tan = {}; Array.prototype.forEach.call(ide.querySelectorAll('[data-g]'), function (b) { b.setAttribute('aria-pressed', 'false'); b.parentNode.className = ''; }); belgila(); xab.innerHTML = ''; });
+    I('ideTop2').addEventListener('click', function () {
+      var r = v.xato.map(function (n) { return !!tan[n]; }), ortiq = false;
+      v.gaplar.forEach(function (_, i) { if (tan[i] && v.xato.indexOf(i) < 0) ortiq = true; });
+      r.push(!ortiq);
+      Array.prototype.forEach.call(ide.querySelectorAll('[data-g]'), function (b) { var i = +b.getAttribute('data-g'); b.parentNode.className = (tan[i] ? 'tan' : '') + (tan[i] && v.xato.indexOf(i) < 0 ? ' ortiq' : ''); });
+      yakun(r);
+    });
+  }
 };
 })();
