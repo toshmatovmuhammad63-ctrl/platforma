@@ -4,7 +4,7 @@
    data/<kurs-id>.js faylida PLATFORMA.mazmun['<kurs-id>'] = {...} yozing. */
 window.PLATFORMA = {
   nomi: 'Informatika platformasi',
-  shior: 'O‘qing. O‘ylang. Bajaring.',
+  shior: 'Kompyuterni o‘rganing',
   muallif: 'Toshmatov Muhammad',
   kurslar: [
     { id: 'kompyuter-0dan', nomi: 'Kompyuterni 0 dan: 14 kunlik yo‘l', belgi: 'kompyuter', rang: '#ea580c',

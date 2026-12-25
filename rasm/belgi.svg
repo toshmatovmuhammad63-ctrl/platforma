@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset=".55" stop-color="#0d9488"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
-    <linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#14213d"/></linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="116" fill="url(#f)"/>
-  <path d="M116 0h280a116 116 0 0 1 116 116v40C380 120 132 120 0 186V116A116 116 0 0 1 116 0z" fill="url(#y)"/>
-  <rect x="86" y="104" width="340" height="236" rx="34" fill="#fff"/>
-  <rect x="112" y="130" width="288" height="184" rx="18" fill="url(#e)"/>
-  <path d="M158 182l58 40-58 40" fill="none" stroke="#fbbf24" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="238" y="246" width="96" height="28" rx="14" fill="#5eead4"/>
-  <path d="M226 340h60l12 50h-84z" fill="#fff"/>
-  <rect x="166" y="384" width="180" height="34" rx="17" fill="#fff"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="bg" gradientUnits="userSpaceOnUse" cx="256.0" cy="230.4" r="348.16"><stop offset="0" stop-color="#1f46ee"/><stop offset=".35" stop-color="#0c22a8"/><stop offset=".7" stop-color="#030c6a"/><stop offset="1" stop-color="#00043c"/></radialGradient></defs><rect width="512" height="512" rx="116" fill="url(#bg)"/><filter id="n" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="14" result="b"/><feFlood flood-color="#7d9bff"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter><g filter="url(#n)"><g transform="translate(256,256) scale(1.45) translate(-256,-153)"><g fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><rect x="152" y="68" width="208" height="134" rx="18"/><path d="M122 222H390Q386 238 370 238H142Q126 238 122 222Z"/><g stroke-width="15.3"><path d="M256 100L314 126L256 152L198 126Z"/><path d="M222 141V164C238 180 274 180 290 164V141"/><path d="M314 126V162"/></g></g><circle cx="314" cy="170" r="13.5" fill="#fff"/></g></g></svg>

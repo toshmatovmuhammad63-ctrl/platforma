@@ -1236,7 +1236,7 @@
       QULF.oferta() + '<div class="q-tugmalar lnd-markaz"><a class="tugma rozi-yoq" data-sotib data-rozi-kerak aria-disabled="true" href="' + QULF.havola + '"' + (QULF.server ? '' : ' target="_blank" rel="noopener"') + '>' + T('Telegram orqali obuna bo‘lish') + '</a><a class="tugma ikkinchi" href="' + QULF.kodHavola + '">' + T('Kodim bor') + '</a></div></section>';
     h += lndSavollar();
     h += arizaHtml(bot);
-    h += '<footer class="lnd-past"><div class="lp-ich"><div class="lp-brend"><span class="logo"><span class="logo-belgi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="2.5"/><path d="M9 19.5h6M12 15.5v4M8.5 8.5l2.5 2-2.5 2M13 12.5h2.5"/></svg></span><span class="logo-matn"><b>' + esc(T(P.nomi)) + '</b><small>' + esc(T(P.shior)) + '</small></span></span>' +
+    h += '<footer class="lnd-past"><div class="lp-ich"><div class="lp-brend"><span class="logo"><span class="logo-belgi" aria-hidden="true"><img src="rasm/belgi-192.png?v=52" alt="" width="40" height="40"></span><span class="logo-matn"><b>Pro<span>PC</span><i>.uz</i></b><small>' + esc(T(P.shior)) + '</small></span></span>' +
       '<p>' + T('Kompyuterni noldan o‘rganish uchun darslar, amaliy mashqlar va o‘yinlar platformasi. Yosh chegarasi yo‘q.') + '</p><a class="lp-tg" href="' + bot + '" target="_blank" rel="noopener">Telegram: @Muhammad_otaona_Bot</a></div>' +
       '<div><b>' + T('Platforma') + '</b><button type="button" data-bor="qanday">' + T('Qanday ishlaydi?') + '</button><button type="button" data-bor="mavzular">' + T('Kurslar') + '</button>' + (QULF.ochiq ? '' : '<button type="button" data-bor="narxlar">' + T('Narxlar') + '</button>') + '<a href="amaliyot/ixtirochi.html">' + T('Bepul o‘yin') + '</a><a href="oferta.html">' + T('Ommaviy oferta') + '</a></div>' +
       '<div><b>' + T('Til') + '</b>' + [['uz', 'O‘zbekcha'], ['ru', 'Русский'], ['en', 'English']].map(function (t) { return '<button type="button" data-tl="' + t[0] + '"' + (TIL.kod === t[0] ? ' class="faol"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div></div>' +
@@ -1291,7 +1291,7 @@
     var h = '<section class="eshik">' +
       '<div class="eshik-fon" aria-hidden="true"><i></i><i></i><i></i></div>' +
       '<div class="eshik-ich">' +
-      '<span class="eshik-belgi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="2.5"/><path d="M9 19.5h6M12 15.5v4M8.5 8.5l2.5 2-2.5 2M13 12.5h2.5"/></svg></span>' +
+      '<span class="eshik-belgi" aria-hidden="true"><img src="rasm/belgi-192.png?v=52" alt="" width="68" height="68"></span>' +
       '<span class="eshik-yorliq">' + esc(T(P.nomi)) + '</span>' +
       '<h1>' + T(xabar || 'Xush kelibsiz!') + '</h1>' +
       '<p class="eshik-matn">' + T('Ismingizni yozing va o‘qishni boshlang. Natijalaringiz, XP va yulduzlaringiz shu ism bilan saqlanadi.') + '</p>' +

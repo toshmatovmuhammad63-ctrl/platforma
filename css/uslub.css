@@ -529,7 +529,9 @@ body{background:var(--fon);letter-spacing:-.005em}
 .tepa{background:rgba(246,248,251,.86);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--chiziq)}
 .tepa-ich{max-width:1040px;gap:10px;padding:10px 16px;position:relative}
 .logo{gap:10px}
-.logo-belgi{width:40px;height:40px;border-radius:12px;background:var(--brend);box-shadow:0 6px 16px rgba(37,99,235,.25)}
+.logo-belgi{width:40px;height:40px;border-radius:12px;background:#030c6a;box-shadow:0 6px 18px rgba(31,70,238,.4)}
+.logo-belgi img,.eshik-belgi img{display:block;width:100%;height:100%;border-radius:inherit}
+.logo-matn b span{color:#1733c9}.logo-matn b i{font-style:normal;color:#5b6cc4}
 .logo-matn{display:flex;flex-direction:column;line-height:1.1;min-width:0}
 .logo-matn b{font-size:18px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .logo-matn small{font:600 10px/1.4 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--sus);margin-top:3px;white-space:nowrap}
@@ -698,8 +700,15 @@ h1,h2,h3{letter-spacing:-.02em}
   .q-raqamlar{gap:22px}
 }
 @media (max-width:440px){
-  .tepa .logo-matn{display:none}
   .tepa-ich{gap:8px;padding:10px 12px}
+  .tepa .logo-matn b{font-size:14px}
+  .tepa .til-tanla button{padding:6px}
+}
+@media (max-width:389px){
+  .tepa-ich:has(.xp-chip) .logo-matn{display:none}
+}
+@media (max-width:374px){
+  .tepa .logo-matn{display:none}
 }
 @media (prefers-reduced-motion:reduce){.qongiroq.bor svg,.xabar-panel{animation:none}.kurs-karta,.amal-karta,.ish-karta{transition:none}}
 
@@ -810,7 +819,7 @@ body.eshikda main{max-width:none;padding:0}
 .eshik-fon i:nth-child(3){width:220px;height:220px;background:#c4b5fd;top:40%;left:60%;opacity:.35;animation-delay:-9s}
 @keyframes suzish{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-24px) scale(1.08)}}
 .eshik-ich{position:relative;width:100%;max-width:460px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.95);border-radius:30px;padding:34px 24px 22px;box-shadow:0 30px 80px rgba(15,23,42,.12);text-align:center;animation:paydo .5s ease both}
-.eshik-belgi{width:68px;height:68px;margin:0 auto 14px;border-radius:20px;background:var(--brend);display:grid;place-items:center;box-shadow:0 14px 30px rgba(37,99,235,.3)}
+.eshik-belgi{width:68px;height:68px;margin:0 auto 14px;border-radius:20px;background:#030c6a;display:grid;place-items:center;box-shadow:0 14px 34px rgba(31,70,238,.45)}
 .eshik-belgi svg{width:38px;height:38px}
 .eshik-yorliq{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--asos);margin-bottom:6px}
 .eshik h1{font-size:clamp(30px,8vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:0 0 10px}

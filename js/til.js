@@ -70,6 +70,7 @@
     'Yopish': ['Закрыть', 'Close'],
     'Interfeys tili': ['Язык интерфейса', 'Interface language'],
     'Informatika platformasi': ['Платформа информатики', 'Computer Science Platform'],
+    'Kompyuterni o‘rganing': ['Освойте компьютер', 'Learn the computer'],
     'O‘qing. O‘ylang. Bajaring.': ['Читай. Думай. Делай.', 'Read. Think. Do.'],
 
     /* Landing: raqobat tahlilidan keyingi bo‘limlar */
