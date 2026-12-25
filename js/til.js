@@ -7,6 +7,19 @@
   var TILLAR = ['uz', 'ru', 'en'];
   /* [ruscha, inglizcha] */
   var L = {
+    /* Navbat: test → keyingi mavzu (2026-12-25) */
+    'Bu mavzu hali ochilmagan.': ['Эта тема ещё закрыта.', 'This topic is still locked.'],
+    'Avval {0}-mavzu testidan kamida 80% oling.': ['Сначала наберите не менее 80% в тесте темы {0}.', 'First score at least 80% on the test of topic {0}.'],
+    'Avval {0}-mavzudagi amaliy ishlarni bajaring.': ['Сначала выполните практику темы {0}.', 'First finish the practice of topic {0}.'],
+    'Mavzuga o‘tish →': ['К теме →', 'Go to the topic →'],
+    'Keyingi mavzu ochilishi uchun kamida 80% kerak. Darsni yana bir ko‘ring va qayta urinib ko‘ring.': ['Чтобы открыть следующую тему, нужно не менее 80%. Посмотрите урок ещё раз и попробуйте снова.', 'You need at least 80% to open the next topic. Watch the lesson again and retry.'],
+    'Keyingi mavzu ochildi!': ['Следующая тема открыта!', 'Next topic unlocked!'],
+    '🔒 Avval oldingi mavzu': ['🔒 Сначала предыдущая тема', '🔒 Previous topic first'],
+    '🔒 Oldingi mavzu testidan o‘ting': ['🔒 Пройдите тест предыдущей темы', '🔒 Pass the previous test'],
+    'Video dars': ['Видеоурок', 'Video lesson'],
+    'Keyingi mavzu ochiq': ['Следующая тема открыта', 'Next topic is open'],
+    'Keyingi mavzuni ochadi: kamida 80%': ['Открывает следующую тему: не менее 80%', 'Unlocks the next topic: 80% or more'],
+    'Testga o‘tish →': ['К тесту →', 'Go to the test →'],
     /* Yo‘l paneli, bepul sinov va kurs xaritasi (2026-12-24) */
     "Platforma muallifi": ["Автор платформы", "Platform author"],
     "Keyingisi": ["Дальше", "Next"],

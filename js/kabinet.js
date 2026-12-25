@@ -203,7 +203,7 @@
     a = a || {}; b = b || {};
     var r = {}, k;
     for (k in a) r[k] = a[k];
-    for (k in b) if (['dars', 'amal', 'tekshir', 'kunlar', 'yutuq', 'xp', 'ism'].indexOf(k) < 0 && !(k in r)) r[k] = b[k];
+    for (k in b) if (['dars', 'amal', 'tekshir', 'kunlar', 'yutuq', 'xp', 'ism', 'eski', 'eskiOk'].indexOf(k) < 0 && !(k in r)) r[k] = b[k];
     r.dars = {}; [a.dars, b.dars].forEach(function (x) { for (var k in x || {}) if (x[k]) r.dars[k] = x[k]; });
     r.tekshir = {}; [a.tekshir, b.tekshir].forEach(function (x) { for (var k in x || {}) r.tekshir[k] = !!r.tekshir[k] || !!x[k]; });
     r.amal = {}; for (k in a.amal || {}) r.amal[k] = a.amal[k];
@@ -218,6 +218,8 @@
     r.kunlar = {}; [a.kunlar, b.kunlar].forEach(function (x) { for (var k in x || {}) r.kunlar[k] = Math.max(r.kunlar[k] || 0, +x[k] || 0); });
     r.yutuq = {}; [a.yutuq, b.yutuq].forEach(function (x) { for (var k in x || {}) r.yutuq[k] = r.yutuq[k] && r.yutuq[k] < x[k] ? r.yutuq[k] : x[k]; });
     r.xp = Math.max(a.xp || 0, b.xp || 0, xpHisob(r));
+    if (a.eski || b.eski) { r.eski = {}; [a.eski, b.eski].forEach(function (x) { for (var k in x || {}) r.eski[k] = 1; }); }
+    if (a.eskiOk || b.eskiOk) r.eskiOk = 1;
     r.ism = a.ism || b.ism;
     return r;
   }
@@ -293,7 +295,7 @@
       .then(function (j) {
         oxirgiSaqlash = Date.now();
         try { localStorage.setItem(HOLAT_KALIT, JSON.stringify({ kutadi: false, vaqt: oxirgiSaqlash })); } catch (e) {}
-        if (j && j.malumot && X.S !== X.BOSH && X.DB.bulut === X.DB.joriy) { jim = true; birlashtir(X.S, j.malumot); X.saqla(); jim = false; }
+        if (j && j.malumot && X.S !== X.BOSH && X.DB.bulut === X.DB.joriy) { jim = true; birlashtir(X.S, j.malumot); X.saqla(); jim = false; if (!j.malumot.eskiOk) X.eskiTekshir(true); }
         if (BULUT) { BULUT.malumot = j.malumot; BULUT.ism = X.S.ism; }
         holatYoz('tayyor');
       })
@@ -320,7 +322,7 @@
       DB.bulut = DB.joriy;
     }
     if (DB.bulut !== DB.joriy) return;
-    if (BULUT.malumot) { jim = true; birlashtir(X.S, BULUT.malumot); yutuqTekshir(false); X.saqla(); jim = false; }
+    if (BULUT.malumot) { jim = true; birlashtir(X.S, BULUT.malumot); yutuqTekshir(false); X.saqla(); jim = false; if (!BULUT.malumot.eskiOk) X.eskiTekshir(true); }
     jonat();
   }
   function boshla() {
@@ -576,7 +578,7 @@
       r.onload = function () {
         var d; try { d = JSON.parse(r.result); } catch (e) {}
         if (!d || d.platforma !== 'informatika' || !d.profil || typeof d.profil !== 'object') return alert(t('Bu fayl platforma nusxasi emas.'));
-        jim = true; birlashtir(X.S, d.profil); yutuqTekshir(false); X.saqla(); jim = false; ozgardi();
+        jim = true; birlashtir(X.S, d.profil); yutuqTekshir(false); X.saqla(); jim = false; if (!d.profil.eskiOk) X.eskiTekshir(true); ozgardi();
         alert(t('Nusxadagi natijalar shu profilga qo‘shildi.')); sahifa();
       };
       r.readAsText(fl);

@@ -1283,3 +1283,13 @@ pre.kod.tx-kod{font-size:13px;line-height:1.5;background:#0f172a;color:#e2e8f0;b
 /* Telefonda kartalar ekrandan chiqib ketmasin */
 @media (max-width:420px){.ish-royxat{grid-template-columns:minmax(0,1fr)}}
 .ish-karta{min-width:0}.ish-matn{min-width:0;overflow-wrap:anywhere}
+
+/* Navbat: mavzu videosi tepada, test keyingi mavzuni ochadi (2026-12-25) */
+.mv-video{margin:0 0 18px}
+.mv-video .dars-video{margin:0 0 10px}
+.mv-video video{width:100%;border-radius:14px;display:block;aspect-ratio:16/9;background:#eef2f7}
+.navbat-nishon{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#b45309}
+.navbat-nishon.otdi{color:#15803d}
+.navbat-blok p{margin:8px 0 14px}
+.navbat-izoh{margin:12px 0}
+.navbat-izoh .tugma{display:inline-block;margin-top:8px}
