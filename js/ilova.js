@@ -1505,6 +1505,11 @@
   };
   QULF.boshla(function () { window.addEventListener('hashchange', yonalt); if (window.KABINET) KABINET.boshla(); yonalt(); });
 
+  /* Bitta video qo‘yilsa, boshqalari to‘xtaydi */
+  document.addEventListener('play', function (e) {
+    document.querySelectorAll('video').forEach(function (v) { if (v !== e.target) v.pause(); });
+  }, true);
+
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
