@@ -129,7 +129,11 @@
     'Rasmingiz haftalik reytingda boshqa o‘quvchilarga ham ko‘rinadi. O‘zingizning yoki chiroyli rasm tanlang. Davom etasizmi?': ['Ваше фото увидят другие ученики в рейтинге недели. Выберите своё или красивое фото. Продолжить?', 'Other learners will see your photo in the weekly ranking. Pick your own or a nice picture. Continue?'],
     'Rasm saqlanmadi. Boshqa rasm tanlab ko‘ring.': ['Фото не сохранилось. Попробуйте другое.', 'The photo was not saved. Try another one.'],
     'Rasm yuklanmoqda…': ['Фото загружается…', 'Uploading the photo…'],
-    'Profil rasmini olib tashlaysizmi?': ['Удалить фото профиля?', 'Remove your profile photo?']
+    'Profil rasmini olib tashlaysizmi?': ['Удалить фото профиля?', 'Remove your profile photo?'],
+    'Kalendar': ['Календарь', 'Calendar'],
+    'Oldingi oy': ['Предыдущий месяц', 'Previous month'],
+    'Keyingi oy': ['Следующий месяц', 'Next month'],
+    'Shu oyda: {0} faol kun, {1} XP': ['В этом месяце: {0} активных дней, {1} XP', 'This month: {0} active days, {1} XP']
   };
   function t(uz) {
     var i = window.TIL ? TIL.tillar.indexOf(TIL.kod) - 1 : -1, r = i >= 0 && L[uz] ? L[uz][i] : uz, a = arguments;
@@ -379,23 +383,38 @@
     var r = 26, c = 2 * Math.PI * r;
     return '<svg viewBox="0 0 64 64" class="kb-halqa" aria-hidden="true"><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="#e8edf3" stroke-width="7"/><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="' + rang + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (c * p / 100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle">' + p + '%</text></svg>';
   }
-  function faollikHtml(S) {
-    var kun = S.kunlar || {}, bugun = new Date(), bosh = new Date(bugun);
-    bosh.setDate(bosh.getDate() - ((bosh.getDay() + 6) % 7) - 15 * 7);
-    var h = '', hafta = 0, max = 1, d;
+  /* Faollik: haqiqiy oylik kalendar (kun raqamlari, bugun belgilangan, oylar orasida o‘tish) */
+  var OYLAR = { uz: ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'],
+    ru: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+  var HAFTA = { uz: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], ru: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], en: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] };
+  var kalOfset = 0;
+  function tk() { return window.TIL && OYLAR[TIL.kod] ? TIL.kod : 'uz'; }
+  function kalendarHtml(S) {
+    var kun = S.kunlar || {}, bugun = new Date(), max = 1, L = tk();
     Object.keys(kun).forEach(function (k) { if (kun[k] > max) max = kun[k]; });
+    var oy = new Date(bugun.getFullYear(), bugun.getMonth() - kalOfset, 1), y = oy.getFullYear(), m = oy.getMonth();
+    var boshKun = (oy.getDay() + 6) % 7, kunlarSoni = new Date(y, m + 1, 0).getDate(), oyXp = 0, faol = 0, h = '';
+    for (var i = 0; i < boshKun; i++) h += '<span class="kk bo"></span>';
+    for (var d = 1; d <= kunlarSoni; d++) {
+      var dt = new Date(y, m, d), k = sanaKalit(dt), v = k in kun ? +kun[k] || 0 : -1, kel = dt > bugun;
+      var dar = v < 0 ? 0 : v === 0 ? 1 : Math.min(4, 1 + Math.ceil(v * 3 / max)); if (v > 0) { oyXp += v; faol++; }
+      var bu = dt.toDateString() === bugun.toDateString();
+      h += '<span class="kk d' + dar + (bu ? ' bugun' : '') + (kel ? ' kel' : '') + '" title="' + sanaYoz(k) + (v > 0 ? ' · ' + v + ' XP' : '') + '"><b>' + d + '</b>' + (v > 0 ? '<small>' + v + '</small>' : '') + '</span>';
+    }
+    var eng = 11;
+    return '<div class="kb-kal-bosh"><button type="button" class="kb-kal-t" data-kal="1"' + (kalOfset >= eng ? ' disabled' : '') + ' aria-label="' + t('Oldingi oy') + '">‹</button>' +
+      '<b>' + OYLAR[L][m] + ' ' + y + '</b><button type="button" class="kb-kal-t" data-kal="-1"' + (kalOfset <= 0 ? ' disabled' : '') + ' aria-label="' + t('Keyingi oy') + '">›</button></div>' +
+      '<div class="kb-kal">' + HAFTA[L].map(function (x, j) { return '<span class="kh' + (j > 4 ? ' dam' : '') + '">' + x + '</span>'; }).join('') + h + '</div>' +
+      '<p class="kb-kal-oy">' + t('Shu oyda: {0} faol kun, {1} XP', faol, oyXp) + '</p>';
+  }
+  function faollikHtml(S) {
+    var kun = S.kunlar || {}, bugun = new Date(), hafta = 0, d;
     var dushanba = new Date(bugun); dushanba.setDate(dushanba.getDate() - ((dushanba.getDay() + 6) % 7));
     for (d = new Date(dushanba); d <= bugun; d.setDate(d.getDate() + 1)) hafta += kun[sanaKalit(d)] || 0;
-    var oylar = [], oxirgiOy = -1, ustun = 0;
-    for (d = new Date(bosh); d <= bugun; d.setDate(d.getDate() + 1)) {
-      var k = sanaKalit(d), v = k in kun ? kun[k] : -1, dar = v < 0 ? 0 : v === 0 ? 1 : Math.min(4, 1 + Math.ceil(v * 3 / max));
-      if (d.getDay() === 1) { ustun++; if (d.getMonth() !== oxirgiOy) { oylar.push([ustun, d.toLocaleDateString(TIL.kod === 'uz' ? 'uz-UZ' : TIL.kod, { month: 'short' })]); oxirgiOy = d.getMonth(); } }
-      h += '<i class="d' + dar + '" title="' + sanaYoz(k) + (v > 0 ? ' · ' + v + ' XP' : '') + '"></i>';
-    }
     var s = seriyalar(kun);
-    return '<section class="kb-blok kb-faollik"><div class="kb-blok-bosh"><h2>' + t('Faollik') + '</h2><span class="kb-kichik">' + t('So‘nggi 16 hafta') + '</span></div>' +
-      '<div class="kb-issiq-joy"><div class="kb-oylar">' + oylar.map(function (o) { return '<span style="grid-column:' + o[0] + '">' + I().esc(o[1]) + '</span>'; }).join('') + '</div>' +
-      '<div class="kb-issiq-ich"><div class="kb-hk"><span>' + t('Du') + '</span><span></span><span>' + t('Chor') + '</span><span></span><span>' + t('Ju') + '</span><span></span><span></span></div><div class="kb-issiq">' + h + '</div></div></div>' +
+    return '<section class="kb-blok kb-faollik"><div class="kb-blok-bosh"><h2>' + t('Faollik') + '</h2><span class="kb-kichik">' + t('Kalendar') + '</span></div>' +
+      '<div id="kbKal">' + kalendarHtml(S) + '</div>' +
       '<div class="kb-faol-past"><span>' + t('Bu hafta: {0} XP', hafta) + '</span><span>' + t('Eng uzun seriya: {0} kun', s.eng) + '</span><span class="kb-shkala">' + t('Kam') + '<i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i>' + t('Ko‘p') + '</span></div></section>';
   }
   function obunaHtml() {
@@ -537,6 +556,8 @@
     b('kbRasmOchir', function () { if (!confirm(t('Profil rasmini olib tashlaysizmi?'))) return; rasmYubor({ ochir: true }).then(function () { BULUT.rasm = null; sahifa(); }).catch(function () {}); });
     b('kbReytingYashir', function () { X.S.reytingYashir = this.checked; X.saqla(); ozgardi(); });
     reytingYukla();
+    var kal = document.getElementById('kbKal');
+    if (kal) kal.addEventListener('click', function (e) { var b = e.target.closest('[data-kal]'); if (!b || b.disabled) return; kalOfset = Math.max(0, Math.min(11, kalOfset + +b.getAttribute('data-kal'))); kal.innerHTML = kalendarHtml(I().S); });
     if (window.GKIRISH) GKIRISH.ula();
     b('kbIsm', function (e) { e.preventDefault(); var v = this.elements.ism.value.trim().replace(/\s+/g, ' '); if (v.length < 2) return; X.S.ism = v.slice(0, 40); X.saqla(); X.tepaYangila(); sahifa(); });
     b('kbAlmashtir', function () { X.chiq(); X.kirish('Kim o‘qiydi?'); });
