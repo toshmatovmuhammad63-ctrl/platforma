@@ -11,7 +11,8 @@ var FAYL = {
   'kompyuter-0dan': ['nazariya-k0', 'amal-umumiy', 'amal-k0'], 'excel': ['nazariya-excel'], 'tez-yozish': ['nazariya-ty'], 'suniy-intellekt': ['nazariya-si', 'si-amaliy'],
   'scratch-logo': ['nazariya-scratch', 'buyruq-scratch', 'amal-umumiy', 'amal-scratch'], 'kichiklar': ['nazariya-kichiklar', 'amal-umumiy', 'amal-kichik']
 };
-var BEPUL = { 'kompyuter-0dan': ['data/nazariya-demo.js'], 'excel': ['data/nazariya-excel-demo.js'] };
+var BEPUL = { 'kompyuter-0dan': ['data/nazariya-demo.js'], 'excel': ['data/nazariya-excel-demo.js'],
+  'web': ['data/nazariya-web-demo.js'], 'python': ['data/nazariya-python-demo.js'], 'scratch-logo': ['data/nazariya-scratch-demo.js'] };
 var V = '?v=1';
 
 function mavzuTop(kurs, id) {
