@@ -8,10 +8,10 @@ var KUTISH = {}, KELDI = {};
 /* Qaysi kurs qaysi faylda. To‘liq platformada yopiq/data dan, bepul saytda faqat bepul sinov mavzusi. */
 var FAYL = {
   'python': ['nazariya-python', 'buyruq-python'], 'web': ['nazariya-web', 'buyruq-web'], 'kompyuter-savodxonligi': ['nazariya-ks1', 'nazariya-ks2', 'buyruq-ks', 'amal-umumiy', 'amal-ks'],
-  'kompyuter-0dan': ['nazariya-k0', 'amal-umumiy', 'amal-k0'], 'tez-yozish': ['nazariya-ty'], 'suniy-intellekt': ['nazariya-si', 'si-amaliy'],
+  'kompyuter-0dan': ['nazariya-k0', 'amal-umumiy', 'amal-k0'], 'excel': ['nazariya-excel'], 'tez-yozish': ['nazariya-ty'], 'suniy-intellekt': ['nazariya-si', 'si-amaliy'],
   'scratch-logo': ['nazariya-scratch', 'buyruq-scratch', 'amal-umumiy', 'amal-scratch'], 'kichiklar': ['nazariya-kichiklar', 'amal-umumiy', 'amal-kichik']
 };
-var BEPUL = { 'kompyuter-0dan': ['data/nazariya-demo.js'] };
+var BEPUL = { 'kompyuter-0dan': ['data/nazariya-demo.js'], 'excel': ['data/nazariya-excel-demo.js'] };
 var V = '?v=1';
 
 function mavzuTop(kurs, id) {
