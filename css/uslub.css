@@ -1279,3 +1279,7 @@ pre.kod.tx-kod{font-size:13px;line-height:1.5;background:#0f172a;color:#e2e8f0;b
 .nuqtalar{min-width:0;gap:4px}.nuqtalar i{width:auto;min-width:4px}@media (max-width:640px){.qadam-bosh .nuqtalar{order:3;flex:1 1 100%}}
 
 .dars-video{margin:0 0 14px}.dars-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b1220;border-radius:12px;border:1px solid rgba(0,0,0,.08)}.dars-video .dv-izoh{margin:6px 2px 0;font-size:.85rem;opacity:.75}
+
+/* Telefonda kartalar ekrandan chiqib ketmasin */
+@media (max-width:420px){.ish-royxat{grid-template-columns:minmax(0,1fr)}}
+.ish-karta{min-width:0}.ish-matn{min-width:0;overflow-wrap:anywhere}

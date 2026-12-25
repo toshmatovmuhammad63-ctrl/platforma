@@ -88,9 +88,15 @@
     if (/^#tgWebApp/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + '#/');
     if (!server) return tayyor();
     fetch('rejalar', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.length) Q.rejalar = d; }).catch(function () {});
-    var bitdi = false, vaqt = setTimeout(function () { davom(null); }, 7000);
+    /* Avval obuna ochiq bo‘lgan bo‘lsa, server sekin javob bersa ham 2,5 soniyada ochiladi (tekshiruv orqada davom etadi) */
+    var oldin = null; try { oldin = JSON.parse(localStorage.getItem(KALIT)); } catch (e) {}
+    var bitdi = false, vaqt = setTimeout(function () { davom(null); }, oldin && oldin.ochiq ? 2500 : 7000);
     function davom(h) {
-      if (bitdi) return; bitdi = true; clearTimeout(vaqt);
+      if (bitdi) { /* kech kelgan javob: obuna tugagan bo‘lsa — yopiq qism yopiladi */
+        if (h && !h.ochiq && Q.tugash !== undefined) { try { localStorage.setItem(KALIT, JSON.stringify(h)); } catch (e) {} tozala(); location.reload(); }
+        return;
+      }
+      bitdi = true; clearTimeout(vaqt);
       if (h) { try { localStorage.setItem(KALIT, JSON.stringify(h)); } catch (e) {} if (!h.ochiq) tozala(); }
       else { try { h = JSON.parse(localStorage.getItem(KALIT)); } catch (e) {} } /* internet yo‘q — oxirgi holat */
       if (!h || !h.ochiq || (h.tugash && h.tugash * 1000 < Date.now())) return tayyor();

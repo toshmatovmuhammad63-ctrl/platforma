@@ -1,5 +1,5 @@
 /* Internetsiz ishlash uchun. Fayllar o‘zgarsa VERSIYA raqamini oshiring. */
-var VERSIYA = 'platforma-v37';
+var VERSIYA = 'platforma-v38';
 /* Python (Pyodide) birinchi yuklangandan keyin shu yerda saqlanadi va internetsiz ham ishlaydi. */
 var PYMANZIL = 'https://cdn.jsdelivr.net/pyodide/v0.29.0/full/', PYXOTIRA = 'pyodide-0.29.0';
 var FAYLLAR = [
@@ -31,16 +31,24 @@ self.addEventListener('fetch', function (e) {
   }
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   if (/\.(mp4|webm)$/i.test(new URL(e.request.url).pathname)) return; /* video — to‘g‘ridan-to‘g‘ri serverdan (qismlab yuklanadi) */
-  if (/\/(kirish|holat|sotib|chiqish)$|\/kabinet\/|\/s\/[^/]+$/.test(new URL(e.request.url).pathname) || /[?&]kod=/.test(e.request.url)) return; /* kirish — doim serverdan */
-  /* Avval internetdan yangisini olishga harakat qiladi, bo‘lmasa saqlanganini beradi. */
-  /* Internet juda sekin bo‘lsa (4 soniyada javob yo‘q), saqlangan nusxa darhol beriladi, yangisi orqada keladi. */
-  var tarmoq = fetch(e.request).then(function (r) {
-    if (r && r.ok) { var nusxa = r.clone(); caches.open(VERSIYA).then(function (c) { c.put(e.request, nusxa); }); }
-    return r;
-  });
-  function saqlangan() { return caches.match(e.request, { ignoreSearch: true }).then(function (m) { return m || (e.request.mode === 'navigate' ? caches.match('index.html') : null); }); }
+  if (/\/(kirish|holat|sotib|chiqish|rejalar|xabarlar|ariza)$|\/kabinet\/|\/s\/[^/]+$/.test(new URL(e.request.url).pathname) || /[?&]kod=/.test(e.request.url)) return; /* kirish — doim serverdan */
+  var u = new URL(e.request.url), vn = +VERSIYA.replace(/\D/g, ''), v = +(u.searchParams.get('v') || 0);
+  function saqla(r) { if (r && r.ok && r.type === 'basic') { var n = r.clone(); caches.open(VERSIYA).then(function (c) { c.put(e.request, n); }); } return r; }
+  if (e.request.mode !== 'navigate') {
+    /* Fayllar (js, css, rasm, darslar): avval telefondagi nusxa — sahifa darhol ochiladi.
+       Yangi versiya chiqqanda VERSIYA oshadi va eski nusxalar o‘chadi, shuning uchun eskirib qolmaydi.
+       Sahifa bu xizmatchidan yangiroq bo‘lsa (?v= katta), fayl internetdan olinadi. */
+    if (v > vn) { e.respondWith(fetch(e.request).then(saqla).catch(function () { return caches.match(e.request, { ignoreSearch: true }).then(function (m) { return m || Response.error(); }); })); return; }
+    e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (m) { return m || fetch(e.request).then(saqla); }));
+    return;
+  }
+  /* Sahifaning o‘zi: avval internetdan (yangi versiya bo‘lsa darhol ko‘rinsin). 3 soniyada javob bo‘lmasa — saqlangan nusxa.
+     index.html faqat ilova sahifasi o‘rniga beriladi — o‘yin (iframe) yoki boshqa sahifa o‘rniga hech qachon. */
+  var ilova = e.request.destination !== 'iframe' && /\/(index\.html)?$/.test(u.pathname);
+  function saqlangan() { return caches.match(e.request, { ignoreSearch: true }).then(function (m) { return m || (ilova ? caches.match('index.html') : null); }); }
+  var tarmoq = fetch(e.request).then(saqla);
   e.respondWith(new Promise(function (ok) {
-    var tugadi = false, t = setTimeout(function () { saqlangan().then(function (m) { if (m && !tugadi) { tugadi = true; ok(m); } }); }, 4000);
+    var tugadi = false, t = setTimeout(function () { saqlangan().then(function (m) { if (m && !tugadi) { tugadi = true; ok(m); } }); }, 3000);
     tarmoq.then(function (r) { if (!tugadi) { tugadi = true; clearTimeout(t); ok(r); } }).catch(function () {
       clearTimeout(t); saqlangan().then(function (m) { if (!tugadi) { tugadi = true; ok(m || Response.error()); } });
     });
