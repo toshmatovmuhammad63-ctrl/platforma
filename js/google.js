@@ -22,8 +22,10 @@
   function xato(m) { var e = document.getElementById('gXato'); if (e) { e.textContent = m; e.hidden = false; } }
 
   /* joy: 'eshik' (kirish sahifasi) yoki 'kabinet' */
+  var TOLIQ = 'https://app.propc.uz/platforma/#/kirish';
   G.karta = function (joy) {
-    if (!server()) return '';
+    /* bepul sayt (propc.uz): server yo‘q, shuning uchun tugma to‘liq platformaga olib o‘tadi */
+    if (!server()) return joy === 'eshik' && location.hostname !== 'app.propc.uz' ? '<div class="g-kir g-eshik"><span class="eshik-kichik">' + T('yoki') + '</span><a class="g-link" href="' + TOLIQ + '"><span class="g-belgi" aria-hidden="true">G</span>' + T('Google orqali kirish') + '</a><p class="g-izoh">' + T('To‘liq platforma sahifasi (app.propc.uz) ochiladi.') + '</p></div>' : '';
     var S = X() && X().S;
     if (joy === 'kabinet' && S && S.gid) return '<p class="g-bog">✓ ' + T('Google hisobingiz bog‘langan') + (S.gemail ? ': ' + X().esc(S.gemail) : '') + '</p>';
     return '<div class="g-kir g-' + joy + '" id="gKir" hidden>' + (joy === 'eshik' ? '<span class="eshik-kichik">' + T('yoki') + '</span>' : '<p class="g-izoh">' + T('Google bilan bog‘lasangiz, yangi telefonda kod yozmasdan kirasiz.') + '</p>') +

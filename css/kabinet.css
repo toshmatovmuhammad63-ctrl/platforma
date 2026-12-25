@@ -185,3 +185,6 @@ body.kabinetda main{max-width:1120px}
 .g-xato{color:#b91c1c;font-size:14px;margin:0;text-align:center}
 .g-izoh{margin:0;font-size:14px;color:#64748b;text-align:center}
 .g-bog{font-size:14px;color:#047857;margin:10px 0}
+.g-link{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:600 15px var(--shrift);text-decoration:none}
+.g-link:hover{background:#f8fafc}
+.g-belgi{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#1a73e8;color:#fff;font:700 13px/1 var(--shrift)}
