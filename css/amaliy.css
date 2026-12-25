@@ -206,3 +206,19 @@ body.ide-toliq{overflow:hidden}
 .ide-namuna{white-space:pre-wrap;margin:8px 0 0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:15px;line-height:1.55}
 .ide-ok details,.ide-yoq details{margin-top:10px}.ide-ok summary,.ide-yoq summary{cursor:pointer;font-weight:700}
 .im-tur.prompt{color:#6d28d9}.im-tur.xato{color:#a16207}
+.ide-tartib{padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.ide-tz{margin:0;font-size:14.5px;color:var(--is)}
+.ide-tq{list-style:none;margin:0;padding:10px;min-height:56px;border-radius:14px;border:1px dashed #334155;display:flex;flex-direction:column;gap:6px}
+.ide-tq button{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font:16px/1.45 var(--shrift);cursor:pointer}
+.ide-tq b{flex:none;width:26px;height:26px;border-radius:8px;background:#1f2a44;display:grid;place-items:center;font-size:14px}
+.ide-tq li.ok button{border-color:#10b981;background:#062a20}.ide-tq li.yoq button{border-color:#ef4444;background:#3b1414}
+.ide-tv{display:flex;flex-direction:column;gap:8px}
+.ide-tv button{text-align:left;padding:12px 14px;border-radius:14px;border:1px solid #475569;background:#1e293b;color:#f1f5f9;font:16px/1.45 var(--shrift);cursor:pointer}
+.ide-tv button:active,.ide-tq button:active{transform:scale(.99)}
+.ide-hs{padding:14px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.ide-hq{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;border:1px solid #334155;background:#0f172a;font-size:16px;line-height:1.5}
+.ide-hk{display:flex;align-items:center;gap:8px}
+.ide-hk input{width:9em;max-width:100%;padding:10px 12px;border-radius:10px;border:1px solid #475569;background:#070d19;color:#f8fafc;font:700 17px Consolas,"DejaVu Sans Mono",monospace}
+.ide-hk input.ok{border-color:#10b981}.ide-hk input.yoq{border-color:#ef4444}
+.ide-hk b{color:var(--is);font-weight:600}
+.im-tur.tartib{color:#047857}.im-tur.hisob{color:#1d4ed8}
