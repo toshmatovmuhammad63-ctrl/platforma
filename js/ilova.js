@@ -247,7 +247,7 @@
     var R = { oyin: 'oyin', portlar: 'portlar', tarmoq: 'tarmoq', 'kirit-chiqar': 'kirit-chiqar', yozish: 'yozish' };
     Object.keys(R).forEach(function (k) { r[k] = '<img src="rasm/karta/' + R[k] + '.jpg" alt="" loading="lazy" width="96" height="72">'; });
     /* haqiqiy ekran suratlari: virtual kompyuter va laboratoriyalardagi dasturlar */
-    var E = { vk: 'tanishuv', kod: 'kod', pykod: 'python', 'vk-tanishuv': 'tanishuv', 'vk-klaviatura': 'klaviatura', 'vk-papka': 'fayllar', 'vk-nusxa': 'fayllar', 'vk-tartib': 'fayllar', 'vk-loyiha': 'cmd', 'vk-hisob': 'kalk', 'vk-uycha': 'rassom', 'vk-kvadratlar': 'python', 'vk-taklifnoma': 'matn', 'vk-bezash': 'matn', 'vk-baholar': 'jadval', 'vk-dokon': 'jadval', 'vk-imtihon': 'jadval', kabel: 'kabel', fishing: 'fishing', parol: 'parol', yorliqlar: 'yorliqlar' };
+    var E = { 'qurilma-ulash': 'qurilma', 'tarmoq-xona': 'xona', vk: 'tanishuv', kod: 'kod', pykod: 'python', 'vk-tanishuv': 'tanishuv', 'vk-klaviatura': 'klaviatura', 'vk-papka': 'fayllar', 'vk-nusxa': 'fayllar', 'vk-tartib': 'fayllar', 'vk-loyiha': 'cmd', 'vk-hisob': 'kalk', 'vk-uycha': 'rassom', 'vk-kvadratlar': 'python', 'vk-taklifnoma': 'matn', 'vk-bezash': 'matn', 'vk-baholar': 'jadval', 'vk-dokon': 'jadval', 'vk-imtihon': 'jadval', kabel: 'kabel', fishing: 'fishing', parol: 'parol', yorliqlar: 'yorliqlar' };
     Object.keys(E).forEach(function (k) { r[k] = '<img src="rasm/karta/ekran-' + E[k] + '.jpg" alt="" loading="lazy" width="96" height="72">'; });
     return r;
   })();
@@ -1236,7 +1236,7 @@
       QULF.oferta() + '<div class="q-tugmalar lnd-markaz"><a class="tugma rozi-yoq" data-sotib data-rozi-kerak aria-disabled="true" href="' + QULF.havola + '"' + (QULF.server ? '' : ' target="_blank" rel="noopener"') + '>' + T('Telegram orqali obuna bo‘lish') + '</a><a class="tugma ikkinchi" href="' + QULF.kodHavola + '">' + T('Kodim bor') + '</a></div></section>';
     h += lndSavollar();
     h += arizaHtml(bot);
-    h += '<footer class="lnd-past"><div class="lp-ich"><div class="lp-brend"><span class="logo"><span class="logo-belgi" aria-hidden="true"><img src="rasm/belgi-192.png?v=52" alt="" width="40" height="40"></span><span class="logo-matn"><b>Pro<span>PC</span><i>.uz</i></b><small>' + esc(T(P.shior)) + '</small></span></span>' +
+    h += '<footer class="lnd-past"><div class="lp-ich"><div class="lp-brend"><span class="logo"><span class="logo-belgi" aria-hidden="true"><img src="rasm/belgi-192.png?v=53" alt="" width="40" height="40"></span><span class="logo-matn"><b>Pro<span>PC</span><i>.uz</i></b><small>' + esc(T(P.shior)) + '</small></span></span>' +
       '<p>' + T('Kompyuterni noldan o‘rganish uchun darslar, amaliy mashqlar va o‘yinlar platformasi. Yosh chegarasi yo‘q.') + '</p><a class="lp-tg" href="' + bot + '" target="_blank" rel="noopener">Telegram: @Muhammad_otaona_Bot</a></div>' +
       '<div><b>' + T('Platforma') + '</b><button type="button" data-bor="qanday">' + T('Qanday ishlaydi?') + '</button><button type="button" data-bor="mavzular">' + T('Kurslar') + '</button>' + (QULF.ochiq ? '' : '<button type="button" data-bor="narxlar">' + T('Narxlar') + '</button>') + '<a href="amaliyot/ixtirochi.html">' + T('Bepul o‘yin') + '</a><a href="oferta.html">' + T('Ommaviy oferta') + '</a></div>' +
       '<div><b>' + T('Til') + '</b>' + [['uz', 'O‘zbekcha'], ['ru', 'Русский'], ['en', 'English']].map(function (t) { return '<button type="button" data-tl="' + t[0] + '"' + (TIL.kod === t[0] ? ' class="faol"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div></div>' +
@@ -1291,7 +1291,7 @@
     var h = '<section class="eshik">' +
       '<div class="eshik-fon" aria-hidden="true"><i></i><i></i><i></i></div>' +
       '<div class="eshik-ich">' +
-      '<span class="eshik-belgi" aria-hidden="true"><img src="rasm/belgi-192.png?v=52" alt="" width="68" height="68"></span>' +
+      '<span class="eshik-belgi" aria-hidden="true"><img src="rasm/belgi-192.png?v=53" alt="" width="68" height="68"></span>' +
       '<span class="eshik-yorliq">' + esc(T(P.nomi)) + '</span>' +
       '<h1>' + T(xabar || 'Xush kelibsiz!') + '</h1>' +
       '<p class="eshik-matn">' + T('Ismingizni yozing va o‘qishni boshlang. Natijalaringiz, XP va yulduzlaringiz shu ism bilan saqlanadi.') + '</p>' +
