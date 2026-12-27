@@ -141,7 +141,7 @@
     /* Bosh sahifa */
     'Bepul qism · 1-bob ochiq': ['Бесплатная часть · 1-я глава открыта', 'Free part · Chapter 1 is open'],
     'To‘liq platforma ochiq': ['Полная платформа открыта', 'Full platform unlocked'],
-    'Informatikani qiziqarli o‘rganing': ['Изучайте информатику с интересом', 'Learn computer science the fun way'],
+    'Kompyuterni qiziqarli o‘rganing': ['Изучайте компьютер с интересом', 'Learn computers the fun way'],
     'Darslar, o‘yinlar, virtual kompyuter va laboratoriyalar. Javoblar darhol tekshiriladi, natijalar shu qurilmada saqlanadi.':
       ['Уроки, игры, виртуальный компьютер и лаборатории. Ответы проверяются сразу, результаты сохраняются на этом устройстве.',
        'Lessons, games, a virtual computer and labs. Answers are checked instantly; results are saved on this device.'],

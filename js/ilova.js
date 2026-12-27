@@ -318,7 +318,7 @@
     var h = (window.REJA ? REJA.html() : '') + '<section class="qahramon"><div class="q-grid"><div class="q-chap">' +
       '<span class="q-yorliq">' + (QULF.ochiq ? T('To‘liq platforma ochiq') : T('Bepul sinov: 1-darslar va o‘yin ochiq')) + '</span>' +
       (S !== BOSH ? '<p class="salom">' + T('Salom, <b>{0}</b>! Sizda <b>{1} XP</b>.', esc(S.ism), S.xp || 0) + '</p>' : '') +
-      '<h1>' + T('Informatikani qiziqarli o‘rganing') + '</h1><p class="q-matn">' + T('Darslar, o‘yinlar, virtual kompyuter va laboratoriyalar. Javoblar darhol tekshiriladi, natijalar shu qurilmada saqlanadi.') + '</p>' +
+      '<h1>' + T('Kompyuterni qiziqarli o‘rganing') + '</h1><p class="q-matn">' + T('Darslar, o‘yinlar, virtual kompyuter va laboratoriyalar. Javoblar darhol tekshiriladi, natijalar shu qurilmada saqlanadi.') + '</p>' +
       '<div class="q-tugmalar">' + davomTugma() +
       (QULF.ochiq ? '' : '<a class="tugma ikkinchi" data-sotib href="' + QULF.havola + '"' + (QULF.server ? '' : ' target="_blank" rel="noopener"') + '>' + T('To‘liq versiya') + '</a>') + '</div></div>' + qKorinish() + '</div>' +
       '<div class="q-raqamlar"><div><b>' + P.kurslar.length + '</b><span>' + T('kurs') + '</span></div><div><b>' + mv + '</b><span>' + T('mavzu') + '</span></div><div><b>' + am + '+</b><span>' + T('amaliyot') + '</span></div></div>' +

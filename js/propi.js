@@ -59,7 +59,7 @@
   /* ---------- Ovoz ----------
      Bitta fayl (ovoz/propi.mp3), ichida tayyor jumlalar; har biri [boshi, oxiri (soniya), matn].
      Muallifning klon ovozi. Faqat o‘zbekcha interfeysda, faqat foydalanuvchi ekranga tekkanidan keyin chalinadi. */
-  var FAYL = 'ovoz/propi.mp3?v=56', OCHIQ = 'platforma-propi-ovoz';
+  var FAYL = 'ovoz/propi.mp3?v=57', OCHIQ = 'platforma-propi-ovoz';
   var JUMLA = {
     salom: [0, 3.65, 'Salom! Men Propi. Bugungi rejani birga bajaramizmi?'],
     davom: [3.8, 6.1, 'Zo‘r boshlanish! Davom etamiz.'],
