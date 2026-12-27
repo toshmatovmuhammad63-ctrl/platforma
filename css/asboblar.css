@@ -70,6 +70,15 @@
 .as-chizma.sigsin svg{max-width:100%}
 .as-chizma:empty{display:none}
 .as audio{width:100%}
+.as-qolip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--sus)}
+.as-qolip span{flex:1 1 100%}
+.as-qolip button{min-height:44px;padding:8px 16px;border:1px solid var(--chiziq);border-radius:999px;background:var(--karta);color:var(--matn);font:600 15px var(--shrift);cursor:pointer}
+.as-hisobot{display:flex;flex-direction:column;gap:10px;min-width:0}
+.as-hisobot h2{margin:8px 0 0;font-size:21px;text-align:center;overflow-wrap:anywhere}
+.as-hisobot h3{margin:6px 0 0;font-size:16px}
+.as-xulosa{margin:0;padding:12px 14px 12px 30px;background:var(--karta);border:1px solid var(--chiziq);border-radius:14px;line-height:1.5;overflow-wrap:anywhere}
+.as-xulosa li{margin:0 0 6px}
+.as-hisobot .as-chizma svg{max-width:100%}
 .as-test-nom{margin:0;font-size:20px;overflow-wrap:anywhere}
 .as-savol{border:1px solid var(--chiziq);border-radius:14px;background:var(--karta);padding:8px 12px;margin:0;min-width:0}
 .as-savol legend{font-weight:700;padding:0 4px;overflow-wrap:anywhere}

@@ -5,6 +5,15 @@
    havola — ixtiyoriy, bosilganda ochiladigan sahifa (masalan '#/k/python'). */
 window.XABARLAR = [
   {
+    id: '2026-12-27-hisobot', sana: '2026-12-27', havola: '#/asboblar/hisobot',
+    sarlavha: { uz: 'Yangi vosita: jadvaldan hisobot', ru: 'Новый инструмент: отчет из таблицы', en: 'New tool: a report from a table' },
+    matn: {
+      uz: 'Excel faylni yuklang yoki jadvalni qo‘ying: jami, o‘rtacha, guruhlar, diagramma va xulosa tayyor bo‘ladi. Word va Excel qilib yuklab olinadi.',
+      ru: 'Загрузите файл Excel или вставьте таблицу: итоги, средние, группы, диаграмма и выводы готовы. Скачивается в Word и Excel.',
+      en: 'Upload an Excel file or paste a table: totals, averages, groups, a chart and a summary. Download as Word or Excel.'
+    }
+  },
+  {
     id: '2026-12-22-yangi-dizayn', sana: '2026-12-22', havola: '#/',
     sarlavha: { uz: 'Platforma yangilandi', ru: 'Платформа обновлена', en: 'The platform got an update' },
     matn: {

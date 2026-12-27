@@ -28,7 +28,7 @@ function pdfJs() {
 
 function xabar(matn, tur) { var x = $('asX'); if (x) x.innerHTML = matn ? '<div class="izoh' + (tur ? ' ' + tur : '') + '">' + E(matn) + '</div>' : ''; }
 /* Obunadagi vositalar (obunasiz kuniga 1 marta) */
-var PULLIK = { rezyume: 1, skaner: 1, qolyozma: 1, matn: 1, ovoz: 1 };
+var PULLIK = { hisobot: 1, rezyume: 1, skaner: 1, qolyozma: 1, matn: 1, ovoz: 1 };
 function sinov() { return window.MAQOLA && MAQOLA.sinov; }
 function mumkin(nom, kalit) {
   var s = sinov(); if (!s || s.mumkin(nom, kalit)) return true;
@@ -658,6 +658,7 @@ var BELGI = {
   kalkulyator: '<path d="M5 3h14v18H5zM8 7h8M8.500 12h.010M12 12h.010M15.500 12h.010M8.500 16h.010M12 16h.010M15.500 16h.010"/>',
   xarita: '<path d="M9 10h6v4H9zM3 3h5v4H3zM16 3h5v4h-5zM3 17h5v4H3zM16 17h5v4h-5zM7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/>',
   infografika: '<path d="M4 20V4M4 20h16M8 17v-5M12 17V8M16 17v-8"/>',
+  hisobot: '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 17v-3M12.500 17v-6M16 17v-4"/>',
   ovoz: '<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/>'
 };
 /* 2-qismdagi vosita: fayli birinchi ochilganda yuklanadi */
@@ -680,6 +681,7 @@ var ASBOB = [
   ['rezyume', ['Rezyume (CV) yasash', 'Резюме (CV)', 'CV builder'], ['Ishga kirish uchun tayyor Word fayl', 'Готовый Word-файл для работы', 'A Word file for job applications'], ['Maydonlarni to‘ldiring va «Word faylni yuklab olish»ni bosing.', 'Заполните поля и скачайте Word-файл.', 'Fill in the fields and download the Word file.'], rezyume],
   ['pdfsiq', ['PDF hajmini kichraytirish', 'Сжать PDF', 'Compress PDF'], ['Katta PDF’ni yuborish uchun', 'Чтобы отправить большой PDF', 'For sending a large PDF'], ['PDF’ni tanlang, darajani belgilang va «Kichraytirish»ni bosing.', 'Выберите PDF и степень, нажмите «Сжать».', 'Choose a PDF and a level, then press “Compress”.'], k('pdfsiq')],
   ['pdfrasm', ['PDF’dan rasm olish', 'Картинки из PDF', 'Pictures from PDF'], ['PDF ichidagi rasmlarni saqlab olish', 'Сохранить картинки из PDF', 'Save the pictures inside a PDF'], ['PDF’ni tanlang, kerakli rasm ustiga bosing.', 'Выберите PDF и нажмите на нужную картинку.', 'Choose a PDF and tap the picture you need.'], k('pdfrasm')],
+  ['hisobot', ['Jadvaldan hisobot', 'Отчет из таблицы', 'Report from a table'], ['Excel jadvalidan tayyor Word va Excel hisobot', 'Готовый отчет Word и Excel из таблицы', 'A ready Word and Excel report from a table'], ['Faylni tanlang yoki jadvalni qo‘ying va «Hisobot tayyorlash»ni bosing.', 'Выберите файл или вставьте таблицу и нажмите «Сделать отчет».', 'Choose a file or paste a table, then press “Make the report”.'], k('hisobot')],
   ['excel', ['Excel va CSV faylni ochish', 'Открыть Excel и CSV', 'Open Excel and CSV'], ['Ko‘rish va birini ikkinchisiga o‘girish', 'Просмотр и конвертация', 'View and convert'], ['Faylni tanlang, jadvalni ko‘ring va kerakli ko‘rinishda yuklab oling.', 'Выберите файл, посмотрите и скачайте в нужном формате.', 'Choose a file, view it and download it in the format you need.'], k('excel')],
   ['formula', ['Excel formulalari', 'Формулы Excel', 'Excel formulas'], ['Qaysi formula nima qiladi', 'Что делает каждая формула', 'What each formula does'], ['Nima qilmoqchi bo‘lsangiz, qidiruvga yozing.', 'Напишите в поиске, что нужно сделать.', 'Type what you want to do in the search box.'], k('formula')],
   ['word', ['Word faylni o‘qish', 'Прочитать файл Word', 'Read a Word file'], ['Word bo‘lmasa ham matnni ko‘rish va olish', 'Посмотреть и скопировать текст без Word', 'See and copy the text without Word'], ['.docx faylni tanlang: matni shu yerda chiqadi.', 'Выберите .docx: текст появится здесь.', 'Choose a .docx file and its text appears here.'], k('word')],
@@ -692,7 +694,7 @@ var ASBOB = [
 ];
 var BOLIM = [
   [['PDF va rasm', 'PDF и фото', 'PDF and photos'], ['birlashtirish', 'sahifalar', 'pdfsiq', 'rasmpdf', 'pdfrasm', 'skaner', 'matn']],
-  [['Hujjat va jadval', 'Документы и таблицы', 'Documents and sheets'], ['excel', 'formula', 'word', 'rezyume', 'qolyozma']],
+  [['Hujjat va jadval', 'Документы и таблицы', 'Documents and sheets'], ['hisobot', 'excel', 'formula', 'word', 'rezyume', 'qolyozma']],
   [['O‘qish va dars', 'Учёба', 'Study'], ['test', 'xarita', 'infografika', 'kalkulyator']],
   [['Dasturlash', 'Программирование', 'Programming'], ['sql', 'tartib']],
   [['Kundalik', 'На каждый день', 'Everyday'], ['qr', 'ovoz']]
