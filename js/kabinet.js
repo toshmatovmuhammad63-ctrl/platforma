@@ -732,7 +732,7 @@
     c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, R - 18, 0, Math.PI * 2); c.stroke();
     c.lineWidth = 1.5; c.beginPath(); c.arc(0, 0, R - 62, 0, Math.PI * 2); c.stroke();
     c.fillStyle = '#5b3f06'; c.font = '700 21px ' + SANS; c.textAlign = 'center'; c.textBaseline = 'middle';
-    var matn = (T('Informatika platformasi') + ' • ' + t('SERTIFIKAT') + ' • ').toUpperCase(), qad = Math.PI * 2 / matn.length;
+    var matn = ('ProPC.uz • ' + t('SERTIFIKAT') + ' • ').toUpperCase(), qad = Math.PI * 2 / matn.length;
     for (i = 0; i < matn.length; i++) { c.save(); c.rotate(-Math.PI / 2 + i * qad); c.translate(R - 40, 0); c.rotate(Math.PI / 2); c.fillText(matn[i], 0, 0); c.restore(); }
     c.fillStyle = '#fff'; c.beginPath(); for (i = 0; i < 10; i++) { var b = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 24 : 58; c.lineTo(Math.cos(b) * rr, Math.sin(b) * rr); } c.closePath();
     c.fillStyle = 'rgba(255,255,255,.92)'; c.fill(); c.strokeStyle = '#8a6410'; c.lineWidth = 2; c.stroke();

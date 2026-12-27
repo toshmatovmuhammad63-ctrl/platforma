@@ -3,7 +3,7 @@
    Yangi kurs qo‘shish: kurslar ro‘yxatiga bitta yozuv qo‘shing va
    data/<kurs-id>.js faylida PLATFORMA.mazmun['<kurs-id>'] = {...} yozing. */
 window.PLATFORMA = {
-  nomi: 'Informatika platformasi',
+  nomi: 'ProPC.uz',
   shior: 'Kompyuterni o‘rganing',
   muallif: 'Toshmatov Muhammad',
   /* Bepul darsdan keyin chiqadigan «Kanalga qo‘shiling» tugmasi manzili. Bo‘sh ('') qilinsa tugma chiqmaydi. */

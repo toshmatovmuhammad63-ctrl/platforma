@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ommaviy oferta — Informatika platformasi</title>
+<title>Ommaviy oferta — ProPC.uz</title>
 <meta name="description" content="Informatika platformasidan foydalanish shartlari: obuna, to‘lov, kirish kodi, pulni qaytarish va shaxsiy ma’lumotlar.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f6f8fb">
@@ -288,7 +288,7 @@
     t = x; document.documentElement.lang = x;
     Array.prototype.forEach.call(document.querySelectorAll('[data-til-blok]'), function (a) { a.classList.toggle('faol', a.getAttribute('data-til-blok') === x); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-t') === x ? 'true' : 'false'); });
-    document.title = { uz: 'Ommaviy oferta', ru: 'Публичная оферта', en: 'Public offer' }[x] + ' — ' + { uz: 'Informatika platformasi', ru: 'Платформа информатики', en: 'Informatics Platform' }[x];
+    document.title = { uz: 'Ommaviy oferta', ru: 'Публичная оферта', en: 'Public offer' }[x] + ' — ' + 'ProPC.uz';
     try { localStorage.setItem(KALIT, x); } catch (e) {}
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (b) { b.addEventListener('click', function () { qoy(b.getAttribute('data-t')); }); });

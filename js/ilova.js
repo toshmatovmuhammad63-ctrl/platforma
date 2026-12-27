@@ -1267,7 +1267,7 @@
       '<a class="ariza-yopishqoq tugma" href="#/ariza" data-bor="ariza">' + T('Ariza qoldirish') + '</a>';
     document.body.classList.add('landingda');
     sahifa(h, '');
-    document.title = T('Informatika platformasi') + ' — ' + T('Kompyuterni noldan, amalda o‘rganing');
+    document.title = T(P.nomi) + ' — ' + T('Kompyuterni noldan, amalda o‘rganing');
     Array.prototype.forEach.call(ilova.querySelectorAll('[data-bor]'), function (b) { b.addEventListener('click', function (e) { e.preventDefault(); var el = document.getElementById(b.getAttribute('data-bor')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
     Array.prototype.forEach.call(ilova.querySelectorAll('[data-tl]'), function (b) { b.addEventListener('click', function () { TIL.qoy(b.getAttribute('data-tl')); }); });
     karuselUla();
