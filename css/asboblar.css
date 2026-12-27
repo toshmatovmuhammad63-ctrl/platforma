@@ -79,6 +79,7 @@
 .as-xulosa{margin:0;padding:12px 14px 12px 30px;background:var(--karta);border:1px solid var(--chiziq);border-radius:14px;line-height:1.5;overflow-wrap:anywhere}
 .as-xulosa li{margin:0 0 6px}
 .as-hisobot .as-chizma svg{max-width:100%}
+.as-hisobot .as-jadval th,.as-hisobot .as-jadval td{overflow-wrap:normal;word-break:normal;font-size:13px;padding:5px 7px}
 .as-test-nom{margin:0;font-size:20px;overflow-wrap:anywhere}
 .as-savol{border:1px solid var(--chiziq);border-radius:14px;background:var(--karta);padding:8px 12px;margin:0;min-width:0}
 .as-savol legend{font-weight:700;padding:0 4px;overflow-wrap:anywhere}
