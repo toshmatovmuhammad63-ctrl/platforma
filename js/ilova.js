@@ -320,7 +320,7 @@
     ['oyinlar', 'O‘yinlar', 'O‘yin bilan o‘rganish', '<path d="M7 7h10a5 5 0 0 1 5 5v1.5a3.8 3.8 0 0 1-6.8 2.3L14 14.5h-4l-1.2 1.3A3.8 3.8 0 0 1 2 13.5V12a5 5 0 0 1 5-5zM7 9.5v4M5 11.5h4M15.5 11h.01M18 13h.01"/>'],
     ['ilmiy', 'Ilmiy ish va hujjatlar', 'Maqola, kurs ishi, tayyor faylni qolipga solish', '<path d="M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v3M14 3v5h5M8 12h5M8 16h3M18 13.5a1.8 1.8 0 0 1 2.5 2.5L16 20.5l-3 .8.8-3z"/>'],
     ['qanday', 'Qanday qilaman?', 'Kompyuterda ishlar, qadam-baqadam', '<circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4M12 17.5h.01"/>'],
-    ['asboblar', 'Bepul vositalar', 'PDF, QR kod, test tuzish, rezyume', '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.2L3.5 17.4a1.9 1.9 0 0 0 2.7 2.7l5.7-5.7a4 4 0 0 0 5.2-5.3l-2.6 2.6-2.5-.6-.6-2.5z"/>'],
+    ['asboblar', 'Vositalar', 'PDF, skaner, rasmdan matn, Excel, rezyume, test, QR kod', '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.2L3.5 17.4a1.9 1.9 0 0 0 2.7 2.7l5.7-5.7a4 4 0 0 0 5.2-5.3l-2.6 2.6-2.5-.6-.6-2.5z"/>'],
     ['profil', 'Shaxsiy kabinet', 'Natijalar, sertifikat, loyihalar', '<circle cx="12" cy="8" r="4"/><path d="M4.5 21c1-4 4.2-6 7.5-6s6.5 2 7.5 6"/>']
   ];
   function menyu() {
@@ -1280,7 +1280,10 @@
   }
   function lndSertifikat() {
     return '<section class="lnd-bolim" id="sertifikat"><div class="sert-lnd"><div class="sert-namuna" aria-hidden="true"><small>' + T('Sertifikat namunasi') + '</small><b>' + T('SERTIFIKAT') + '</b><span>' + T('Ism Familiya') + '</span><em>' + T('Kompyuterni 0 dan: 14 kunlik yo‘l') + '</em><code>IP-26-XXXXXX</code></div>' +
-      '<div><h2 class="lnd-sarlavha chap">' + T('Tugatsangiz, sertifikat olasiz') + '</h2><p>' + T('Kursni tugatgach, shaxsiy kabinetingizda raqamli sertifikat olasiz. Ish beruvchi yoki istalgan odam uni sayt orqali raqami bilan tekshira oladi.') + '</p></div></div></section>';
+      '<div><h2 class="lnd-sarlavha chap">' + T('Tugatsangiz, sertifikat olasiz') + '</h2><p>' + T('Kursni tugatgach, shaxsiy kabinetingizda raqamli sertifikat olasiz. Ish beruvchi yoki istalgan odam uni sayt orqali raqami bilan tekshira oladi.') + '</p>' +
+      '<h3>' + T('14 kunda nima o‘rganasiz') + '</h3><ul class="sert-chiplar">' + ['Kompyuter va fayllar', 'Internet va Gmail', 'Telegram', 'Word va PDF', 'Excel', 'Google Drive', 'Davlat xizmatlari', 'Firibgarlikdan himoya', 'ChatGPT'].map(function (x) { return '<li>' + T(x) + '</li>'; }).join('') + '</ul>' +
+      '<h3>' + T('Sertifikat olish uchun') + '</h3><ol class="sert-shart"><li>' + T('14 kunning har birida darsni o‘qing.') + '</li><li>' + T('Testdan kamida 80% oling va mashqni bajaring.') + '</li><li>' + T('Shaxsiy kabinetda «Sertifikat olish»ni bosing.') + '</li></ol>' +
+      '<p class="sert-izoh">' + T('1-kun bepul. Qolgan kunlar va sertifikat obunada. Boshqa kurslarning ham o‘z sertifikati bor.') + '</p></div></div></section>';
   }
   function lndFikrlar() {
     var f = P.fikrlar || []; if (!f.length) return '';
@@ -1318,6 +1321,8 @@
        ['Rejani tanlang', 'Telegram botda 1 oy, 3 oy yoki 1 yillik rejani tanlab to‘laysiz. To‘lov tasdiqlangach, bot kirish kodini yuboradi.'],
        ['Kod bilan kiring va o‘qing', '«Kodim bor» tugmasi orqali kodni kiriting. Natijalar, XP va yulduzlar qurilmangizda saqlanadi.']].map(function (q, i) {
         return '<li><span class="qd-raqam">' + (i + 1) + '</span><strong>' + T(q[0]) + '</strong><p>' + T(q[1]) + '</p></li>'; }).join('') + '</ol></section>';
+    /* sahifaning o‘rtasida katta, yaltiroq ariza tugmasi */
+    h += '<div class="lnd-ariza-orta"><a class="ariza-katta ariza-yorqin" href="#/ariza" data-bor="ariza"><strong>' + T('Ariza qoldiring') + '</strong><small>' + T('Biz Telegram yoki telefon orqali bog‘lanamiz') + '</small></a></div>';
     h += lndNega() + lndSertifikat() + lndFikrlar();
     h += '<section class="lnd-bolim" id="mavzular"><h2 class="lnd-sarlavha">' + T('Kurslar') + '</h2><section class="kurslar">' + P.kurslar.map(kursKarta).join('') + '</section></section>';
     if (!QULF.ochiq) h += '<section class="lnd-bolim" id="narxlar"><h2 class="lnd-sarlavha">' + T('Narxlar') + '</h2><p class="lnd-tavsif">' + T('Bepul sinov doim ochiq. To‘liq platforma uchun qulay rejani tanlang.') + '</p>' + QULF.narxlar() +
@@ -1329,7 +1334,7 @@
       '<div><b>' + T('Platforma') + '</b><button type="button" data-bor="qanday">' + T('Qanday ishlaydi?') + '</button><button type="button" data-bor="mavzular">' + T('Kurslar') + '</button>' + (QULF.ochiq ? '' : '<button type="button" data-bor="narxlar">' + T('Narxlar') + '</button>') + '<a href="amaliyot/ixtirochi.html">' + T('Bepul o‘yin') + '</a><a href="oferta.html">' + T('Ommaviy oferta') + '</a></div>' +
       '<div><b>' + T('Til') + '</b>' + [['uz', 'O‘zbekcha'], ['ru', 'Русский'], ['en', 'English']].map(function (t) { return '<button type="button" data-tl="' + t[0] + '"' + (TIL.kod === t[0] ? ' class="faol"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div></div>' +
       '<p class="lp-muallif">' + mualliflik() + '</p></footer>' +
-      '<a class="ariza-yopishqoq tugma" href="#/ariza" data-bor="ariza">' + T('Ariza qoldirish') + '</a>';
+      '<a class="ariza-yopishqoq ariza-yorqin tugma" href="#/ariza" data-bor="ariza">' + T('Ariza qoldirish') + '</a>';
     document.body.classList.add('landingda');
     sahifa(h, '');
     document.title = T(P.nomi) + ' — ' + T('Kompyuterni noldan, amalda o‘rganing');
@@ -1337,8 +1342,9 @@
     Array.prototype.forEach.call(ilova.querySelectorAll('[data-tl]'), function (b) { b.addEventListener('click', function () { TIL.qoy(b.getAttribute('data-tl')); }); });
     karuselUla();
     arizaUla();
-    var yop = ilova.querySelector('.ariza-yopishqoq'), az = document.getElementById('ariza');
-    if (yop && az && window.IntersectionObserver) new IntersectionObserver(function (e) { yop.classList.toggle('yashir', e[0].isIntersecting); }, { threshold: 0.1 }).observe(az);
+    /* o‘rtadagi tugma yoki ariza shakli ko‘rinib turganda pastdagi tugma yashiriladi */
+    var yop = ilova.querySelector('.ariza-yopishqoq'), az = [ilova.querySelector('.ariza-katta'), document.getElementById('ariza')], koz = [];
+    if (yop && window.IntersectionObserver) { var kuz = new IntersectionObserver(function (e) { e.forEach(function (x) { koz[az.indexOf(x.target)] = x.isIntersecting; }); yop.classList.toggle('yashir', koz.indexOf(true) >= 0); }, { threshold: 0.1 }); az.forEach(function (x) { if (x) kuz.observe(x); }); }
     if (joy) { var el = document.getElementById(joy); if (el) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 50); }
   }
   var karuselVaqt = null;

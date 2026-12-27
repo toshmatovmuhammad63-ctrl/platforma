@@ -888,9 +888,9 @@ body.landingda main{padding-bottom:0}
 .ariza-forma input:focus,.ariza-forma textarea:focus{outline:none;border-color:var(--asos);box-shadow:0 0 0 4px var(--ochiq)}
 .ariza-forma fieldset{border:0;padding:0;margin:0}.ariza-forma legend{font-weight:600;font-size:14px;margin-bottom:6px}
 .kim-tanlov{display:flex;flex-wrap:wrap;gap:8px}
-.kim-tanlov label{display:block;font-weight:600}
+.kim-tanlov label{display:flex;flex:1 1 calc(50% - 4px);min-width:0;position:relative;font-weight:600}
 .kim-tanlov input{position:absolute;opacity:0;width:1px;height:1px}
-.kim-tanlov span{display:inline-block;padding:9px 14px;border:1.5px solid var(--chiziq);border-radius:999px;font-size:14px;cursor:pointer;transition:all .15s}
+.kim-tanlov span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 12px;border:1.5px solid var(--chiziq);border-radius:14px;font-size:14px;line-height:1.25;cursor:pointer;transition:all .15s}
 .kim-tanlov input:checked+span{background:var(--matn);border-color:var(--matn);color:#fff}
 .kim-tanlov input:focus-visible+span{outline:3px solid var(--sariq);outline-offset:2px}
 .ariza-forma .tugma{min-height:54px;border-radius:14px;font-size:16px}
@@ -909,8 +909,17 @@ body.landingda main{padding-bottom:0}
 .lp-ich>div>button:hover,.lp-ich>div>a:hover{color:var(--asos)}
 .lp-ich button.faol{color:var(--asos);font-weight:700}
 .lp-muallif{max-width:1040px;margin:28px auto 0;padding-top:18px;border-top:1px solid var(--chiziq);font-size:12px;color:var(--sus)}
-.ariza-yopishqoq{position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));z-index:20;min-height:54px;border-radius:999px!important;background:var(--matn)!important;box-shadow:0 14px 34px rgba(15,23,42,.3);font-size:16px}
-@media (min-width:760px){.ariza-yopishqoq{left:auto;right:24px;bottom:24px;padding:0 26px}}
+.ariza-yopishqoq{position:fixed;left:0;right:0;margin:0 auto;width:min(88%,360px);justify-content:center;bottom:max(14px,env(safe-area-inset-bottom));z-index:20;min-height:60px;border-radius:999px!important;font-size:19px;font-weight:800;white-space:nowrap}
+/* Ariza: ko‘k fon, yonib-o‘chib turadigan nur va ustidan o‘tadigan yaltiroq */
+.ariza-yorqin{overflow:hidden;color:#fff!important;border:2px solid rgba(255,255,255,.75)!important;background:linear-gradient(120deg,#1d4ed8,#2563eb 45%,#0ea5e9)!important;animation:arizaYon 1.8s ease-in-out infinite}
+.ariza-yorqin::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-130%) skewX(-20deg);animation:arizaTovla 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes arizaYon{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.6),0 10px 26px rgba(37,99,235,.45)}50%{box-shadow:0 0 0 11px rgba(37,99,235,0),0 10px 40px rgba(56,189,248,.85)}}
+@keyframes arizaTovla{0%{transform:translateX(-130%) skewX(-20deg)}65%,100%{transform:translateX(420%) skewX(-20deg)}}
+.lnd-ariza-orta{display:flex;justify-content:center;padding:8px 6px 4px;margin:8px 0 24px}
+.ariza-katta{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;max-width:520px;min-height:128px;padding:22px 18px;border-radius:28px;text-align:center;text-decoration:none}
+.ariza-katta strong{font-size:30px;line-height:1.15}.ariza-katta small{font-size:15px;line-height:1.4;color:#e0f2fe}
+@media (prefers-reduced-motion:reduce){.ariza-yorqin,.ariza-yorqin::after{animation:none}.ariza-yorqin::after{display:none}}
+@media (min-width:760px){.ariza-yopishqoq{bottom:24px}}
 .ariza-forma input.vh{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden;clip:rect(0 0 0 0);left:0;top:0}
 .ariza-forma{position:relative}
 
@@ -1164,6 +1173,8 @@ body.ek-ochiq .ek-almash{display:none}.ek-almash[hidden]{display:none}
 @media (max-width:600px){.tq-qator{grid-template-columns:1fr 1fr}.tq-qator>b{grid-column:1/-1}.tq-bosh>span:first-child{display:none}}
 .sert-lnd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;max-width:920px;margin:0 auto}
 .sert-lnd p{color:var(--sus);font-size:16px;line-height:1.6}
+.sert-lnd h3{font-size:17px;margin:18px 0 10px}.sert-chiplar{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.sert-chiplar li{padding:6px 12px;border:1px solid var(--chiziq);border-radius:999px;background:#fff;font-size:14px;white-space:nowrap}
+.sert-shart{margin:0;padding-left:20px;line-height:1.55}.sert-shart li{margin-bottom:6px}.sert-lnd p.sert-izoh{font-size:14px;margin:12px 0 0}
 .lnd-sarlavha.chap{text-align:left}
 .sert-namuna{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#fffdf7;border:2px solid #d9b45b;outline:6px solid #fff;box-shadow:0 0 0 7px #e9d6a6,var(--soya);border-radius:8px;padding:30px 20px;font-family:var(--serif)}
 .sert-namuna small{font-family:var(--shrift);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a16207}
@@ -1260,7 +1271,8 @@ body.panelli main>.yolak{display:none}
 .yol-chizgi a{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
 /* Qulflangan va bepul kartalar */
 .ish-karta,.vk-karta{position:relative}
-.ish-karta.qulfli,.vk-karta.qulfli{background:#f8fafc}
+.ish-karta.qulfli{background:#f8fafc}
+.vk-karta.qulfli{background:#0f3d46}
 .ish-karta.qulfli .ish-rasm,.vk-karta.qulfli .vk-kr{filter:grayscale(.55);opacity:.8}
 .ish-karta.qulfli .ish-tugma{color:#64748b}
 .bepul-nishon{position:absolute;top:10px;right:10px;background:var(--ok);color:#fff;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.02em}
