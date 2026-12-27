@@ -6,6 +6,8 @@ window.PLATFORMA = {
   nomi: 'Informatika platformasi',
   shior: 'Kompyuterni o‘rganing',
   muallif: 'Toshmatov Muhammad',
+  /* Bepul darsdan keyin chiqadigan «Kanalga qo‘shiling» tugmasi manzili. Bo‘sh ('') qilinsa tugma chiqmaydi. */
+  kanal: 'https://t.me/Kelajak_AI',
   kurslar: [
     { id: 'kompyuter-0dan', nomi: 'Kompyuterni 0 dan: 14 kunlik yo‘l', belgi: 'kompyuter', rang: '#ea580c',
       tavsif: 'Har kuni bitta amaliy dars: Gmail, Telegram, Word, Excel, PDF, davlat xizmatlari, firibgarlikdan himoya va sun’iy intellekt.' },

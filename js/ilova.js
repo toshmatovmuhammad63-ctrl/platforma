@@ -419,6 +419,25 @@
     if (yana) yana.addEventListener('click', function () { Array.prototype.forEach.call(document.querySelectorAll('.ish-karta[hidden]'), function (e) { e.hidden = false; }); yana.remove(); });
   }
 
+  /* Bepul darsdan keyin Telegram kanalga taklif. Darsni to‘smaydi; yopilsa yoki bosilsa qayta chiqmaydi.
+     Obunachilarga ko‘rsatilmaydi. Manzil — data/katalog.js → kanal. */
+  var KANAL_YOP = 'platforma-kanal-yop';
+  function kanalHtml(kid, mid) {
+    if (!P.kanal || QULF.ochiq || !QULF.demo || QULF.demo.mavzu.indexOf(kid + '/' + mid) < 0) return '';
+    try { if (localStorage.getItem(KANAL_YOP)) return ''; } catch (e) {}
+    return '<aside class="kanal-karta"><button type="button" class="kanal-yop" aria-label="' + T('Yopish') + '">×</button>' +
+      '<strong>' + T('Telegram kanalimizga qo‘shiling') + '</strong><p>' + T('Yangiliklar va foydali maslahatlardan xabardor bo‘ling.') + '</p>' +
+      '<a class="kanal-tugma" href="' + esc(P.kanal) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.3 18.3 19c-.2 1-.9 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.6 13l-4.6-1.4c-1-.3-1-1 .2-1.5l17.9-6.9c.8-.3 1.6.2 1.3 1.1z"/></svg>' + T('Qo‘shilish') + '</a></aside>';
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('.kanal-yop, .kanal-tugma'); if (!el) return;
+    try { localStorage.setItem(KANAL_YOP, '1'); } catch (err) {}
+    if (el.classList.contains('kanal-yop')) { el.parentNode.remove(); return; }
+    /* Telegram ichida kanal ilovaning o‘zida ochilsin */
+    var tg = window.TelegramWebviewProxy, yol = /^https:\/\/t\.me(\/.+)$/.exec(P.kanal);
+    if (tg && tg.postEvent && yol) { e.preventDefault(); tg.postEvent('web_app_open_tg_link', JSON.stringify({ path_full: yol[1] })); }
+  });
+
   /* Mavzu oxiridagi yo‘l: oldingi mavzu · kurs xaritasi · keyingi mavzu */
   function mavzuOxir(kid, x) {
     var l = mavzular(kid), ix = x.raqam - 1, oldin = null, keyin = null, i;
@@ -538,6 +557,7 @@
     h += '</div></section>';
     /* Amaliyot */
     h += '<section class="mv-panel" data-panel="amaliyot"' + (tab === 'amaliyot' ? '' : ' hidden') + '><p class="amal-izoh">' + T('O‘zingiz bajarasiz, natija avtomatik tekshiriladi. Keyingisi oldingisini 100% bajargach ochiladi.') + '</p><div class="amal-royxat">' + itemL.map(function (z, j) { return ishKartaHtml(kid, t, itemL, j); }).join('') + '</div>' + (itemL.length ? '' : '<p class="bosh-izoh">' + T('Bu mavzuda amaliy ish yo‘q — Test bo‘limidagi mashqlarni bajaring.') + '</p>') + '</section>';
+    if (testL.some(function (a) { return !!amalN(kalit, a); })) h += kanalHtml(kid, mid);
     h += mavzuOxir(kid, x);
     sahifa(h, t.nomi);
     function tanla(id, sur) {
@@ -710,7 +730,7 @@
     var f = foiz(ball, jami);
     var gap = T(f === 100 ? 'Ajoyib! Hammasi to‘g‘ri.' : f >= 80 ? 'Juda yaxshi natija!' : f >= 50 ? 'Yaxshi. Darsni yana bir ko‘zdan kechirib, qayta urinib ko‘ring.' : 'Darsni qaytadan o‘qib, yana urinib ko‘ring. Albatta chiqadi!');
     joy.innerHTML = '<div class="natija"><div class="doira" style="--f:' + f + '"><span>' + ball + '/' + jami + '</span></div>' + yulduzHtml(yulduz(ball, jami)) + '<h2>' + gap + '</h2><p>' + T('Eng yaxshi natija: {0} / {1}', S.amal[kalit].eng, jami) + '</p>' + navbatXabar(kalit) + (qoshimcha || '') +
-      '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="qayta" type="button">' + T('Qayta urinish') + '</button><a class="tugma" href="' + orqaga + '">' + T('Mavzuga qaytish') + '</a></div></div>';
+      '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="qayta" type="button">' + T('Qayta urinish') + '</button><a class="tugma" href="' + orqaga + '">' + T('Mavzuga qaytish') + '</a></div></div>' + kanalHtml(kalit.split('/')[0], kalit.split('/')[1]);
     document.getElementById('qayta').addEventListener('click', qaytaFn);
   }
 
