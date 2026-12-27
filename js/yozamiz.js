@@ -290,7 +290,9 @@
       .filter(function (w) { return w.length >= 4 && !BEKOR_SOZ.test(w) && !/^\d/.test(w); }).sort(function (a, b) { return b.length - a.length; }).slice(0, 3);
   }
   function parcha(t) {
-    t = String(t || '').replace(/\s*\([^()]*\)/g, '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    t = String(t || '');
+    for (var eski = ''; eski !== t;) { eski = t; t = t.replace(/\s*\([^()]*\)/g, ''); }
+    t = t.replace(/[()]/g, '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
     if (t.length <= 420) return t;
     var k = t.slice(0, 420), i = Math.max(k.lastIndexOf('. '), k.lastIndexOf('! '), k.lastIndexOf('? '));
     return i > 120 ? k.slice(0, i + 1) : k.slice(0, k.lastIndexOf(' ')) + ' …';
@@ -305,15 +307,18 @@
     });
   }
   function materialQidir(q) {
-    var xato = 0;
-    function bitta(til, soz, n) { return wikiSorov(til, soz, n).catch(function () { xato++; return []; }); }
-    return Promise.all([bitta('uz', q, 3), bitta('ru', q, 2), bitta('en', q, 2)]).then(function (a) {
-      var l = a[0].concat(a[1], a[2]);
+    var xato = 0, urinish = 0;
+    function bitta(til, soz, n) { urinish++; return wikiSorov(til, soz, n).catch(function () { xato++; return []; }); }
+    /* avval so‘rov tilida: kirillcha bo‘lsa ruscha, aks holda o‘zbekcha; inglizchasi faqat hech narsa topilmasa */
+    var rus = /[а-яё]/i.test(q) && !/[ўқғҳ]/i.test(q);
+    return bitta(rus ? 'ru' : 'uz', q, 5).then(function (l) {
       if (l.length >= 2) return l;
       return Promise.all(kalitSozlar(q).map(function (w) { return bitta('uz', w, 2); })).then(function (b) { return l.concat.apply(l, b); });
     }).then(function (l) {
+      return l.length ? l : bitta('en', q, 3);
+    }).then(function (l) {
       var bor = {}, r = l.filter(function (x) { if (bor[x.url]) return false; bor[x.url] = 1; return true; }).slice(0, 6);
-      if (!r.length && xato >= 3) throw new Error('qidiruv');
+      if (!r.length && xato >= urinish) throw new Error('qidiruv');
       return r;
     });
   }
