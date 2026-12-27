@@ -325,6 +325,8 @@
     maqola: { nom: 'Ilmiy maqola', soz: { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, bolim: ['annot', 'kalit', 'kirish', 'usul', 'natija', 'xulosa', 'adabiyot'], mundarija: false, yangiBet: false },
     loyiha: { nom: 'Loyiha ishi', sarlavha: 'LOYIHA ISHI', soz: { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, bolim: ['kirish', 'asosiy', 'natija', 'xulosa', 'adabiyot'], mundarija: true, yangiBet: false },
     mustaqil: { nom: 'Mustaqil ish (mustaqil ta’lim)', sarlavha: 'MUSTAQIL ISH', soz: { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, bolim: ['kirish', 'asosiy', 'xulosa', 'adabiyot'], mundarija: true, yangiBet: false },
+    esse: { nom: 'Esse', soz: { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, bolim: [], mundarija: false, yangiBet: false, boshli: true },
+    tezis: { nom: 'Tezis', soz: { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, bolim: [], mundarija: false, yangiBet: false, boshli: true },
     kurs: { nom: 'Kurs ishi yoki BMI', sarlavha: 'KURS ISHI', soz: { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, bolim: ['kirish', 'bob1', 'bob2', 'xulosa', 'adabiyot'], mundarija: true, yangiBet: true }
   };
   var BOB = /^(?:([IVXLC]{1,4}|\d{1,2})\s*[-–.]?\s*(?:BOB|ГЛАВА|CHAPTER)|(?:ГЛАВА|CHAPTER)\s+([\dIVX]+))/i;
@@ -389,8 +391,8 @@
     var T_ = TURLAR[tur], r = [], sz = s.shrift * 2;
     function q(t, o) { o = o || {}; o.jc = o.jc || 'center'; o.sz = o.sz || sz; o.line = 360; r.push(mini(doc, t, o)); }
     function joy(k) { return m[k] && m[k].trim(); }
-    if (tur === 'maqola') {
-      q(joy('mavzu') || IZ('Maqola sarlavhasi'), { b: 1, keyin: 240 });
+    if (tur === 'maqola' || T_.boshli) {
+      q(joy('mavzu') || IZ('Sarlavha'), { b: 1, keyin: 240 });
       q(joy('ism') || IZ('Familiya Ism'), { jc: 'right', i: 1 });
       q([joy('guruh'), joy('otm')].filter(Boolean).join(', ') || IZ('O‘qish joyi'), { jc: 'right', i: 1, keyin: joy('rahbar') ? 0 : 240 });
       if (joy('rahbar')) q('Ilmiy rahbar: ' + joy('rahbar'), { jc: 'right', i: 1, keyin: 240 });
@@ -545,12 +547,13 @@
       hisobot.sarlavhalar = sarlavhaEl;
 
       /* titul va mundarija */
-      if (o.titul && o.tur === 'maqola' && sarl >= 0) {
+      var qisqaBosh = o.tur === 'maqola' || !!(TURLAR[o.tur] && TURLAR[o.tur].boshli); /* titul varag‘i o‘rniga sarlavha va muallif */
+      if (o.titul && qisqaBosh && sarl >= 0) {
         /* sarlavha faylda bor: faqat muallif qatorlari yo‘q bo‘lsa, ostiga qo‘shamiz */
         var keyingi = null;
         for (i = sarl + 1; i < ks.length; i++) if (ks[i].q) { keyingi = ks[i]; break; }
-        if (o.m && o.m.ism && o.m.ism.trim() && keyingi && (keyingi.h || BOLIM.annot.matn.test(keyingi.q))) {
-          var av = titulVaraq(doc, 'maqola', o.m, s).slice(1), oldinEl = tepa(keyingi.p);
+        if (o.m && o.m.ism && o.m.ism.trim() && keyingi && (o.tur !== 'maqola' || keyingi.h || BOLIM.annot.matn.test(keyingi.q))) {
+          var av = titulVaraq(doc, o.tur, o.m, s).slice(1), oldinEl = tepa(keyingi.p);
           av.forEach(function (e) { body.insertBefore(e, oldinEl); });
           hisobot.titulQoshildi = true;
         }
@@ -566,7 +569,7 @@
         var tv = titulVaraq(doc, o.tur, o.m || {}, s);
         tv.forEach(function (e) { body.insertBefore(e, bosh); });
         hisobot.titulQoshildi = true;
-        if (o.tur !== 'maqola') {
+        if (!qisqaBosh) {
           if (tur.mundarija && bor.reja === undefined) { mundarija(doc, sarlavhaEl, s).forEach(function (e) { body.insertBefore(e, bosh); }); hisobot.mundarija = true; }
           /* asl matn yangi betdan boshlansin */
           if (bosh && bosh.localName === 'p') { var bp = prOl(bosh, 'pPr'); if (!bola(bp, 'sectPr')) qoy(bp, yangiEl(doc, 'pageBreakBefore'), TARTIB_P); }
@@ -596,7 +599,7 @@
           if (ct.indexOf('propc_footer') < 0) ozgarish['[Content_Types].xml'] = ct.replace('</Types>', '<Override PartName="/word/propc_footer.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>');
           sps.forEach(function (x, i) {
             var f = yangiEl(doc, 'footerReference', { type: 'default' }); f.setAttributeNS(R, 'r:id', 'rIdPropcF'); qoy(x, f, TARTIB_S);
-            if (i === 0 && (hisobot.titulQoshildi ? o.tur !== 'maqola' : titulBor)) qoy(x, yangiEl(doc, 'titlePg'), TARTIB_S);
+            if (i === 0 && (hisobot.titulQoshildi ? !(o.tur === 'maqola' || (TURLAR[o.tur] && TURLAR[o.tur].boshli)) : titulBor)) qoy(x, yangiEl(doc, 'titlePg'), TARTIB_S);
           });
           hisobot.kolontitul = 'qoshildi';
         }

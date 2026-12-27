@@ -4,6 +4,9 @@
 (function () {
   'use strict';
   TIL.qosh({
+    'Esse yozish': ['Написать эссе', 'Write an essay'], 'Tezis yozish': ['Написать тезис', 'Write an abstract'],
+    'Fikringizni dalil va misol bilan bosqichma-bosqich yozing.': ['Пишите мнение с доводами и примерами по шагам.', 'Write your view step by step, with arguments and examples.'],
+    'Anjuman uchun qisqa tezis: savollarga javob berib yig‘ing.': ['Короткий тезис для конференции: соберите по вопросам.', 'A short conference abstract built from your answers.'],
     'Ko‘chirilgan gaplarni toping va himoyaga tayyorlaning.': ['Найдите списанное и подготовьтесь к защите.', 'Find copied sentences and prepare for your defence.'],
     'Qolipni ko‘rish': ['Посмотреть шаблон', 'View the template'],
     'Ilmiy ish bo‘limi': ['Научная работа', 'Research tools'],
@@ -92,6 +95,8 @@
   var BOLIM = [
     ['#/maqola', '✍️', 'Maqola ustaxonasi', 'Bo‘limma-bo‘lim yozing, tekshiring va Word fayl oling.'],
     ['#/formatlash', '🧩', 'Tayyor ishni qolipga solish', 'Word yoki PDF yuklang: maqola, loyiha, mustaqil yoki kurs ishi ko‘rinishida oling.'],
+    ['#/yozamiz/esse', '✒️', 'Esse yozish', 'Fikringizni dalil va misol bilan bosqichma-bosqich yozing.'],
+    ['#/yozamiz/tezis', '🧾', 'Tezis yozish', 'Anjuman uchun qisqa tezis: savollarga javob berib yig‘ing.'],
     ['#/tekshiruv', '🔍', 'Originallik va himoya savollari', 'Ko‘chirilgan gaplarni toping va himoyaga tayyorlaning.'],
     ['#/tuzatish', '✅', 'Xatolarni tuzatish va yangi alifbo', 'Imlo, tinish va bosh harflarni bir bosishda tuzating, Ö Ğ Ş Ç ga o‘giring.'],
     ['#/mavzular', '💡', 'Tayyor mavzular va qoliplar', '15 fan bo‘yicha mavzu g‘oyalari va 4 xil maqola qolipi.'],
@@ -105,7 +110,7 @@
   ];
   function bolimSahifa() {
     I().sahifa(I().yolak([[T('Bosh sahifa'), '#/'], [T('Ilmiy ish bo‘limi')]]) + bosh(T('Ilmiy ish bo‘limi'), T('Mavzu tanlashdan taqdimotgacha: hammasi bir joyda.')) +
-      [['Yozish va rasmiylashtirish', BOLIM.slice(0, 9)], ['Tadqiqot vositalari', BOLIM.slice(9)]].map(function (g) { return '<h2 class="bolim-yorliq">' + T(g[0]) + '</h2><div class="il-kartalar">' + g[1].map(function (b) { var k = '<a class="il-karta" href="' + b[0] + '"><span aria-hidden="true">' + b[1] + '</span><strong>' + T(b[2]) + '</strong><small>' + T(b[3]) + '</small></a>';
+      [['Yozish va rasmiylashtirish', BOLIM.slice(0, 11)], ['Tadqiqot vositalari', BOLIM.slice(11)]].map(function (g) { return '<h2 class="bolim-yorliq">' + T(g[0]) + '</h2><div class="il-kartalar">' + g[1].map(function (b) { var k = '<a class="il-karta" href="' + b[0] + '"><span aria-hidden="true">' + b[1] + '</span><strong>' + T(b[2]) + '</strong><small>' + T(b[3]) + '</small></a>';
         return b[0] === '#/maqola' && window.YOZAMIZ ? '<div class="il-maqola">' + k + YOZAMIZ.tugma() + '</div>' : k; }).join('') + '</div>'; }).join(''), T('Ilmiy ish bo‘limi'));
   }
 

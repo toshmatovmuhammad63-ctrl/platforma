@@ -4,6 +4,16 @@
 (function () {
   'use strict';
   TIL.qosh({
+    'Esse': ['Эссе', 'Essay'], 'Tezis': ['Тезис', 'Conference abstract'],
+    'Qaysi savol yoki muammo haqida yozasiz?': ['О каком вопросе или проблеме вы пишете?', 'What question or problem are you writing about?'],
+    'Sizning fikringiz qanday?': ['Каково ваше мнение?', 'What is your view?'],
+    'Fikringizni qaysi dalil tasdiqlaydi?': ['Какой довод подтверждает ваше мнение?', 'What argument supports your view?'],
+    'Hayotdan yoki kitobdan bitta misol keltiring.': ['Приведите пример из жизни или книги.', 'Give one example from life or a book.'],
+    'Boshqacha o‘ylaydiganlar nima deydi?': ['Что говорят те, кто думает иначе?', 'What do those who disagree say?'],
+    'Siz ularga nima deb javob berasiz?': ['Что вы им ответите?', 'How do you answer them?'],
+    'So‘zlar soni: {0}.': ['Слов: {0}.', 'Words: {0}.'],
+    'Esse odatda 250–500 so‘z bo‘ladi. O‘qituvchi talabini tekshiring.': ['Эссе обычно 250–500 слов. Проверьте требования преподавателя.', 'An essay is usually 250–500 words. Check your teacher’s requirements.'],
+    'Tezis odatda 1–3 bet bo‘ladi. Anjuman talabini tekshiring.': ['Тезис обычно 1–3 страницы. Проверьте требования конференции.', 'An abstract is usually 1–3 pages. Check the conference rules.'],
     'Mavzudan ishgacha': ['От темы до готовой работы', 'From topic to finished work'],
     'Yoki tayyor mavzulardan tanlang:': ['Или выберите готовую тему:', 'Or pick a ready topic:'],
     'Fan ustiga bosing.': ['Нажмите на предмет.', 'Tap a subject.'],
@@ -161,15 +171,23 @@
     xulosa: [['Eng muhim 2–3 xulosangiz?', ['Xulosa qilib aytganda,']], ['Qanday tavsiya berasiz?', ['Tavsiya sifatida']]],
     erkin: [['Mavzudagi asosiy tushuncha nima? O‘z so‘zingiz bilan tushuntiring.', ['Bu bo‘limda']], ['Aniq bitta misol keltiring.', ['Misol uchun,']]]
   };
+  SAVOL.esse_kirish = [['Qaysi savol yoki muammo haqida yozasiz?', ['Bugun ko‘pchilik', 'Meni quyidagi savol o‘ylantiradi:']], ['Sizning fikringiz qanday?', ['Fikrimcha,', 'Men shunday hisoblaymanki,']]];
+  SAVOL.dalil = [['Fikringizni qaysi dalil tasdiqlaydi?', ['Birinchidan,', 'Ikkinchidan,', 'Buni quyidagicha isbotlash mumkin:']], ['Hayotdan yoki kitobdan bitta misol keltiring.', ['Masalan,', 'O‘z tajribamdan bilaman:']]];
+  SAVOL.qarshi = [['Boshqacha o‘ylaydiganlar nima deydi?', ['Ba’zilar', 'Qarshi fikr ham bor:']], ['Siz ularga nima deb javob berasiz?', ['Biroq', 'Shunga qaramay,']]];
   /* andoza rejalar: [sarlavha, savol to‘plami, daraja] */
   var REJA = {
     mustaqil: [['KIRISH', 'kirish', 1], ['Asosiy tushunchalar', 'tushuncha', 1], ['Amaliyotda qo‘llanilishi', 'qollanish', 1], ['Muammolar va yechimlar', 'muammo', 1], ['XULOSA', 'xulosa', 1]],
     kurs: [['KIRISH', 'kirish', 1], ['I BOB. MAVZUNING NAZARIY ASOSLARI', '', 1], ['1.1. Asosiy tushunchalar', 'tushuncha', 2], ['1.2. Mavzuning o‘rganilganlik holati', 'organilgan', 2], ['II BOB. AMALIY TAHLIL', '', 1], ['2.1. Hozirgi holat va qo‘llanilishi', 'qollanish', 2], ['2.2. Muammolar va takliflar', 'muammo', 2], ['XULOSA', 'xulosa', 1]],
     maqola: [['ANNOTATSIYA', 'annot', 1], ['Kalit so‘zlar', 'kalit', 0], ['KIRISH', 'kirish', 1], ['TADQIQOT USULLARI', 'usul', 1], ['NATIJALAR VA MUHOKAMA', 'natija', 1], ['XULOSA', 'xulosa', 1]],
     loyiha: [['KIRISH', 'kirish', 1], ['Loyihaning mazmuni va bosqichlari', 'loyiha', 1], ['NATIJALAR', 'natija', 1], ['XULOSA', 'xulosa', 1]],
+    esse: [['Kirish: savol va o‘z fikringiz', 'esse_kirish', 1], ['Birinchi dalil va misol', 'dalil', 1], ['Ikkinchi dalil va misol', 'dalil', 1], ['Qarshi fikr va javobingiz', 'qarshi', 1], ['Xulosa', 'xulosa', 1]],
+    tezis: [['Dolzarbligi va maqsad', 'kirish', 1], ['Usullar', 'usul', 1], ['Natijalar', 'natija', 1], ['Xulosa', 'xulosa', 1]],
     taqdimot: [['Mavzu nega muhim', 'kirish', 1], ['Asosiy tushunchalar', 'tushuncha', 1], ['Amaliyotda qo‘llanilishi', 'qollanish', 1], ['Nima qildim', 'usul', 1], ['Natijalar', 'natija', 1], ['Muammo va yechim', 'muammo', 1], ['Xulosa', 'xulosa', 1]]
   };
-  var TUR_NOM = { mustaqil: 'Mustaqil ish', kurs: 'Kurs ishi', maqola: 'Ilmiy maqola', loyiha: 'Loyiha ishi', taqdimot: 'Taqdimot' };
+  var TUR_NOM = { mustaqil: 'Mustaqil ish', kurs: 'Kurs ishi', maqola: 'Ilmiy maqola', loyiha: 'Loyiha ishi', esse: 'Esse', tezis: 'Tezis', taqdimot: 'Taqdimot' };
+  /* esse va tezisda bo‘lim sarlavhalari faylga yozilmaydi: matn yaxlit chiqadi */
+  function yaxlit(s) { return s.tur === 'esse' || s.tur === 'tezis'; }
+  var HAJM = { esse: 'Esse odatda 250–500 so‘z bo‘ladi. O‘qituvchi talabini tekshiring.', tezis: 'Tezis odatda 1–3 bet bo‘ladi. Anjuman talabini tekshiring.' };
   var TITUL = [['ism', 'Talabaning F.I.Sh.'], ['otm', 'O‘quv yurti'], ['fakultet', 'Fakultet yoki kafedra'], ['fan', 'Fan'], ['guruh', 'Kurs va guruh'], ['rahbar', 'Ilmiy rahbar yoki o‘qituvchi'], ['shahar', 'Shahar'], ['yil', 'Yil']];
 
   function I() { return window.PLATFORMA_ICH; }
@@ -250,7 +268,7 @@
     { k: 'xulosa', savol: 'Qanday xulosaga keldingiz?', joy: 'Nimani aniqladingiz? Raqam bo‘lsa yozing (ixtiyoriy)', v: [['Foydali, ko‘proq qo‘llash kerak', 'Mavzuni amalda kengroq qo‘llash maqsadga muvofiq.'], ['Yana tekshirish kerak', 'Natijalarni kengroq doirada yana tekshirish zarur.'], ['Muammolarni hal qilish kerak', 'Aniqlangan muammolarni bartaraf etish choralarini ko‘rish lozim.'], ['Qo‘llanma tayyorlash kerak', 'Mavzu bo‘yicha sodda qo‘llanma tayyorlash tavsiya etiladi.']] }
   ];
   /* bo‘sh bo‘limga faylda yoziladigan yo‘l-yo‘riq */
-  var MASLAHAT = { annot: 'ish haqida 2–3 gap', kirish: 'mavzu nega muhim, ishning maqsadi', tushuncha: 'asosiy tushunchani o‘z so‘zingiz bilan tushuntiring', organilgan: 'kim yozgan va asosiy fikri nima', qollanish: 'qayerda ishlatiladi, bitta aniq misol', muammo: 'qanday qiyinchilik bor va yechimingiz', usul: 'nima qildingiz, kim bilan, qancha vaqt', natija: 'nimani aniqladingiz', loyiha: 'nima yaratdingiz va qanday bosqichlarda', xulosa: '2–3 ta asosiy xulosa va tavsiya', erkin: 'o‘z so‘zingiz bilan yozing' };
+  var MASLAHAT = { esse_kirish: 'savol va o‘z fikringiz', dalil: 'dalil va bitta misol', qarshi: 'qarshi fikr va javobingiz', annot: 'ish haqida 2–3 gap', kirish: 'mavzu nega muhim, ishning maqsadi', tushuncha: 'asosiy tushunchani o‘z so‘zingiz bilan tushuntiring', organilgan: 'kim yozgan va asosiy fikri nima', qollanish: 'qayerda ishlatiladi, bitta aniq misol', muammo: 'qanday qiyinchilik bor va yechimingiz', usul: 'nima qildingiz, kim bilan, qancha vaqt', natija: 'nimani aniqladingiz', loyiha: 'nima yaratdingiz va qanday bosqichlarda', xulosa: '2–3 ta asosiy xulosa va tavsiya', erkin: 'o‘z so‘zingiz bilan yozing' };
   function tezBoshi(s) { if (!s.tez || typeof s.tez !== 'object') s.tez = {}; TEZ.forEach(function (q) { var x = s.tez[q.k]; if (!x || !Array.isArray(x.t)) s.tez[q.k] = { t: [], m: '' }; }); return s.tez; }
   function tezMatn(s, q) {
     var z = tezBoshi(s), x = z[q], d = TEZ.filter(function (y) { return y.k === q; })[0];
@@ -416,11 +434,11 @@
     function r(t, o) { return '<w:r>' + (o && o.b ? '<w:rPr><w:b/><w:bCs/></w:rPr>' : '') + '<w:t xml:space="preserve">' + X(t) + '</w:t></w:r>'; }
     function p(t, o) { o = o || {}; return '<w:p><w:pPr>' + (o.st ? '<w:pStyle w:val="' + o.st + '"/>' : '') + (o.c ? '<w:ind w:firstLine="0"/><w:jc w:val="center"/>' : o.st ? '' : '<w:jc w:val="both"/>') + '</w:pPr>' + r(t, o) + '</w:p>'; }
     var h = '', mb = manbaBilan(s), joyi = iqtibosJoyi(s);
-    if (s.tur === 'maqola') h += p(s.mavzu.toLocaleUpperCase('en-US'), { c: 1, b: 1 });
+    if (s.tur === 'maqola' || yaxlit(s)) h += p(s.mavzu.toLocaleUpperCase('en-US'), { c: 1, b: 1 });
     s.reja.forEach(function (b, bi) {
       var l = bandlar(s, bi, mb, joyi);
       if (b.q === 'kalit') { h += '<w:p><w:pPr><w:jc w:val="both"/></w:pPr>' + r('Kalit so‘zlar: ', { b: 1 }) + r(l.length ? l.join(', ').replace(/[.,;]+$/, '') + '.' : '[TO‘LDIRING: 3–5 kalit so‘z]') + '</w:p>'; return; }
-      h += p(b.s, { st: b.d === 2 ? 'Heading2' : 'Heading1' });
+      if (!yaxlit(s)) h += p(b.s, { st: b.d === 2 ? 'Heading2' : 'Heading1' });
       if (!b.q) { h += l.map(function (x) { return p(x); }).join(''); return; }
       h += l.map(function (x) { return p(x); }).join('');
       /* faqat iqtibosdan iborat bo‘lim: o‘z so‘zi bilan izoh so‘raladi */
@@ -428,6 +446,7 @@
       if (!l.length || faqatIq) h += p('[TO‘LDIRING: ' + (faqatIq ? 'iqtibosni o‘z so‘zingiz bilan izohlang' : MASLAHAT[b.q] || MASLAHAT.erkin) + ']');
     });
     var m = mb.manbalar;
+    if (s.tur === 'esse' && !m.length) return h;
     h += p('FOYDALANILGAN ADABIYOTLAR', { st: 'Heading1' }) + (m.length ? m.map(function (x, i) { return p((i + 1) + '. ' + x); }).join('') : p('[TO‘LDIRING: o‘qigan manbalaringiz]'));
     return h;
   }
@@ -476,8 +495,8 @@
     });
   }
 
-  function boshSahifa() {
-    var X = I(), s = oqi(), tur = s ? s.tur : 'mustaqil';
+  function boshSahifa(tanlanganTur) {
+    var X = I(), s = oqi(), tur = tanlanganTur || (s ? s.tur : 'mustaqil');
     X.sahifa(yol() + '<header class="mavzu-bosh"><h1>' + T('Mavzudan ishgacha') + '</h1><p>' + T('Mavzu yozing, rejani oling, savollarga javob bering: ish tayyor bo‘ladi.') + '</p></header>' +
       (s ? '<p><a class="tugma katta yz-keng" href="#/yozamiz/tez">▶ ' + X.esc(T('Davom etish: «{0}»', s.mavzu)) + '</a></p>' : '') +
       qadam(1) + '<form id="yzForma" class="il-forma"><label class="mq-kichik yz-katta"><span>' + T('Mavzuingiz') + '</span><input type="text" id="yzMavzu" autocomplete="off" maxlength="150" placeholder="' + X.esc(T('Masalan: Informatika darslarida o‘yinli topshiriqlar')) + '"></label>' + mavzuTanlash() +
@@ -509,9 +528,9 @@
       '<ol class="yz-reja">' + s.reja.map(function (b, i) {
         var qat = b.q === 'kalit' || b.q === 'annot' || b.q === 'kirish' || b.q === 'xulosa' || !b.q;
         return '<li class="' + (b.d === 2 ? 'ich' : '') + '"><input type="text" data-i="' + i + '" value="' + X.esc(b.s) + '" aria-label="' + T('Bo‘lim nomi') + '">' + (qat ? '' : '<button type="button" data-ochir="' + i + '" aria-label="' + T('O‘chirish') + '">✕</button>') + '</li>';
-      }).join('') + (s.tur === 'taqdimot' ? '' : '<li class="yz-adab"><span>FOYDALANILGAN ADABIYOTLAR</span></li>') + '</ol>' +
+      }).join('') + (s.tur === 'taqdimot' || s.tur === 'esse' ? '' : '<li class="yz-adab"><span>FOYDALANILGAN ADABIYOTLAR</span></li>') + '</ol>' +
       '<p><button type="button" class="tugma ikkinchi" id="yzQosh">+ ' + T('Bo‘lim qo‘shish') + '</button></p>' +
-      '<nav class="mq-tugmalar"><a class="tugma ikkinchi" href="#/yozamiz">← ' + T('Orqaga') + '</a><a class="tugma mq-keyingi" href="#/yozamiz/tez">' + T('Reja yaxshi, davom etish') + ' →</a></nav>', T('Reja'));
+      '<nav class="mq-tugmalar"><a class="tugma ikkinchi" href="#/yozamiz">← ' + T('Orqaga') + '</a><a class="tugma mq-keyingi" href="#/yozamiz/' + (s.tur === 'esse' ? 'b/1' : 'tez') + '">' + T('Reja yaxshi, davom etish') + ' →</a></nav>', T('Reja'));
     Array.prototype.forEach.call(document.querySelectorAll('.yz-reja input'), function (el) {
       el.addEventListener('input', function () { s.reja[+el.getAttribute('data-i')].s = el.value; yoz(s); });
     });
@@ -597,6 +616,7 @@
     X.sahifa(yol(T('Tayyorlash')) + qadamBosh(s, 0, T('Tayyorlash'), '') +
       (chala.length ? '<div class="fl-turxabar yz-chalalar" id="yzChalalar"><p><b>' + T('⚠ {0} ta gap chala qolgan', chala.length) + '</b></p><ul>' + chala.slice(0, 12).map(function (c) { return '<li><a href="#/yozamiz/b/' + c.n + '"><small>' + X.esc(c.bolim) + '</small> ' + belgila(c.gap) + '</a></li>'; }).join('') + '</ul><p>' + T('Ustiga bosib davomini yozing. Yozmasangiz, faylda [TO‘LDIRING] deb qoladi.') + '</p></div>' : '') +
       (boshlar.length ? '<div class="fl-turxabar"><p>' + (hech ? T('Hali hech bir savolga javob yozmadingiz.') : T('{0} ta bo‘lim bo‘sh: faylda o‘rni qoladi.', boshlar.length)) + '</p><p class="yz-bosh">' + boshlar.map(function (i) { return '<a href="#/yozamiz/b/' + (l.indexOf(i) + 1) + '">' + X.esc(s.reja[i].s) + ' →</a>'; }).join('') + '</p></div>' : '') +
+      (HAJM[s.tur] ? '<p class="mq-izoh">' + T('So‘zlar soni: {0}.', s.reja.reduce(function (n, b, i) { return n + (b.q ? sozSon(b) : 0); }, 0)) + ' ' + T(HAJM[s.tur]) + '</p>' : '') +
       '<details class="mq-sozlama" open><summary>📝 ' + T('Titul varag‘i uchun') + '</summary><div class="il-forma">' + TITUL.map(function (f) { return '<label class="mq-kichik"><span>' + T(f[1]) + '</span><input type="text" data-fm="' + f[0] + '" value="' + X.esc(s.m[f[0]] || '') + '" autocomplete="off"></label>'; }).join('') + '</div></details>' +
       '<div class="fl-qoshimcha"><label class="mq-belgila"><input type="checkbox" id="yzXato" checked> ✓ ' + T('Aniq xatolarni ham tuzatish') + '</label><label class="mq-belgila"><input type="checkbox" id="yzAlifbo"> Ş ' + T('Yangi alifboga o‘girish (Ö, Ğ, Ş, Ç)') + '</label></div>' + dizaynTanlash(s) +
       '<button type="button" class="tugma katta yz-keng" id="yzTayyor">✨ ' + T('Tayyorlash') + '</button><div id="yzNatija" aria-live="polite"></div>' +
@@ -781,6 +801,8 @@
   function tahrirTugma() { return '<p class="yz-tahrir"><a class="tugma katta ikkinchi yz-keng" href="#/yozamiz/matn">' + T('✏️ Matn qo‘shish yoki o‘zgartirish') + '</a></p>'; }
 
   function tezSahifa(s) {
+    /* esseda tugma bilan tayyor gap yo‘q: o‘quvchi fikrini o‘zi yozadi */
+    if (s.tur === 'esse') { try { history.replaceState(history.state, '', '#/yozamiz/b/1'); } catch (e) {} return bolimSahifa(s, 1); }
     var X = I(), z = tezBoshi(s);
     X.sahifa(yol(T('3 ta savol')) + qadam(3) + qadamBosh(s, 0, T('3 ta savol'), T('Tugmani bosing. Yozish shart emas, istalgan savolni o‘tkazib yuborsa bo‘ladi.')) +
       TEZ.map(function (q, i) {
@@ -835,6 +857,7 @@
     tugma: tugma, matn: matnOl, almashtir: gapAlmashtir, manbaQosh: manbaQosh,
     sahifa: function (q) {
       var bet = q[1], s = bet ? oqi() : null;
+      if (bet === 'esse' || bet === 'tezis') return boshSahifa(bet);
       if (!bet || !s) return boshSahifa();
       if (bet === 'tez') tezSahifa(s); else if (bet === 'matn') matnSahifa(s); else if (bet === 'reja') rejaSahifa(s); else if (bet === 'b') bolimSahifa(s, +q[2]); else if (bet === 'manba') manbaSahifa(s); else if (bet === 'tayyor') tayyorSahifa(s); else boshSahifa();
     },

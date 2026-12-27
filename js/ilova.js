@@ -320,6 +320,7 @@
     ['oyinlar', 'O‘yinlar', 'O‘yin bilan o‘rganish', '<path d="M7 7h10a5 5 0 0 1 5 5v1.5a3.8 3.8 0 0 1-6.8 2.3L14 14.5h-4l-1.2 1.3A3.8 3.8 0 0 1 2 13.5V12a5 5 0 0 1 5-5zM7 9.5v4M5 11.5h4M15.5 11h.01M18 13h.01"/>'],
     ['ilmiy', 'Ilmiy ish va hujjatlar', 'Maqola, kurs ishi, tayyor faylni qolipga solish', '<path d="M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v3M14 3v5h5M8 12h5M8 16h3M18 13.5a1.8 1.8 0 0 1 2.5 2.5L16 20.5l-3 .8.8-3z"/>'],
     ['qanday', 'Qanday qilaman?', 'Kompyuterda ishlar, qadam-baqadam', '<circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4M12 17.5h.01"/>'],
+    ['asboblar', 'Bepul vositalar', 'PDF, QR kod, test tuzish, rezyume', '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.2L3.5 17.4a1.9 1.9 0 0 0 2.7 2.7l5.7-5.7a4 4 0 0 0 5.2-5.3l-2.6 2.6-2.5-.6-.6-2.5z"/>'],
     ['profil', 'Shaxsiy kabinet', 'Natijalar, sertifikat, loyihalar', '<circle cx="12" cy="8" r="4"/><path d="M4.5 21c1-4 4.2-6 7.5-6s6.5 2 7.5 6"/>']
   ];
   function menyu() {
@@ -1491,7 +1492,8 @@
     var h0 = location.hash, q = (location.hash || '#/').replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
     if (q[0] === 'gkirish' && q[1] && window.GKIRISH) return GKIRISH.bilet(q[1]);
     if (oyinTinglovchi && q[0] !== 'a') { window.removeEventListener('message', oyinTinglovchi); oyinTinglovchi = null; }
-    if (S === BOSH && q[0] !== 'oqituvchi') {
+    /* bepul vositalar kirishsiz ham ochiladi: o‘quvchi test havolasini bosganda darhol savollar chiqsin */
+    if (S === BOSH && q[0] !== 'oqituvchi' && q[0] !== 'asboblar') {
       if (!q.length || q[0] === 'haqida') return landingSahifa();
       if (q[0] === 'ariza') return landingSahifa('ariza');
       if (q[0] === 'kirish') { keyinYol = '#/'; return kirishSahifa(); }
@@ -1525,7 +1527,19 @@
     else if (q[0] === 'materiallar' && window.MATERIALLAR) MATERIALLAR.sahifa();
     else if (q[0] === 'tekshiruv' && window.ORIGINALLIK) ORIGINALLIK.sahifa(q[1]);
     else if (q[0] === 'yozamiz' && window.YOZAMIZ) YOZAMIZ.sahifa(q);
+    else if (q[0] === 'asboblar') asbobSahifa(q, h0);
     else topilmadi();
+  }
+  /* «Bepul vositalar» alohida fayl: faqat ochilganda yuklanadi, bosh sahifani sekinlatmaydi */
+  function asbobSahifa(q, h0) {
+    if (window.ASBOBLAR) return ASBOBLAR.sahifa(q);
+    ilova.innerHTML = '<div class="nz-yuklash"><span></span>' + T('Yuklanmoqda…') + '</div>';
+    var v = (document.querySelector('script[src*="js/ilova.js"]') || { src: '' }).src.split('?')[1], qosh = v ? '?' + v : '';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/asboblar.css' + qosh; document.head.appendChild(l);
+    var s = document.createElement('script'); s.src = 'js/asboblar.js' + qosh;
+    s.onload = function () { if (location.hash === h0 && window.ASBOBLAR) ASBOBLAR.sahifa(q); };
+    s.onerror = function () { s.remove(); l.remove(); if (location.hash === h0) ilova.innerHTML = '<div class="tez-blok"><strong>' + T('Sahifa to‘liq yuklanmadi. Internetni tekshirib, qayta yuklang.') + '</strong><button type="button" class="tugma" onclick="location.reload()">' + T('Qayta yuklash') + '</button></div>'; };
+    document.head.appendChild(s);
   }
   /* ---------- Tepa panel: til tanlash va bildirishnomalar ---------- */
   var OQILGAN = 'platforma-xabar-oqilgan';
