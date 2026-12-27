@@ -1523,6 +1523,7 @@
     else if (q[0] === 'formatlash' && window.FORMATLASH) FORMATLASH.sahifa();
     else if (q[0] === 'tuzatish' && window.IMLO) IMLO.sahifa();
     else if (q[0] === 'materiallar' && window.MATERIALLAR) MATERIALLAR.sahifa();
+    else if (q[0] === 'tekshiruv' && window.ORIGINALLIK) ORIGINALLIK.sahifa(q[1]);
     else if (q[0] === 'yozamiz' && window.YOZAMIZ) YOZAMIZ.sahifa(q);
     else topilmadi();
   }

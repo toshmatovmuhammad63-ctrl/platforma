@@ -600,6 +600,7 @@
       '<details class="mq-sozlama" open><summary>📝 ' + T('Titul varag‘i uchun') + '</summary><div class="il-forma">' + TITUL.map(function (f) { return '<label class="mq-kichik"><span>' + T(f[1]) + '</span><input type="text" data-fm="' + f[0] + '" value="' + X.esc(s.m[f[0]] || '') + '" autocomplete="off"></label>'; }).join('') + '</div></details>' +
       '<div class="fl-qoshimcha"><label class="mq-belgila"><input type="checkbox" id="yzXato" checked> ✓ ' + T('Aniq xatolarni ham tuzatish') + '</label><label class="mq-belgila"><input type="checkbox" id="yzAlifbo"> Ş ' + T('Yangi alifboga o‘girish (Ö, Ğ, Ş, Ç)') + '</label></div>' + dizaynTanlash(s) +
       '<button type="button" class="tugma katta yz-keng" id="yzTayyor">✨ ' + T('Tayyorlash') + '</button><div id="yzNatija" aria-live="polite"></div>' +
+      (window.ORIGINALLIK ? ORIGINALLIK.tugma() : '') +
       '<nav class="mq-tugmalar"><a class="tugma ikkinchi" href="#/yozamiz/manba">← ' + T('Orqaga') + '</a></nav>', T('Tayyorlash'));
     Array.prototype.forEach.call(document.querySelectorAll('[data-fm]'), function (i) { i.addEventListener('input', function () { s.m[i.getAttribute('data-fm')] = i.value; yoz(s); }); });
     dizaynUla(s);
@@ -811,8 +812,27 @@
     });
   }
 
+  /* «Tekshirish va himoya» sahifasi uchun */
+  function bolimMatnlari(s) {
+    var mb = manbaBilan(s), joyi = iqtibosJoyi(s);
+    return s.reja.map(function (b, i) { return b.q === 'kalit' ? '' : bandlar(s, i, mb, joyi).join('\n'); });
+  }
+  function matnOl() { var s = oqi(); return s ? { mavzu: s.mavzu, matn: bolimMatnlari(s).filter(Boolean).join('\n\n') } : null; }
+  function gapAlmashtir(eski, yangi) {
+    var s = oqi(); if (!s) return false;
+    var l = bolimMatnlari(s);
+    for (var i = 0; i < l.length; i++) if (l[i].indexOf(eski) >= 0) { s.reja[i].matn = l[i].replace(eski, function () { return yangi; }); return yoz(s); }
+    return false;
+  }
+  function manbaQosh(q) {
+    var s = oqi(); if (!s) return 0;
+    var l = manbaBilan(s).manbalar, url = (q.match(/https?:\/\/\S+/) || [q])[0];
+    for (var i = 0; i < l.length; i++) if (l[i].indexOf(url) >= 0) return i + 1;
+    s.manba = s.manba.replace(/\s+$/, '') + (s.manba.trim() ? '\n' : '') + q; yoz(s);
+    return manbaBilan(s).manbalar.indexOf(q) + 1;
+  }
   window.YOZAMIZ = {
-    tugma: tugma,
+    tugma: tugma, matn: matnOl, almashtir: gapAlmashtir, manbaQosh: manbaQosh,
     sahifa: function (q) {
       var bet = q[1], s = bet ? oqi() : null;
       if (!bet || !s) return boshSahifa();

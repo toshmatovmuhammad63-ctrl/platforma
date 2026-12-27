@@ -10,7 +10,7 @@
     'Har bo‘limga tayyor gap qolipi beradi. Bo‘sh joylarni siz to‘ldirasiz.': ['Даёт готовые фразы для каждого раздела. Пропуски заполняете вы.', 'Gives ready sentence templates for each section. You fill in the blanks.'],
     'Bo‘sh va juda qisqa joylarni ko‘rsatadi.': ['Показывает пустые и слишком короткие места.', 'Points out empty and very short parts.'],
     'Oxirida maqolangizni Word fayl qilib beradi.': ['В конце собирает статью в Word-файл.', 'At the end, turns your article into a Word file.'],
-    'Maqolani sizning o‘rningizga yozmaydi: fikr va natija sizniki. Plagiatni ham tekshirmaydi.': ['Статью за вас не пишет: мысли и результаты ваши. Плагиат тоже не проверяет.', 'It does not write the article for you: the ideas and results are yours. It does not check plagiarism either.'],
+    'Maqolani sizning o‘rningizga yozmaydi: fikr va natija sizniki. Rasmiy antiplagiat emas, faqat dastlabki tekshiruv bor.': ['Статью за вас не пишет: мысли и результаты ваши. Это не официальный антиплагиат, только предварительная проверка.', 'It does not write the article for you: the ideas and results are yours. Not an official plagiarism check, only a preliminary one.'],
     'Qiynalsangiz: tayyor qoliplar': ['Если трудно: готовые фразы', 'Stuck? Sentence templates'],
     'Shu yerga o‘zingiz yozing…': ['Пишите здесь своими словами…', 'Write here in your own words…'],
     'Har qadamda katta maydonga maqolangizni o‘zingiz yozasiz.': ['На каждом шаге вы сами пишете статью в большом поле.', 'At each step you write your article yourself in the big box.'],
@@ -66,7 +66,7 @@
     'Tayyor qoliplardagi bo‘sh joylarni o‘zingiz to‘ldirasiz, sayt Word fayl qilib beradi. Istalgan fan uchun.': ['Вы заполняете пропуски в готовых фразах, сайт собирает Word-файл. По любому предмету.', 'You fill in the blanks of ready sentences and the site builds a Word file. Any subject.'],
     'Ustaxonani ochish': ['Открыть мастерскую', 'Open the workshop'],
     'Maqola ustaxonasida yozish': ['Писать в мастерской статей', 'Write in the article workshop'],
-    'Sayt maqolani o‘zi yozmaydi. Plagiat va ilmiy sifatni ham tekshirmaydi: faqat bo‘sh yoki juda qisqa bo‘limlar va havolalarni ko‘rsatadi.': ['Сайт не пишет статью за вас. Плагиат и научное качество он тоже не проверяет: только показывает пустые или слишком короткие разделы и ссылки.', 'The site does not write the article for you. It does not check plagiarism or scientific quality either: it only points out empty or very short sections and citations.'],
+    'Sayt maqolani o‘zi yozmaydi va ilmiy sifatini baholamaydi. Bu yerda bo‘sh yoki juda qisqa bo‘limlar va havolalar ko‘rsatiladi.': ['Сайт не пишет статью и не оценивает научное качество. Здесь показаны пустые или слишком короткие разделы и ссылки.', 'The site does not write the article or judge its quality. Here you see empty or very short sections and citations.'],
     '{0}-qadam, {1} tadan: {2}': ['Шаг {0} из {1}: {2}', 'Step {0} of {1}: {2}'],
     'Mavzu va muallif': ['Тема и автор', 'Topic and author'],
     'Annotatsiya': ['Аннотация', 'Abstract'],
@@ -767,7 +767,7 @@
     });
   }
   function nimaQiladi() {
-    return '<section class="mq-nima"><h2>' + T('Bu sahifa nima qiladi?') + '</h2><ol><li>' + T('Har qadamda katta maydonga maqolangizni o‘zingiz yozasiz.') + '</li><li>' + T('Qiynalsangiz, maydon ostidagi tayyor qoliplardagi bo‘sh joyni to‘ldirasiz.') + '</li><li>' + T('Oxirida Word fayl olasiz.') + '</li></ol><p>' + T('Maqolani sizning o‘rningizga yozmaydi: fikr va natija sizniki. Plagiatni ham tekshirmaydi.') + '</p></section>';
+    return '<section class="mq-nima"><h2>' + T('Bu sahifa nima qiladi?') + '</h2><ol><li>' + T('Har qadamda katta maydonga maqolangizni o‘zingiz yozasiz.') + '</li><li>' + T('Qiynalsangiz, maydon ostidagi tayyor qoliplardagi bo‘sh joyni to‘ldirasiz.') + '</li><li>' + T('Oxirida Word fayl olasiz.') + '</li></ol><p>' + T('Maqolani sizning o‘rningizga yozmaydi: fikr va natija sizniki. Rasmiy antiplagiat emas, faqat dastlabki tekshiruv bor.') + '</p></section>';
   }
 
   /* ---------- Sahifalar ---------- */
@@ -899,7 +899,7 @@
     var h = X.yolak([[T('Bosh sahifa'), '#/'], [T('Maqola ustaxonasi')]]) + '<div class="mq mq-ikki">' + yonPanel(n, hl) + '<div class="mq-asos"><header class="mq-bosh"><p class="mq-qayer">' + T('{0}-qadam, {1} tadan: {2}', n, JAMI, T(NOM[n - 1])) + '</p><h1>' + T(NOM[n - 1]) + '</h1>' +
       '<nav class="mq-qadamlar">' + NOM.map(function (x, i) { return '<a href="#/maqola/' + (i + 1) + '"' + (i + 1 === n ? ' aria-current="step"' : '') + ' class="' + hl[i] + '" aria-label="' + (i + 1) + '. ' + T(x) + '"></a>'; }).join('') + '</nav><p class="mq-tayyor-son">' + T('Tayyor: {0} / {1}', tayyorSon, JAMI) + '</p></header>';
     if (n === 1) {
-      h += ichOgoh(T('Yozishni boshlashdan oldin Chrome’da oching: shunda Word fayl yuklanadi.')) + (ochildi ? '<p class="mq-ochildi" role="status">' + T('Qoralama fayldan ochildi ✓') + '</p>' : '') + (window.YOZAMIZ ? YOZAMIZ.tugma() : '') + nimaQiladi() + '<p class="mq-yordamlar"><a href="#/mavzular">💡 ' + T('Tayyor mavzular') + '</a><a href="#/namuna">👀 ' + T('Namuna maqola') + '</a><a href="#/loyihalar">🗂 ' + T('Loyihalarim') + '</a></p>' + maydon(m, 'mavzu', 'Maqola mavzusi (sarlavha)', 'qator', 'Masalan: uyqu vaqtining talabalar diqqatiga ta’siri') + qoliplar(m, 'mavzu') + maydon(m, 'muallif', 'Ism va familiya', 'qator') +
+      h += ichOgoh(T('Yozishni boshlashdan oldin Chrome’da oching: shunda Word fayl yuklanadi.')) + (ochildi ? '<p class="mq-ochildi" role="status">' + T('Qoralama fayldan ochildi ✓') + '</p>' : '') + (window.YOZAMIZ ? YOZAMIZ.tugma() : '') + nimaQiladi() + (window.ORIGINALLIK ? ORIGINALLIK.tugma() : '') + '<p class="mq-yordamlar"><a href="#/mavzular">💡 ' + T('Tayyor mavzular') + '</a><a href="#/namuna">👀 ' + T('Namuna maqola') + '</a><a href="#/loyihalar">🗂 ' + T('Loyihalarim') + '</a></p>' + maydon(m, 'mavzu', 'Maqola mavzusi (sarlavha)', 'qator', 'Masalan: uyqu vaqtining talabalar diqqatiga ta’siri') + qoliplar(m, 'mavzu') + maydon(m, 'muallif', 'Ism va familiya', 'qator') +
         maydon(m, 'joy', 'O‘qish yoki ish joyi', 'qator', 'Masalan: Toshkent davlat pedagogika universiteti, 2-kurs') + maydon(m, 'rahbar', 'Ilmiy rahbar (bo‘lmasa, bo‘sh qoldiring)', 'qator') +
         '<div class="mq-maydon"><label for="mq-til">' + T('Maqola qaysi tilda yozilyapti?') + '</label><select id="mq-til" data-k="til">' + [['uz', 'O‘zbekcha'], ['ru', 'Русский'], ['en', 'English']].map(function (t) { return '<option value="' + t[0] + '"' + (m.til === t[0] ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select><div class="mq-ostida"><span class="mq-saqlandi" role="status">' + T('Yozganingiz o‘zi saqlanadi.') + '</span></div></div>' +
         '<div class="mq-bor"><p class="mq-izoh">' + T('Qoralama faylingiz bormi?') + '</p>' + faylTanlash() + '<div id="mqOchXabar" role="status"></div></div>';
@@ -1044,7 +1044,8 @@
       (obuna() ? (telefon && navigator.share ? '<button type="button" class="tugma ikkinchi" id="mqUlash">' + T('Matnni ulashish (Telegram va boshqalar)') + '</button>' : '') +
         '<button type="button" class="tugma ikkinchi" id="mqNusxa">' + T('Matnni nusxalash') + '</button>'
         : qulfTugma('Fayllarni Telegramga yuborish') + qulfTugma('Matnni ulashish va nusxalash')) + '</div>' +
-      '<p class="mq-izoh">' + T('Topshirishdan oldin jurnal yoki kafedra talabini tekshiring.') + ' ' + T('Sayt maqolani o‘zi yozmaydi. Plagiat va ilmiy sifatni ham tekshirmaydi: faqat bo‘sh yoki juda qisqa bo‘limlar va havolalarni ko‘rsatadi.') + '</p>' +
+      '<p class="mq-izoh">' + T('Topshirishdan oldin jurnal yoki kafedra talabini tekshiring.') + ' ' + T('Sayt maqolani o‘zi yozmaydi va ilmiy sifatini baholamaydi. Bu yerda bo‘sh yoki juda qisqa bo‘limlar va havolalar ko‘rsatiladi.') + '</p>' +
+      (window.ORIGINALLIK ? ORIGINALLIK.tugma() : '') +
       '<p class="mq-yordamlar"><a href="#/loyihalar">🗂 ' + T('Loyihalarim') + '</a></p>' +
       '<section class="mq-kochirish"><h2 class="bolim-yorliq">' + T('Boshqa qurilmada davom ettirish') + '</h2><p class="mq-izoh">' + T('Qoralamani faylga saqlang, o‘zingizga yuboring (masalan, Telegramdagi «Saqlangan xabarlar»ga) va boshqa qurilmada «Fayldan ochish»ni bosing.') + '</p><div class="mq-yuklash">' +
       '<button type="button" class="tugma ikkinchi" id="mqSaqla">💾 ' + T('Qoralamani faylga saqlash') + '</button>' +
@@ -1135,8 +1136,22 @@
     return true;
   }
   if (/[?&]bolim=maqola/.test(location.search) && !location.hash) location.hash = '#/maqola';
+  /* «Tekshirish va himoya» sahifasi uchun: qoralama matni, gapni almashtirish, manba qo‘shish */
+  var TANA = ['annot', 'kirish', 'usul', 'natija', 'xulosa'];
+  function matnOl() { var m = oqi(); return { mavzu: m.mavzu || '', matn: TANA.map(function (k) { return m[k].trim(); }).filter(Boolean).join('\n\n') }; }
+  function gapAlmashtir(eski, yangi) {
+    var m = oqi();
+    for (var i = 0; i < TANA.length; i++) if (m[TANA[i]].indexOf(eski) >= 0) { m[TANA[i]] = m[TANA[i]].replace(eski, function () { return yangi; }); yoz(m); return true; }
+    return false;
+  }
+  function tkManbaQosh(q) {
+    var m = oqi(), l = manbalar(m.manba), url = (q.match(/https?:\/\/\S+/) || [q])[0];
+    for (var i = 0; i < l.length; i++) if (l[i].indexOf(url) >= 0) return i + 1;
+    m.manba = m.manba.replace(/\s+$/, '') + (l.length ? '\n' : '') + q; yoz(m);
+    return l.length + 1;
+  }
   window.MAQOLA = {
-    karta: karta,
+    karta: karta, matn: matnOl, almashtir: gapAlmashtir, manbaQosh: tkManbaQosh,
     loyihalar: loyihalar, ochLoyiha: ochLoyiha, ochirLoyiha: ochirLoyiha, yangiLoyiha: yangiLoyiha, flush: flush, joriy: oqi, obuna: obuna,
     api: { yuborUla: yuborUla, yuborTugma: yuborTugma, faylUlashTurlari: faylUlashTurlari, ANDROID_IZOH: ANDROID_IZOH, PDF: PDF, PPTX: PPTX, qulfTugma: qulfTugma, tutuq: tutuq, zip: zip, xml: xml, docxTuzi: docxTuzi, faylYukla: faylYukla, faylNomi: faylNomi, hujjat: hujjat, kalitlar: kalitlar, manbalar: manbalar, DOCX: DOCX },
     sahifa: function (q) {

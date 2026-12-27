@@ -270,3 +270,31 @@ label.mq-fayl{max-width:100%;overflow-wrap:anywhere}
 .yz-kirish small{display:block;font-size:13.5px;line-height:1.4;opacity:.92}
 .il-maqola>.yz-kirish{border-top-left-radius:0;border-top-right-radius:0}
 .mq>.yz-kirish,.mq-asos>.yz-kirish{margin:0 0 14px}
+
+/* originallik va himoya */
+.tk{max-width:720px;margin:0 auto}
+.tk textarea{width:100%;font:16px/1.55 var(--shrift);padding:12px;border:2px solid #c7d2fe;border-radius:12px;background:#fff;color:var(--matn);box-sizing:border-box}
+.tk-ogoh{background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:12px;font-size:14.5px}
+.tk-tanlov{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.tk-tanlov button{min-height:44px;padding:8px 14px;border:1px solid #c7d2fe;border-radius:999px;background:#eef2ff;color:#0c22a8;font:700 14.5px var(--shrift);cursor:pointer}
+.tk-tanlov button[aria-pressed=true]{background:#1f46ee;border-color:#1f46ee;color:#fff}
+.tk-yorliq,.tk-tur{display:block;font-weight:700;font-size:14px;margin:10px 0 4px;color:var(--sus)}
+.tk-manba{margin:10px 0}
+.tk-manba summary,.tk-qanday summary,.tk-savol summary{cursor:pointer;min-height:40px;font-weight:700;font-size:14.5px}
+.tk-asosiy{width:100%;justify-content:center;margin:8px 0 0;cursor:pointer}
+.tk-kichik{font-size:13.5px;color:var(--sus)}
+.tk-holat{font-weight:700;min-height:1.4em}
+.tk-xulosa{border-radius:14px;padding:12px 14px;border:2px solid;margin:8px 0}
+.tk-xulosa h2{font-size:18px;margin:0 0 6px}
+.tk-xulosa p{margin:4px 0;font-size:14.5px}
+.tk-xulosa.ok{background:#f0fdf4;border-color:#86efac}
+.tk-xulosa.diqqat{background:#fef2f2;border-color:#fca5a5}
+.tk-gap,.tk-savol{border:1px solid #c7d2fe;border-radius:14px;padding:12px;margin:12px 0;background:#fff}
+.tk-gap.tuzaldi{border-color:#22c55e;background:#f0fdf4}
+.tk-meniki{background:#fee2e2;border-radius:8px;padding:8px;margin:0}
+.tk-asl{background:#f1f5f9;border-radius:8px;padding:8px;margin:0;font-size:15px}
+.tk-tugmalar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tk-tugmalar .tugma{flex:1 1 140px;justify-content:center;cursor:pointer}
+.tk-savol h2{font-size:19px;margin:10px 0}
+.tk-chiziq{height:6px;background:#e0e7ff;border-radius:99px}
+.tk-chiziq i{display:block;height:100%;background:#1f46ee;border-radius:99px}
