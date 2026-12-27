@@ -23,11 +23,22 @@
 
   /* joy: 'eshik' (kirish sahifasi) yoki 'kabinet' */
   var TOLIQ = 'https://app.propc.uz/platforma/#/kirish';
+  /* Google Telegram ichki oynasida kirishga ruxsat bermaydi — tugma sahifani tashqi brauzerda ochadi */
+  function tgIchida() { return !!window.TelegramWebviewProxy || /Telegram/i.test(navigator.userAgent); }
+  function brauzerHavola(tg) {
+    return '<div class="g-kir g-eshik"><span class="eshik-kichik">' + T('yoki') + '</span><a class="g-link" href="' + TOLIQ + '"' + (tg ? ' data-g-brauzer target="_blank" rel="noopener"' : '') + '><span class="g-belgi" aria-hidden="true">G</span>' + T('Google orqali kirish') + '</a><p class="g-izoh">' +
+      T(tg ? 'Brauzeringizda ochiladi. Ochilmasa, brauzerga app.propc.uz deb yozing.' : 'To‘liq platforma sahifasi (app.propc.uz) ochiladi.') + '</p></div>';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-g-brauzer]'), p = window.TelegramWebviewProxy;
+    if (a && p && p.postEvent) { e.preventDefault(); p.postEvent('web_app_open_link', JSON.stringify({ url: TOLIQ, try_browser: 'chrome' })); }
+  });
   G.karta = function (joy) {
     /* bepul sayt (propc.uz): server yo‘q, shuning uchun tugma to‘liq platformaga olib o‘tadi */
-    if (!server()) return joy === 'eshik' && location.hostname !== 'app.propc.uz' ? '<div class="g-kir g-eshik"><span class="eshik-kichik">' + T('yoki') + '</span><a class="g-link" href="' + TOLIQ + '"><span class="g-belgi" aria-hidden="true">G</span>' + T('Google orqali kirish') + '</a><p class="g-izoh">' + T('To‘liq platforma sahifasi (app.propc.uz) ochiladi.') + '</p></div>' : '';
+    if (!server()) return joy === 'eshik' && location.hostname !== 'app.propc.uz' ? brauzerHavola(tgIchida()) : '';
     var S = X() && X().S;
     if (joy === 'kabinet' && S && S.gid) return '<p class="g-bog">✓ ' + T('Google hisobingiz bog‘langan') + (S.gemail ? ': ' + X().esc(S.gemail) : '') + '</p>';
+    if (joy === 'eshik' && tgIchida()) return brauzerHavola(true);
     return '<div class="g-kir g-' + joy + '" id="gKir" hidden>' + (joy === 'eshik' ? '<span class="eshik-kichik">' + T('yoki') + '</span>' : '<p class="g-izoh">' + T('Google bilan bog‘lasangiz, yangi telefonda kod yozmasdan kirasiz.') + '</p>') +
       '<div id="gTugma" class="g-tugma"></div><p class="g-xato" id="gXato" role="alert" hidden></p></div>';
   };

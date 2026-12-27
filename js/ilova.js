@@ -1499,7 +1499,8 @@
       if (q[0] === 'kirish') { keyinYol = '#/'; return kirishSahifa(); }
       keyinYol = location.hash || '#/'; return kirishSahifa();
     }
-    if (q[0] === 'kirish') { location.replace('#/'); return; }
+    /* Telegram’dan «Google orqali kirish» shu yerga keladi: hisob hali bog‘lanmagan bo‘lsa, kirish sahifasi ko‘rsatiladi */
+    if (q[0] === 'kirish') { if (S.gid) { location.replace('#/'); return; } keyinYol = '#/'; return kirishSahifa(); }
     if (q[0] === 'haqida') return landingSahifa();
     if (q[0] === 'ariza') { sahifa(yolak([[T('Bosh sahifa'), '#/'], [T('Ariza qoldiring')]]) + arizaHtml('https://t.me/Muhammad_otaona_Bot?start=platforma'), T('Ariza qoldiring')); arizaUla(); return; }
     if (!q.length) boshSahifa();
