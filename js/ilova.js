@@ -596,6 +596,8 @@
     var testSon = testL.reduce(function (s2, a) { return s2 + (amalHajm(a) || 1); }, 0);
     var tab = /^(test|amaliyot)$/.test(tabQ || '') ? tabQ : 'nazariya';
     function tb(id, nom, son) { return '<button type="button" role="tab" class="mv-tab' + (tab === id ? ' faol' : '') + '" data-tab="' + id + '" aria-selected="' + (tab === id) + '"><span>' + nom + '</span>' + (son ? '<b>' + son + '</b>' : '') + '</button>'; }
+    var vmF = window.SI_MASHQ && kid === 'suniy-intellekt' && SI_MASHQ[t.id];
+    if (vmF) h += '<section class="si-vm" id="siVm" aria-label="Virtual mashq"></section>';
     h += '<div class="mv-tablar" role="tablist" aria-label="' + T('Mavzu bo‘limlari') + '">' + tb('nazariya', T('Nazariya'), 0) + tb('test', T('Test'), testSon) + tb('amaliyot', T('Amaliyot'), itemL.length) + '</div>';
     /* Nazariya */
     h += '<section class="mv-panel" data-panel="nazariya"' + (tab === 'nazariya' ? '' : ' hidden') + '>';
@@ -626,6 +628,7 @@
     if (testL.some(function (a) { return !!amalN(kalit, a); })) h += kanalHtml(kid, mid);
     h += mavzuOxir(kid, x);
     sahifa(h, t.nomi);
+    if (vmF) vmF(document.getElementById('siVm'));
     function tanla(id, sur) {
       tab = id;
       Array.prototype.forEach.call(ilova.querySelectorAll('.mv-tab'), function (b) { var f = b.getAttribute('data-tab') === id; b.classList.toggle('faol', f); b.setAttribute('aria-selected', f); });

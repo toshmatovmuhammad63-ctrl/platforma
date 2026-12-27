@@ -12,7 +12,7 @@ function tar(id, nomi, v) { return { id: id, tur: 'tartib', nomi: nomi, vazifala
 
 PLATFORMA.mazmun['suniy-intellekt'] = { bolimlar: [
 
-{ nomi: '1-modul. Sun’iy intellekt asoslari', mavzular: [
+{ nomi: "1-modul. Sun’iy intellekt asoslari", mavzular: [
 
 { id: 'si-nima', nomi: 'Sun’iy intellekt nima?', qisqa: 'Oddiy dastur va sun’iy intellekt farqi.',
   dars: [
@@ -69,13 +69,33 @@ PLATFORMA.mazmun['suniy-intellekt'] = { bolimlar: [
 
 ] },
 
-{ nomi: 'SI imkoniyatlari', mavzular: [
-
-{ id: 'si-korish', nomi: 'Rasm va ovozni tanish', qisqa: 'Kompyuter qanday «ko‘radi» va «eshitadi».', yopiq: true },
+{ nomi: "2-modul. ChatGPT va Prompt Engineering", mavzular: [
 
 { id: 'si-chatbot', nomi: 'Chatbotlar va til modellari', qisqa: 'Matn yozadigan SI qanday ishlaydi.', yopiq: true },
 
-{ id: 'si-prompt', nomi: 'Yaxshi so‘rov yozish', qisqa: 'Prompt: vazifa, sharoit, shakl.', yopiq: true }
+{ id: 'si-gpt', nomi: "ChatGPT bilan ishni boshlash", qisqa: "Ekrandagi tugmalar, tariflar va sozlamalar.", yopiq: true },
+
+{ id: 'si-prompt', nomi: 'Yaxshi so‘rov yozish', qisqa: 'Prompt: vazifa, sharoit, shakl.', yopiq: true },
+
+{ id: 'si-rol', nomi: "Rol va auditoriya", qisqa: "SI ga rol berib, javobni moslash.", yopiq: true },
+
+{ id: 'si-format', nomi: "Javob shakli va cheklovlar", qisqa: "Jadval, ro‘yxat, hajm va taqiqlar.", yopiq: true },
+
+{ id: 'si-namuna', nomi: "Namuna bilan o‘rgatish", qisqa: "Few-shot: 1–3 misol bilan uslubni ko‘rsatish.", yopiq: true },
+
+{ id: 'si-zanjir', nomi: "Vazifani bosqichlarga bo‘lish", qisqa: "G‘oya, reja, matn, tekshiruv.", yopiq: true },
+
+{ id: 'si-tekshir', nomi: "Javobni tekshirish va yaxshilash", qisqa: "Fakt, mantiq, ohang.", yopiq: true },
+
+{ id: 'si-kutubxona', nomi: "Promptlar kutubxonasi", qisqa: "10 yo‘nalish bo‘yicha tayyor so‘rovlar.", yopiq: true },
+
+{ id: 'si-loyiha2', nomi: "Modul loyihasi: kontent reja", qisqa: "Promptlar zanjiri va 2-modul yakuniy imtihoni.", yopiq: true }
+
+] },
+
+{ nomi: "Keyingi mavzular", mavzular: [
+
+{ id: 'si-korish', nomi: 'Rasm va ovozni tanish', qisqa: 'Kompyuter qanday «ko‘radi» va «eshitadi».', yopiq: true }
 
 ] }
 
