@@ -179,6 +179,16 @@
   function tekisJadvallar(ls) {
     var bloklar = [], i = 0;
     function ustunlar(l) { var x = []; l.forEach(function (q) { q.cells.forEach(function (c) { x.push(c.x); }); }); return qiymatlar(x, 14); }
+    /* bir ustundagi kataklar gorizontal kesishadi (markazga yoki o‘ngga tekislangan bo‘lsa ham) */
+    function kesishma(l, cols) {
+      var iv = [], g = [];
+      l.forEach(function (q) { if (q.cells.length >= 2) q.cells.forEach(function (c) { iv.push([c.x, c.x1]); }); });
+      iv.sort(function (a, b) { return a[0] - b[0]; });
+      iv.forEach(function (v) { var o = g[g.length - 1]; if (o && v[0] < o[1] - 1) o[1] = Math.max(o[1], v[1]); else g.push(v.slice()); });
+      if (g.length < 2 || g.length >= cols.length) return cols;
+      var togri = l.every(function (q) { var bor = {}; return q.cells.every(function (c) { var k = 0; g.forEach(function (v, m) { if (c.x >= v[0] - 1) k = m; }); if (bor[k]) return false; bor[k] = 1; return true; }); });
+      return togri ? g.map(function (v) { return v[0]; }) : cols;
+    }
     function raqamBand(q) { return q.cells.length === 2 && /^([•·▪‒–—-]|\d{1,3}[.)]|\[\d{1,3}\])$/.test(q.cells[0].t.trim()); }
     while (i < ls.length) {
       var j = i;
@@ -194,7 +204,7 @@
           break;
         }
       }
-      var qism = ls.slice(i, j + 1), cols = ustunlar(qism), kop = qism.filter(function (q) { return q.cells.length >= 2; }).length;
+      var qism = ls.slice(i, j + 1), cols = kesishma(qism, ustunlar(qism)), kop = qism.filter(function (q) { return q.cells.length >= 2; }).length;
       var qisqa = qism.reduce(function (s, q) { return s + q.cells.reduce(function (a, c) { return a + c.t.length; }, 0) / q.cells.length; }, 0) / qism.length < 34;
       if (kop >= (cols.length >= 3 ? 2 : 3) && cols.length >= 2 && cols.length <= 10 && qisqa) {
         var rows = [];
@@ -346,6 +356,7 @@
       })();
     }).then(function (r) {
       r.bloklar = xatboshilar(r.bloklar);
+      hisobot.chiziqsiz += r.bloklar.filter(function (b) { return b.yoyilgan; }).length;
       if (vazifa.destroy) vazifa.destroy();
       return r;
     });
@@ -488,7 +499,8 @@
     for (var i = 1; i < bl.length; i++) if (bl[i].cells && bl[i - 1].cells && bl[i].bet === bl[i - 1].bet) { var d = bl[i - 1].y - bl[i].y; if (d > 0 && d < asos * 3.5) oraliqlar.push(d); }
     oraliqlar.sort(function (a, b) { return a - b; });
     var odat = oraliqlar[Math.floor(oraliqlar.length * 0.4)] || asos * 1.3;
-    var r = [], p = null, oldin = null;
+    var r = [], p = null, oldin = null, tekis = {}, soni = {};
+    bl.forEach(function (q) { if (q.cells && Math.abs(q.ong - q.x1) < 2) { soni[q.bet] = (soni[q.bet] || 0) + 1; if (soni[q.bet] >= 3) tekis[q.bet] = true; } });
     function runs(q) { return q.cells.reduce(function (a, c, i) { return a.concat(i ? [{ t: '\t' }] : [], c.runs); }, []); }
     function markazda(q) { var o = (q.x + q.x1) / 2; return Math.abs(o - q.markaz) < 10 && q.x > q.chap + 22 && q.x1 < q.ong - 22; }
     bl.forEach(function (q) {
@@ -504,6 +516,12 @@
           markaz !== p.markaz || ongda !== p.ongda || (!markaz && tugagan) || (markaz && /[.!?]\s*$/.test(oldin.t)) ||
           (oldin.bet !== q.bet && (tugagan || q.x > q.chap + 14));
       }
+      /* har satri alohida yozilgan fayllar (telefondan «PDF qilib saqlash»): oraliq hamma joyda katta bo‘ladi */
+      if (!yangi && oldin.bet === q.bet) {
+        var eni = oldin.ong - oldin.chap, keng = oldin.y - q.y > q.s * 2, bosh = /^[A-ZÀ-ÖØ-ÞĞİŞЁА-ЯЎҚҒҲ«"“\-–—•]/.test(q.t);
+        yangi = (keng && oldin.x1 - oldin.x < eni * 0.2) || (bosh && !/[-,]\s*$/.test(oldin.t) && oldin.x1 < oldin.chap + eni * 0.7) ||
+          (keng && bosh && (oldin.x1 < oldin.ong - oldin.s * 2 || (!tekis[oldin.bet] && /[.!?:…»”]\s*$/.test(oldin.t))));
+      }
       if (yangi) { p = { tur: 'p', runs: runs(q), s: q.s, markaz: markaz, ongda: ongda, b: q.b, bet: q.bet, y: q.y, qatorlar: 1 }; r.push(p); }
       else { p.runs = ulash(p.runs, runs(q)); p.b = p.b && q.b; p.qatorlar++; }
       oldin = q;
@@ -513,7 +531,31 @@
       b.t = b.runs.map(function (x) { return x.t; }).join('').trim();
       b.katta = b.s > asos * 1.1;
     });
-    return r.filter(function (b) { return b.tur !== 'p' || b.t; });
+    return yoyilganJadval(r.filter(function (b) { return b.tur !== 'p' || b.t; }));
+  }
+
+  /* Jadval PDFning o‘zida katakma-katak satrlarga yoyilgan bo‘lsa: «Ben» + «a, b, c, d», «Sen» + «- - - -» … */
+  function kataklar(t) { return /^([-–—]\s*){3,}$/.test(t) ? t.replace(/\s+/g, '').split('') : t.split(/,\s+/); }
+  function yorliqmi(b) { return b && b.tur === 'p' && b.t.length <= 20 && b.t.split(/\s+/).length <= 2 && /^[^\-–—.,:;!?]+$/.test(b.t); }
+  function yoyilganJadval(l) {
+    var r = [], i = 0;
+    while (i < l.length) {
+      var n = 0, j = i;
+      while (yorliqmi(l[j]) && l[j + 1] && l[j + 1].tur === 'p') {
+        var k = kataklar(l[j + 1].t).length;
+        if (k < 3 || (n && k !== n)) break;
+        n = k; j += 2;
+      }
+      if (j - i < 6) { r.push(l[i]); i++; continue; }
+      var katak = function (t, qalin) { return { span: 1, v: '', p: t ? [{ t: t, b: qalin }] : [] }; }, qator = [];
+      var oldingi = r[r.length - 1], sarl = oldingi && oldingi.tur === 'p' ? oldingi.t.split(/\s+(?=[A-ZÀ-ÖØ-ÞĞİŞЁА-ЯЎҚҒҲ])/) : [];
+      if (sarl.length === n) { r.pop(); qator.push([katak('')].concat(sarl.map(function (t) { return katak(t, true); }))); }
+      for (var m = i; m < j; m += 2) qator.push([katak(l[m].t, true)].concat(kataklar(l[m + 1].t).map(function (t) { return katak(t.trim()); })));
+      var keng = [70]; for (var c = 0; c < n; c++) keng.push(Math.round(390 / n));
+      r.push({ tur: 'jadval', chiziq: true, yoyilgan: true, keng: keng, qator: qator, y: l[i].y, x: 0, bet: l[i].bet });
+      i = j;
+    }
+    return r;
   }
 
   g.PDFDAN = { oqi: oqi, ich: { qatorlar: qatorlar, torlar: torlar, chizmalar: chizmalar } };

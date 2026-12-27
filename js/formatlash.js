@@ -80,6 +80,8 @@
     'Faylingizdagi titul saqlandi.': ['Ваш титульный лист сохранён.', 'Your title page was kept.'],
     'Faylingizdagi pastki kolontitul saqlandi.': ['Ваш нижний колонтитул сохранён.', 'Your footer was kept.'],
     'PDF’dan olindi: albatta asl fayl bilan solishtiring, ayniqsa jadval va rasmlarni.': ['Взято из PDF: обязательно сверьте с оригиналом, особенно таблицы и рисунки.', 'Taken from a PDF: compare it with the original, especially tables and images.'],
+    'PDF’da chiziqsiz jadval bor edi: jadvalni asl fayl bilan solishtiring.': ['В PDF была таблица без линий: сверьте таблицу с оригиналом.', 'The PDF had a table without lines: compare it with the original.'],
+    'PDF’da ikki ustun bor edi: matn tartibini asl fayl bilan solishtiring.': ['В PDF было две колонки: сверьте порядок текста с оригиналом.', 'The PDF had two columns: compare the text order with the original.'],
     '{0} ta jadval chiziqsiz ekan: ustunlarini tekshiring.': ['Таблиц без линий: {0}. Проверьте столбцы.', '{0} table(s) had no lines: check their columns.'],
     'Ikki ustunli sahifalar bitta ustunga yig‘ildi: tartibini tekshiring.': ['Страницы в две колонки собраны в одну: проверьте порядок.', 'Two-column pages were merged into one column: check the order.'],
     'Formulalar PDF’dan to‘liq o‘qilmasligi mumkin.': ['Формулы из PDF могут прочитаться не полностью.', 'Formulas may not survive from a PDF.'],
@@ -832,6 +834,8 @@
     ogoh.push(T('Formulalar, maxsus belgilar va murakkab joylashuv PDF va taqdimotda soddalashishi mumkin.'));
     ogoh.push(T('Taqdimot matningizdagi gaplardan tuziladi: ochib, qisqartirib chiqing.'));
     var tuzatXabar = (o.tuzat ? T('Tuzatilgan xatolar: {0}.', h.tuzatildi || 0) + ' ' : '') + (o.alifbo ? T('Yangi alifboga o‘girilgan so‘zlar: {0}.', h.ogirildi || 0) + ' ' : '');
+    /* ishonch bo‘lmagan joy ko‘rinib tursin */
+    var pd = r.pdfHisobot, shubha = pd && (pd.chiziqsiz || pd.ustun) ? '<div class="fl-turxabar"><p>⚠ ' + T(pd.chiziqsiz ? 'PDF’da chiziqsiz jadval bor edi: jadvalni asl fayl bilan solishtiring.' : 'PDF’da ikki ustun bor edi: matn tartibini asl fayl bilan solishtiring.') + '</p></div>' : '';
     var qisqa = o.yozilgan ? T('Ochib o‘qib chiqing va o‘z fikringiz bilan to‘ldiring.') : T('Asl faylingiz bilan solishtiring.');
     var turXabar = h.oddiyga ? '<div class="fl-turxabar"><p>' + T('Faylingizda «{0}» bo‘limlari topilmadi, shuning uchun oddiy hujjat qilib bezadik. Bo‘sh joy qo‘shilmadi.', T(TURLAR[h.oddiyga].nom)) + '</p><button type="button" class="tugma ikkinchi" data-qayta="' + h.oddiyga + '" data-majbur="1">' + T('Baribir «{0}» qolipiga solish', T(TURLAR[h.oddiyga].nom)) + '</button></div>'
       : h.yoq.length && !o.yozilgan ? '<div class="fl-turxabar"><p>' + T('Siz «{0}» turini tanladingiz. Faylingizda {1} ta bo‘lim yo‘q, ularga bo‘sh joy qo‘yildi: o‘zingiz yozasiz.', T(TURLAR[o.tur].nom), h.yoq.length) + '</p><button type="button" class="tugma ikkinchi" data-qayta="korinish">' + T('Bo‘sh joylarsiz, oddiy hujjat qilish') + '</button></div>' : '';
@@ -841,7 +845,7 @@
         : '<a class="tugma katta fl-qulf ' + sinf + '" href="#flObuna" data-obuna>🔒 ' + T(nom) + '</a>';
     }
     var yuborishlar = ochiq ? [yb.docx && ['flYWord', 'Word faylni Telegramga yuborish'], yb.pdf && ['flYPdf', 'PDF faylni Telegramga yuborish'], yb.pptx && ['flYTaq', 'Taqdimotni Telegramga yuborish']].filter(Boolean) : [];
-    joy.innerHTML = '<div class="fl-natija"><p class="fl-tayyor">✓ ' + T('Tayyor!') + '</p>' + turXabar + '<div class="fl-tugmalar">' +
+    joy.innerHTML = '<div class="fl-natija"><p class="fl-tayyor">✓ ' + T('Tayyor!') + '</p>' + shubha + turXabar + '<div class="fl-tugmalar">' +
       tugma('flYukla', 'fl-word', '⬇', 'Word') + tugma('flPdf', 'fl-pdf', '⬇', 'PDF') + tugma('flTaqdimot', 'fl-taq', '📊', 'Taqdimot (PowerPoint)') + '</div>' +
       (yuborishlar.length ? '<div class="fl-yubor">' + yuborishlar.map(function (x) { return A.yuborTugma(x[0], x[1]); }).join('') + '</div>' + (!yb.docx ? '<p class="mq-izoh">' + T(A.ANDROID_IZOH) + '</p>' : '') : '') +
       (ochiq ? '' : '<div class="fl-yubor"><a class="tugma ikkinchi mq-yubor fl-qulf" href="#flObuna" data-obuna>🔒 ' + T('Fayllarni Telegramga yuborish') + '</a></div>') +

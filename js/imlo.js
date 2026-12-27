@@ -301,7 +301,7 @@
     }
     /* tire: « - » → « — » (ro‘yxat boshidagi chiziqcha qoladi); raqamlar orasida «–» */
     re = /([^\s\d—–\-])([ \t]+)-(?=[ \t]+\S)/g;
-    while ((m = re.exec(s))) xato(m.index + 1 + m[2].length, m.index + 2 + m[2].length, ['—'], 'tinish', true);
+    while ((m = re.exec(s))) if (!/^[ \t]*[-–][ \t]?[a-zа-яıöüçşğ]{1,7}[,\/]/i.test(s.slice(s.lastIndexOf('\n', m.index) + 1))) xato(m.index + 1 + m[2].length, m.index + 2 + m[2].length, ['—'], 'tinish', true);
     re = /(\d)([ \t]+-[ \t]+)(?=\d)/g;
     while ((m = re.exec(s))) xato(m.index + 1, m.index + m[0].length, ['–'], 'tinish', true);
     /* qo‘shtirnoq: "…" va '…' → “…”; yopilmagani ko‘rsatiladi */
