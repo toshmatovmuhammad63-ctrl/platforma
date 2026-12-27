@@ -110,7 +110,7 @@
   ];
   function bolimSahifa() {
     I().sahifa(I().yolak([[T('Bosh sahifa'), '#/'], [T('Ilmiy ish bo‘limi')]]) + bosh(T('Ilmiy ish bo‘limi'), T('Mavzu tanlashdan taqdimotgacha: hammasi bir joyda.')) +
-      [['Yozish va rasmiylashtirish', BOLIM.slice(0, 11)], ['Tadqiqot vositalari', BOLIM.slice(11)]].map(function (g) { return '<h2 class="bolim-yorliq">' + T(g[0]) + '</h2><div class="il-kartalar">' + g[1].map(function (b) { var k = '<a class="il-karta" href="' + b[0] + '"><span aria-hidden="true">' + b[1] + '</span><strong>' + T(b[2]) + '</strong><small>' + T(b[3]) + '</small></a>';
+      [['Yozish va rasmiylashtirish', BOLIM.slice(0, 11)], ['Tadqiqot vositalari', BOLIM.slice(11)]].map(function (g) { return '<h2 class="bolim-yorliq">' + T(g[0]) + '</h2><div class="il-kartalar">' + g[1].map(function (b) { var k = '<a class="il-karta" href="' + b[0] + '"><span aria-hidden="true">' + b[1] + '</span><strong>' + T(b[2]) + '</strong><small>' + T(b[3]) + (b[0] === '#/tekshiruv' && M().sinov ? M().sinov.belgi() : '') + '</small></a>';
         return b[0] === '#/maqola' && window.YOZAMIZ ? '<div class="il-maqola">' + k + YOZAMIZ.tugma() + '</div>' : k; }).join('') + '</div>'; }).join(''), T('Ilmiy ish bo‘limi'));
   }
 

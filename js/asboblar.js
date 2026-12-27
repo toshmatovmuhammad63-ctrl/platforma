@@ -27,6 +27,15 @@ function pdfJs() {
 }
 
 function xabar(matn, tur) { var x = $('asX'); if (x) x.innerHTML = matn ? '<div class="izoh' + (tur ? ' ' + tur : '') + '">' + E(matn) + '</div>' : ''; }
+/* Obunadagi vositalar (obunasiz kuniga 1 marta) */
+var PULLIK = { rezyume: 1, skaner: 1, qolyozma: 1, matn: 1 };
+function sinov() { return window.MAQOLA && MAQOLA.sinov; }
+function mumkin(nom, kalit) {
+  var s = sinov(); if (!s || s.mumkin(nom, kalit)) return true;
+  var x = $('asX'); if (x) { x.innerHTML = s.tugadi(); if (x.scrollIntoView) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  return false;
+}
+function yozildi(nom, kalit) { var s = sinov(); if (s) s.yoz(nom, kalit); }
 function xatoMatn(e) {
   var m = String(e && (e.message || e) || '');
   if (/encrypt|password/i.test(m)) return L('Bu PDF parol bilan himoyalangan. Parolsiz faylni tanlang.', 'Этот PDF защищён паролем. Выберите файл без пароля.', 'This PDF is password protected. Choose a file without a password.');
@@ -196,7 +205,8 @@ function rasmmatn(joy) {
     '<div id="asN" hidden><textarea id="asM" rows="10" class="as-matn" aria-label="' + L('Olingan matn', 'Распознанный текст', 'Recognised text') + '"></textarea><div class="as-qator"><button type="button" class="tugma" id="asC">' + L('Nusxalash', 'Копировать', 'Copy') + '</button><button type="button" class="tugma ikkinchi" id="asS">' + L('Fayl qilib saqlash', 'Сохранить файлом', 'Save as file') + '</button></div></div>';
   $('asF').onchange = function () { fayl = this.files[0] || null; this.value = ''; $('asB').disabled = !fayl; $('asN').hidden = true; xabar(''); if (fayl) { $('asK').src = URL.createObjectURL(fayl); $('asK').hidden = false; } };
   $('asB').onclick = function () {
-    var til = $('asT').value;
+    var til = $('asT').value, kalit = fayl.name + fayl.size;
+    if (!mumkin('matn', kalit)) return;
     band(this, async function () {
       var r;
       try {
@@ -207,6 +217,7 @@ function rasmmatn(joy) {
       } catch (e) { ocr = null; return xabar(String(e && e.message) === 'rasm' ? xatoMatn(e) : L('O‘qib bo‘lmadi. Internetni tekshirib, qayta bosing.', 'Не получилось. Проверьте интернет и нажмите ещё раз.', 'Could not read it. Check your internet and try again.'), 'yoq'); }
       if (!$('asM')) return;
       $('asM').value = r.trim(); $('asN').hidden = !r.trim();
+      if (r.trim()) yozildi('matn', kalit);
       xabar(r.trim() ? L('Tayyor. Matnni tekshirib chiqing: ayrim harflar xato bo‘lishi mumkin.', 'Готово. Проверьте текст: в буквах бывают ошибки.', 'Done. Check the text: some letters may be wrong.') : L('Rasmda matn topilmadi.', 'Текст на фото не найден.', 'No text was found in the picture.'), r.trim() ? 'ok' : 'yoq');
     });
   };
@@ -406,7 +417,9 @@ function rezyume(joy) {
   $('asF').onchange = function () { var f = this.files[0]; this.value = ''; if (!f) return; jpegQil(f).then(function (r) { rasm = r; $('asK').src = URL.createObjectURL(new Blob([r.bayt], { type: 'image/jpeg' })); $('asK').hidden = false; xabar(''); }, function () { xabar(L('Rasm ochilmadi. JPG yoki PNG tanlang.', 'Фото не открылось. Выберите JPG или PNG.', 'The photo did not open. Choose JPG or PNG.'), 'yoq'); }); };
   $('asB').onclick = function () {
     if (!(d.ism || '').trim()) return xabar(L('Avval F.I.Sh. ni yozing.', 'Сначала напишите Ф.И.О.', 'Type your full name first.'), 'yoq');
-    band(this, function () { yukla(new Blob(cvWord(d, rasm), { type: DOCX }), 'rezyume.docx'); });
+    var kalit = d.ism.trim().toLowerCase();
+    if (!mumkin('rezyume', kalit)) return;
+    band(this, function () { yukla(new Blob(cvWord(d, rasm), { type: DOCX }), 'rezyume.docx'); yozildi('rezyume', kalit); });
   };
   var sorov = false;
   $('asT').onclick = function () {
@@ -537,7 +550,11 @@ function skaner(joy) {
       xabar(L('Sahifa qo‘shildi. Yana sahifa bo‘lsa, yana suratga oling.', 'Страница добавлена. Если есть ещё, сфотографируйте следующую.', 'Page added. Photograph the next one if there is more.'), 'ok');
     });
   };
-  $('asB').onclick = function () { band(this, async function () { yukla(new Blob([await rasmPdf(F, 0)], { type: 'application/pdf' }), 'skaner.pdf'); }); };
+  $('asB').onclick = function () {
+    var kalit = F.map(function (f) { return f.bayt.length; }).join(',');
+    if (!mumkin('skaner', kalit)) return;
+    band(this, async function () { yukla(new Blob([await rasmPdf(F, 0)], { type: 'application/pdf' }), 'skaner.pdf'); yozildi('skaner', kalit); });
+  };
 }
 
 /* ================= 9. Elektron matn → qo‘lyozma ko‘rinishi ================= */
@@ -601,11 +618,13 @@ function qolyozma(joy) {
   joy.oninput = joy.onchange = function () { Object.keys(maydon).forEach(function (id) { d[maydon[id]] = $(id).value; }); saqla('qol', d); raqam++; sah = []; $('asN').innerHTML = ''; $('asB').hidden = true; };
   $('asQ').onclick = function () {
     var matn = $('asM').value.trim(); if (!matn) return xabar(L('Avval matn yozing.', 'Сначала введите текст.', 'Type some text first.'), 'yoq');
+    if (!mumkin('qolyozma', matn)) return;
     var o = { shrift: $('asH').value, rang: $('asR0').value, qogoz: $('asG').value, qadam: +$('asO').value, kanvas: kanvas }, meniki = ++raqam;
     band(this, async function () {
       await qolShrift(o.shrift);
       var s; try { s = qolSahifalar(matn, o); } catch (e) { if (e.message !== 'uzun') throw e; return xabar(L('Matn juda uzun: 20 sahifadan oshmasin.', 'Слишком длинный текст: не больше 20 страниц.', 'The text is too long: 20 pages at most.'), 'yoq'); }
       if (meniki !== raqam || !$('asN')) return;
+      yozildi('qolyozma', matn);
       sah = s; $('asN').innerHTML = ''; s.forEach(function (c) { $('asN').appendChild(c); }); $('asB').hidden = false;
       xabar(L('{n} ta sahifa tayyor.', 'Готово страниц: {n}.', '{n} pages ready.').replace('{n}', s.length), 'ok');
     });
@@ -683,8 +702,8 @@ function ikon(id) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + BELG
 function sahifa(q) {
   var Y = X(), bolim = L('Bepul vositalar', 'Бесплатные инструменты', 'Free tools'), a = ASBOB.filter(function (x) { return x[0] === q[1]; })[0];
   if (!a) {
-    function karta(x) { return '<a class="as-karta" href="#/asboblar/' + x[0] + '" data-q="' + E((x[1].join(' ') + ' ' + x[2].join(' ')).toLowerCase()) + '"><span>' + ikon(x[0]) + '</span><strong>' + E(tk(x[1])) + '</strong><small>' + E(tk(x[2])) + '</small></a>'; }
-    Y.sahifa(Y.yolak([[L('Bosh sahifa', 'Главная', 'Home'), '#/'], [bolim]]) + '<header class="mavzu-bosh"><h1>' + bolim + '</h1><p>' + L('Ro‘yxatdan o‘tish va to‘lov kerak emas. Fayllaringiz saytga yuborilmaydi.', 'Без регистрации и оплаты. Ваши файлы не отправляются на сайт.', 'No sign-up, no payment. Your files are not sent to the site.') + '</p></header><input type="search" id="asQidir" class="as-qidir" aria-label="' + L('Vosita qidirish', 'Поиск инструмента', 'Search tools') + '" placeholder="' + L('Qidirish: pdf, test, excel…', 'Поиск: pdf, тест, excel…', 'Search: pdf, test, excel…') + '">' +
+    function karta(x) { return '<a class="as-karta" href="#/asboblar/' + x[0] + '" data-q="' + E((x[1].join(' ') + ' ' + x[2].join(' ')).toLowerCase()) + '"><span>' + ikon(x[0]) + '</span><strong>' + E(tk(x[1])) + '</strong><small>' + E(tk(x[2])) + (PULLIK[x[0]] && sinov() ? sinov().belgi() : '') + '</small></a>'; }
+    Y.sahifa(Y.yolak([[L('Bosh sahifa', 'Главная', 'Home'), '#/'], [bolim]]) + '<header class="mavzu-bosh"><h1>' + bolim + '</h1><p>' + (window.QULF && QULF.ochiq ? L('Fayllaringiz saytga yuborilmaydi.', 'Ваши файлы не отправляются на сайт.', 'Your files are not sent to the site.') : L('Ko‘pi bepul va ro‘yxatdan o‘tmasdan ishlaydi. 🔒 belgisi borlari kuniga 1 marta bepul, obunada cheksiz. Fayllaringiz saytga yuborilmaydi.', 'Большинство бесплатны и работают без регистрации. Отмеченные 🔒 бесплатны 1 раз в день, по подписке без ограничений. Файлы не отправляются на сайт.', 'Most are free with no sign-up. Those marked 🔒 are free once a day, unlimited with a subscription. Your files are not sent to the site.')) + '</p></header><input type="search" id="asQidir" class="as-qidir" aria-label="' + L('Vosita qidirish', 'Поиск инструмента', 'Search tools') + '" placeholder="' + L('Qidirish: pdf, test, excel…', 'Поиск: pdf, тест, excel…', 'Search: pdf, test, excel…') + '">' +
       BOLIM.map(function (g) { return '<section class="as-bolim"><h2 class="bolim-yorliq">' + tk(g[0]) + '</h2><div class="as-kartalar">' + g[1].map(function (id) { return karta(ASBOB.filter(function (x) { return x[0] === id; })[0]); }).join('') + '</div></section>'; }).join('') + '<p class="as-izoh" id="asYoq" hidden>' + L('Bunday vosita topilmadi.', 'Такого инструмента нет.', 'No such tool.') + '</p>', bolim);
     var qd = $('asQidir');
     if (qd) qd.oninput = function () {
@@ -700,7 +719,7 @@ function sahifa(q) {
   var yechish = a[0] === 'test' && q[2], nom = yechish ? L('Test', 'Тест', 'Test') : tk(a[1]);
   Y.sahifa(Y.yolak([[L('Bosh sahifa', 'Главная', 'Home'), '#/'], [bolim, '#/asboblar'], [nom]]) + '<header class="mavzu-bosh"><h1>' + E(nom) + '</h1>' + (yechish ? '' : '<p class="as-qanday">' + E(tk(a[3])) + '</p>') + '</header>' +
     (/Instagram|FBAN|FBAV/.test(navigator.userAgent) && !yechish ? '<div class="izoh yoq">' + L('Bu yerda fayl yuklab olinmasligi mumkin. Yuqoridagi ⋮ tugmasini bosib, sahifani brauzerda oching.', 'Здесь файл может не скачаться. Нажмите ⋮ и откройте страницу в браузере.', 'Downloads may not work here. Tap ⋮ and open the page in your browser.') + '</div>' : '') +
-    '<div class="as" id="asJ"></div><div id="asX" aria-live="polite"></div>', nom);
+    (PULLIK[a[0]] && sinov() ? sinov().izoh() : '') + '<div class="as" id="asJ"></div><div id="asX" aria-live="polite"></div>', nom);
   if (yechish) testYechish($('asJ'), q[2]); else a[4]($('asJ'));
 }
 window.ASBOBLAR = { sahifa: sahifa, yordam: { L: L, E: E, $: $, xabar: xabar, xatoMatn: xatoMatn, band: band, yukla: yukla, skript: skript, tanla: tanla, zip: zip, pdfLib: pdfLib, pdfJs: pdfJs, nusxa: nusxa, nomsiz: nomsiz, hajm: hajm, kanvas: kanvas, saqla: saqla, oqi: oqi }, ich: { testOqi: testOqi, testKod: testKod, testOch: testOch, testWord: testWord, cvWord: cvWord, oraliq: oraliq, birlashtirPdf: birlashtirPdf, sahifaPdf: sahifaPdf, rasmPdf: rasmPdf, burchakTop: burchakTop, tekisla: tekisla, tozala: tozala, qolSahifalar: qolSahifalar, QOL: QOL } };

@@ -38,6 +38,12 @@
     'Faylni tayyorlab bo‘lmadi. Internetni tekshirib, qayta bosing.': ['Не удалось подготовить файл. Проверьте интернет и нажмите снова.', 'Could not make the file. Check your connection and tap again.'],
     'Fayl tayyorlanmoqda…': ['Готовим файл…', 'Making the file…'],
     'Bu telefonda Telegramga to‘g‘ridan-to‘g‘ri faqat PDF ketadi. Word va taqdimotni yuklab, Telegramda 📎 → Fayl orqali yuboring.': ['На этом телефоне напрямую в Telegram уходит только PDF. Word и презентацию скачайте и отправьте через 📎 → Файл.', 'On this phone only the PDF goes straight to Telegram. Download Word and slides, then send them with 📎 → File.'],
+    'Kuniga 1 marta bepul': ['1 раз в день бесплатно', 'Free once a day'],
+    'Kuniga 1 marta bepul.': ['1 раз в день бесплатно.', 'Free once a day.'],
+    'Obunada cheksiz.': ['По подписке без ограничений.', 'Unlimited with a subscription.'],
+    'Obuna bo‘lish': ['Оформить подписку', 'Subscribe'],
+    'Bugungi bepul imkoniyat ishlatildi.': ['Бесплатная попытка на сегодня использована.', 'You have used today’s free try.'],
+    'Ertaga yana 1 marta bepul, obunada cheksiz.': ['Завтра снова 1 раз бесплатно, по подписке без ограничений.', 'Free once again tomorrow, unlimited with a subscription.'],
     'Yozish va ko‘rish bepul, faylni yuklab olish va yuborish obunada.': ['Писать и смотреть бесплатно, скачивание и отправка файла по подписке.', 'Writing and viewing are free; downloading and sending need a subscription.'],
     'Bu yerda yozganingiz Chrome’ga o‘zi o‘tmaydi: Chrome’da ochib, yozishni o‘sha yerda boshlang.': ['Написанное здесь само в Chrome не перейдёт: откройте в Chrome и пишите там.', 'What you write here will not move to Chrome by itself: open in Chrome and write there.'],
     'Ulashib bo‘lmadi. «Qoralamani faylga saqlash»ni bosing.': ['Не удалось поделиться. Нажмите «Сохранить черновик в файл».', 'Could not share. Press “Save the draft to a file”.'],
@@ -1120,6 +1126,20 @@
   /* Obunachilar uchun: taqdimot va fayl sozlamalari (bepul nusxada qulf ko‘rsatiladi) */
   function obuna() { return !!(window.QULF && QULF.ochiq); }
   function qulfTugma(nom) { return '<a class="tugma ikkinchi mq-obuna" href="#/ilmiy/obuna">🔒 ' + T(nom) + ' · ' + T('obunada') + '</a>'; }
+  /* Obunadagi vositalar: obunasiz kuniga 1 marta. kalit — ishning o‘zi: shu ishni qayta olish sanalmaydi */
+  function sinovKun() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function sinovXesh(s) { var h = 5381; s = String(s); for (var i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+  function obunaBlok() { return window.QULF ? QULF.blok() : ''; }
+  var sinov = {
+    mumkin: function (nom, kalit) {
+      if (obuna()) return true;
+      try { var x = JSON.parse(localStorage.getItem('propc-sinov-' + nom)); return !x || x.kun !== sinovKun() || x.ish === sinovXesh(kalit); } catch (e) { return true; }
+    },
+    yoz: function (nom, kalit) { if (obuna()) return; try { localStorage.setItem('propc-sinov-' + nom, JSON.stringify({ kun: sinovKun(), ish: sinovXesh(kalit) })); } catch (e) {} },
+    belgi: function () { return obuna() ? '' : '<em class="sinov-belgi">🔒 ' + T('Kuniga 1 marta bepul') + '</em>'; },
+    izoh: function () { return obuna() ? '' : '<div class="sinov-izoh"><p>🔒 <b>' + T('Kuniga 1 marta bepul.') + '</b> ' + T('Obunada cheksiz.') + '</p><details><summary>' + T('Obuna bo‘lish') + '</summary>' + obunaBlok() + '</details></div>'; },
+    tugadi: function () { return '<div class="sinov-izoh tugadi"><p>🔒 <b>' + T('Bugungi bepul imkoniyat ishlatildi.') + '</b> ' + T('Ertaga yana 1 marta bepul, obunada cheksiz.') + '</p></div>' + obunaBlok(); }
+  };
   function varaqHtml(m) { var X = I(); return hujjat(m).map(function (p) { return p.t || p.b ? '<p class="mq-' + p.u + '">' + (p.b ? '<b>' + X.esc(p.b) + '</b>' : '') + X.esc(p.t) + '</p>' : ''; }).join(''); }
   /* PDF: faqat maqola chop etiladi (brauzerning «PDF sifatida saqlash»i) */
   function chop(m) {
@@ -1152,7 +1172,7 @@
   }
   window.MAQOLA = {
     karta: karta, matn: matnOl, almashtir: gapAlmashtir, manbaQosh: tkManbaQosh,
-    loyihalar: loyihalar, ochLoyiha: ochLoyiha, ochirLoyiha: ochirLoyiha, yangiLoyiha: yangiLoyiha, flush: flush, joriy: oqi, obuna: obuna,
+    loyihalar: loyihalar, ochLoyiha: ochLoyiha, ochirLoyiha: ochirLoyiha, yangiLoyiha: yangiLoyiha, flush: flush, joriy: oqi, obuna: obuna, sinov: sinov,
     api: { yuborUla: yuborUla, yuborTugma: yuborTugma, faylUlashTurlari: faylUlashTurlari, ANDROID_IZOH: ANDROID_IZOH, PDF: PDF, PPTX: PPTX, qulfTugma: qulfTugma, tutuq: tutuq, zip: zip, xml: xml, docxTuzi: docxTuzi, faylYukla: faylYukla, faylNomi: faylNomi, hujjat: hujjat, kalitlar: kalitlar, manbalar: manbalar, DOCX: DOCX },
     sahifa: function (q) {
       yangila();

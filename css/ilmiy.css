@@ -298,3 +298,8 @@ label.mq-fayl{max-width:100%;overflow-wrap:anywhere}
 .tk-savol h2{font-size:19px;margin:10px 0}
 .tk-chiziq{height:6px;background:#e0e7ff;border-radius:99px}
 .tk-chiziq i{display:block;height:100%;background:#1f46ee;border-radius:99px}
+/* Obunadagi vositalar belgisi */
+.sinov-belgi{display:block;width:max-content;max-width:100%;margin-top:6px;font-style:normal;font-weight:700;font-size:12px;border:1px solid var(--chiziq);border-radius:999px;padding:2px 9px;color:var(--matn)}
+.sinov-izoh{border:1px solid var(--chiziq);border-radius:var(--r);background:var(--karta);padding:12px 14px;margin:0 0 14px}
+.sinov-izoh summary{cursor:pointer;font-weight:700;margin-top:6px}
+.sinov-izoh.tugadi{border-color:#f59e0b;margin-top:12px}

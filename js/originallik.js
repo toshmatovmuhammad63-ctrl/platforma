@@ -230,7 +230,7 @@
     var X = I(), esc = X.esc, q0 = qoralamalar(), tanlov = q0.filter(function (x) { return x.id === q; })[0] || q0[0] || null;
     var h = X.yolak([[T('Bosh sahifa'), '#/'], [T('Ilmiy ish bo‘limi'), '#/ilmiy'], [T('Tekshirish va himoya')]]) +
       '<div class="tk"><header class="mavzu-bosh"><h1>' + T('Originallik va himoya savollari') + '</h1><p>' + T('Ko‘chirilgan gaplarni toping, o‘z so‘zingiz bilan yozing va himoyaga tayyorlaning.') + '</p></header>' +
-      '<p class="tk-ogoh">' + T('Bu OTMning rasmiy antiplagiati emas. Matn faqat Vikipediya (o‘zbek, rus yoki ingliz) va siz qo‘ygan manba matni bilan so‘zma-so‘z solishtiriladi. Boshqa saytlar, kitoblar va talabalar ishlari tekshirilmaydi.') + '</p>' +
+      (window.MAQOLA && MAQOLA.sinov ? MAQOLA.sinov.izoh() : '') + '<p class="tk-ogoh">' + T('Bu OTMning rasmiy antiplagiati emas. Matn faqat Vikipediya (o‘zbek, rus yoki ingliz) va siz qo‘ygan manba matni bilan so‘zma-so‘z solishtiriladi. Boshqa saytlar, kitoblar va talabalar ishlari tekshirilmaydi.') + '</p>' +
       (q0.length ? '<div class="tk-tanlov" role="group" aria-label="' + T('Qaysi matn?') + '">' + q0.map(function (x) { return '<button type="button" data-tk="' + x.id + '" aria-pressed="' + (x === tanlov) + '">' + T(x.nom) + '</button>'; }).join('') + '<button type="button" data-tk="" aria-pressed="false">' + T('Boshqa matn') + '</button></div>' : '') +
       '<label class="tk-yorliq" for="tkMatn">' + T('Matn') + '</label><textarea id="tkMatn" rows="9" placeholder="' + esc(T('Ishingiz matnini shu yerga qo‘ying…')) + '">' + esc(tanlov ? tanlov.m.matn : '') + '</textarea>' +
       '<details class="tk-manba"><summary>' + T('Saytdan yoki kitobdan olgan joyingiz bo‘lsa, asl matnini ham qo‘ying (ixtiyoriy)') + '</summary><textarea id="tkManba" rows="5" placeholder="' + esc(T('Manbaning asl matni…')) + '"></textarea></details>' +
@@ -261,6 +261,8 @@
     });
     document.getElementById('tkTekshir').addEventListener('click', function () {
       if (band || !yetarli()) return;
+      var kalit = matnEl.value.trim(), S = window.MAQOLA && MAQOLA.sinov;
+      if (S && !S.mumkin('tekshiruv', kalit)) { holat.textContent = ''; natija.innerHTML = S.tugadi(); natija.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       band = true; natija.innerHTML = '';
       var matn = matnEl.value, qolda = document.getElementById('tkManba').value.trim();
       function qadam(n, jami) { holat.textContent = T('Vikipediyadan qidirilmoqda… {0}/{1}', n, jami); }
@@ -271,6 +273,7 @@
         if (r.xato) holat.textContent = T('Vikipediyaga ulanib bo‘lmadi. Internetni tekshirib, qayta bosing.');
         var manbalar = (qolda ? [{ sarlavha: T('Siz qo‘ygan manba matni'), matn: qolda, url: '' }] : []).concat(r.m);
         if (r.xato && !qolda) return;
+        if (S) S.yoz('tekshiruv', kalit);
         korsat(tahlil(matn, manbalar), manbalar.length, matn);
       });
     });
