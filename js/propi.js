@@ -61,16 +61,16 @@
      Muallifning klon ovozi. Faqat o‘zbekcha interfeysda, faqat foydalanuvchi ekranga tekkanidan keyin chalinadi. */
   var FAYL = 'ovoz/propi.mp3?v=55', OCHIQ = 'platforma-propi-ovoz';
   var JUMLA = {
-    salom: [0, 3.92, 'Salom! Men Propi. Bugungi rejani birga bajaramizmi?'],
-    davom: [3.94, 6.32, 'Zo‘r boshlanish! Davom etamiz.'],
-    bitta: [6.34, 8.64, 'Bitta qoldi, deyarli tayyor!'],
-    bajarildi: [8.66, 11.24, 'Barakalla! Bugungi reja bajarildi.'],
-    ajoyib: [11.24, 12.74, 'Ajoyib natija!'],
-    yana: [12.74, 15.96, 'Xato ham o‘rganishning bir qismi. Yana urinib ko‘ring.'],
-    imtihon: [15.96, 18.44, 'Imtihondan o‘tdingiz, tabriklayman!'],
-    parol: [18.44, 21.46, 'Parol va SMS-kodni hech kimga aytmang.'],
-    saqlash: [21.46, 24.84, 'Ishingizni Ctrl + S bilan tez-tez saqlang.'],
-    qaytarish: [24.84, 27.76, 'Adashsangiz, Ctrl + Z orqaga qaytaradi.']
+    salom: [0, 3.65, 'Salom! Men Propi. Bugungi rejani birga bajaramizmi?'],
+    davom: [3.8, 6.1, 'Zo‘r boshlanish! Davom etamiz.'],
+    bitta: [6.22, 8.45, 'Bitta qoldi, deyarli tayyor!'],
+    bajarildi: [8.52, 11.05, 'Barakalla! Bugungi reja bajarildi.'],
+    ajoyib: [11.17, 12.6, 'Ajoyib natija!'],
+    yana: [12.7, 15.75, 'Xato ham o‘rganishning bir qismi. Yana urinib ko‘ring.'],
+    imtihon: [15.88, 18.2, 'Imtihondan o‘tdingiz, tabriklayman!'],
+    parol: [18.35, 21.32, 'Parol va SMS-kodni hech kimga aytmang.'],
+    saqlash: [21.42, 24.62, 'Ishingizni Ctrl + S bilan tez-tez saqlang.'],
+    qaytarish: [24.72, 27.79, 'Adashsangiz, Ctrl + Z orqaga qaytaradi.']
   };
   var ctx = null, bufer = null, manba = null, tegildi = false;
   document.addEventListener('pointerdown', function () { tegildi = true; }, true);
