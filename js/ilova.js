@@ -1321,7 +1321,7 @@
     h += lndNega() + lndSertifikat() + lndFikrlar();
     h += '<section class="lnd-bolim" id="mavzular"><h2 class="lnd-sarlavha">' + T('Kurslar') + '</h2><section class="kurslar">' + P.kurslar.map(kursKarta).join('') + '</section></section>';
     if (!QULF.ochiq) h += '<section class="lnd-bolim" id="narxlar"><h2 class="lnd-sarlavha">' + T('Narxlar') + '</h2><p class="lnd-tavsif">' + T('Bepul sinov doim ochiq. To‘liq platforma uchun qulay rejani tanlang.') + '</p>' + QULF.narxlar() +
-      QULF.oferta() + '<div class="q-tugmalar lnd-markaz"><a class="tugma rozi-yoq" data-sotib data-rozi-kerak aria-disabled="true" href="' + QULF.havola + '"' + (QULF.server ? '' : ' target="_blank" rel="noopener"') + '>' + T('Telegram orqali obuna bo‘lish') + '</a><a class="tugma ikkinchi" href="' + QULF.kodHavola + '">' + T('Kodim bor') + '</a></div></section>';
+      QULF.oferta() + '<div class="q-tugmalar lnd-markaz"><a class="tugma ikkinchi" href="' + QULF.kodHavola + '">' + T('Kodim bor') + '</a></div></section>';
     h += lndSavollar();
     h += arizaHtml(bot);
     h += '<footer class="lnd-past"><div class="lp-ich"><div class="lp-brend"><span class="logo"><span class="logo-belgi" aria-hidden="true"><img src="rasm/belgi-192.png?v=53" alt="" width="40" height="40"></span><span class="logo-matn"><b>Pro<span>PC</span><i>.uz</i></b><small>' + esc(T(P.shior)) + '</small></span></span>' +

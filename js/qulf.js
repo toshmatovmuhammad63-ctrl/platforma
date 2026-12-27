@@ -33,26 +33,18 @@
     var R = Q.rejalar, eng = R.length > 2 ? 1 : -1;
     return '<div class="narxlar">' + R.map(function (r, i) {
       var oy = r.kun ? Math.max(1, Math.round(r.kun / 30)) : 0;
-      return '<div class="narx' + (i === eng ? ' tavsiya' : '') + '">' + (i === eng ? '<span class="narx-nishon">' + T('Eng qulay') + '</span>' : '') +
+      var y = 'obuna_' + r.kun;
+      return '<a class="narx' + (i === eng ? ' tavsiya' : '') + '" data-sotib="' + y + '" href="https://t.me/' + BOT.split('?')[0] + '?start=' + y + '" target="_blank" rel="noopener">' + (i === eng ? '<span class="narx-nishon">' + T('Eng qulay') + '</span>' : '') +
         '<span class="narx-nom">' + esc(rejaNomi(r)) + '</span><b class="narx-son">' + som(r.narx) + '</b>' +
-        (oy > 1 ? '<span class="narx-oy">' + T('oyiga {0}', som(Math.round(r.narx / oy / 100) * 100)) + '</span>' : '<span class="narx-oy">' + (r.kun ? T('{0} kun', r.kun) : '&nbsp;') + '</span>') + '</div>';
+        (oy > 1 ? '<span class="narx-oy">' + T('oyiga {0}', som(Math.round(r.narx / oy / 100) * 100)) + '</span>' : '<span class="narx-oy">' + (r.kun ? T('{0} kun', r.kun) : '&nbsp;') + '</span>') + '<span class="narx-tanla">' + T('Obuna bo‘lish') + ' →</span></a>';
     }).join('') + '</div>';
   };
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-  /* Ommaviy oferta havolasi — sotib olish tugmalari yonida */
-  /* Xaridor avval ofertani o‘qib, «roziman» belgisini qo‘yadi — shundan keyingina obuna tugmasi ishlaydi */
-  Q.oferta = function () { return '<label class="oferta-rozi"><input type="checkbox" data-oferta-rozi> <span>' + T('{0} shartlarini o‘qidim va roziman', '<a href="oferta.html" target="_blank" rel="noopener">' + T('Ommaviy oferta') + '</a>') + '</span></label>'; };
-  function roziJoy(el) { return el.closest('.qulf-karta, .qulf-blok, #narxlar') || document; }
-  function roziYangila(joy) { var c = joy.querySelector('[data-oferta-rozi]'), ok = !c || c.checked; Array.prototype.forEach.call(joy.querySelectorAll('[data-rozi-kerak]'), function (a) { a.classList.toggle('rozi-yoq', !ok); a.setAttribute('aria-disabled', ok ? 'false' : 'true'); }); }
-  document.addEventListener('change', function (e) { if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-oferta-rozi')) { var j = roziJoy(e.target); j.classList.remove('rozi-eslat'); roziYangila(j); } });
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('[data-rozi-kerak]'); if (!a) return;
-    var j = roziJoy(a), c = j.querySelector('[data-oferta-rozi]');
-    if (c && !c.checked) { e.preventDefault(); e.stopImmediatePropagation(); j.classList.remove('rozi-eslat'); void j.offsetWidth; j.classList.add('rozi-eslat'); c.focus(); }
-  }, true);
+  /* Tarif bosilganda bot shu rejaning to‘lov qadamlarini ko‘rsatadi; ofertaga rozilik botda olinadi */
+  Q.oferta = function () { return '<p class="narx-oferta">' + T('Rejani bosing: Telegram botda to‘lov qadamlari ochiladi.') + ' <a href="oferta.html" target="_blank" rel="noopener">' + T('Ommaviy oferta') + '</a></p>'; };
   function tugmalar() {
-    return Q.oferta() + '<div class="qadam-tugmalar"><a class="tugma rozi-yoq" data-sotib data-rozi-kerak aria-disabled="true" href="' + (server ? 'sotib' : 'https://t.me/' + BOT) + '"' + (server ? '' : ' target="_blank" rel="noopener"') + '>' + T('Telegram orqali obuna bo‘lish') + '</a><a class="tugma ikkinchi" href="' + Q.kodHavola + '">' + T('Kodim bor') + '</a><a class="tugma ikkinchi" href="#/ariza">' + T('Ariza qoldirish') + '</a></div>';
+    return Q.oferta() + '<div class="qadam-tugmalar"><a class="tugma ikkinchi" href="' + Q.kodHavola + '">' + T('Kodim bor') + '</a><a class="tugma ikkinchi" href="#/ariza">' + T('Ariza qoldirish') + '</a></div>';
   }
   /* Bosh sahifa va kurs sahifasidagi taklif */
   Q.karta = function () {
@@ -70,7 +62,7 @@
   /* Telegram ichida havola botning o‘zida ochilsin */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-sotib]'), t = window.TelegramWebviewProxy;
-    if (a && t && t.postEvent) { e.preventDefault(); t.postEvent('web_app_open_tg_link', JSON.stringify({ path_full: '/' + BOT })); }
+    if (a && t && t.postEvent) { e.preventDefault(); var y = a.getAttribute('data-sotib'); t.postEvent('web_app_open_tg_link', JSON.stringify({ path_full: '/' + (y ? BOT.split('?')[0] + '?start=' + y : BOT) })); }
   });
 
   function tozala() {

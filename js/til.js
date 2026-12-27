@@ -325,6 +325,7 @@
     'Eng qulay': ['Выгодно', 'Best value'],
     'oyiga {0}': ['{0} в месяц', '{0} per month'],
     'Telegram orqali obuna bo‘lish': ['Оформить в Telegram', 'Subscribe via Telegram'],
+    'Rejani bosing: Telegram botda to‘lov qadamlari ochiladi.': ['Нажмите на тариф: в Telegram-боте откроются шаги оплаты.', 'Tap a plan: the payment steps open in the Telegram bot.'],
     'To‘lov tasdiqlangach, bot kirish kodini yuboradi. Kodni «Kodim bor» tugmasi orqali kiriting.':
       ['После подтверждения оплаты бот пришлёт код. Введите его через кнопку «У меня есть код».', 'After payment is confirmed, the bot sends a code. Enter it with “I have a code”.'],
     'Mavzu tartibi': ['Порядок темы', 'Topic steps'],
