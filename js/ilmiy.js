@@ -16,6 +16,7 @@
     'Tayyor mavzular va qoliplar': ['Готовые темы и шаблоны', 'Topic ideas and templates'],
     '15 fan bo‘yicha mavzu g‘oyalari va 4 xil maqola qolipi.': ['Идеи тем по 15 предметам и 4 шаблона статьи.', 'Topic ideas for 15 subjects and 4 article templates.'],
     'Namuna maqola': ['Пример статьи', 'Sample article'],
+    'Imlo, tinish va bosh harflarni bir bosishda tuzating, Ö Ğ Ş Ç ga o‘giring.': ['Исправьте орфографию, знаки и заглавные буквы одним касанием и переведите в Ö Ğ Ş Ç.', 'Fix spelling, punctuation and capitals in one tap and convert to Ö Ğ Ş Ç.'],
     'Har bo‘lim qanday yozilishini ko‘rsatadi.': ['Показывает, как пишется каждый раздел.', 'Shows how each section is written.'],
     'Kurs ishi va diplom qoliplari': ['Шаблоны курсовой и диплома', 'Coursework and thesis templates'],
     'Titul varag‘i, mundarija va boblar tayyor Word faylda.': ['Титульный лист, содержание и главы в готовом Word-файле.', 'Title page, contents and chapters in a ready Word file.'],
@@ -90,7 +91,9 @@
   var BOLIM = [
     ['#/maqola', '✍️', 'Maqola ustaxonasi', 'Bo‘limma-bo‘lim yozing, tekshiring va Word fayl oling.'],
     ['#/formatlash', '🧩', 'Tayyor ishni qolipga solish', 'Word yoki PDF yuklang: maqola, loyiha, mustaqil yoki kurs ishi ko‘rinishida oling.'],
+    ['#/tuzatish', '✅', 'Xatolarni tuzatish va yangi alifbo', 'Imlo, tinish va bosh harflarni bir bosishda tuzating, Ö Ğ Ş Ç ga o‘giring.'],
     ['#/mavzular', '💡', 'Tayyor mavzular va qoliplar', '15 fan bo‘yicha mavzu g‘oyalari va 4 xil maqola qolipi.'],
+    ['#/materiallar', '📁', 'Tayyor materiallar', 'Bo‘sh andozalar, namunalar va taqdimot dizaynlari.'],
     ['#/namuna', '👀', 'Namuna maqola', 'Har bo‘lim qanday yozilishini ko‘rsatadi.'],
     ['#/kursishi', '🎓', 'Kurs ishi va diplom qoliplari', 'Titul varag‘i, mundarija va boblar tayyor Word faylda.'],
     ['#/loyihalar', '🗂', 'Loyihalarim', 'Bir nechta maqolani alohida saqlang va davom ettiring.'],
@@ -100,7 +103,8 @@
   ];
   function bolimSahifa() {
     I().sahifa(I().yolak([[T('Bosh sahifa'), '#/'], [T('Ilmiy ish bo‘limi')]]) + bosh(T('Ilmiy ish bo‘limi'), T('Mavzu tanlashdan taqdimotgacha: hammasi bir joyda.')) +
-      [['Yozish va rasmiylashtirish', BOLIM.slice(0, 6)], ['Tadqiqot vositalari', BOLIM.slice(6)]].map(function (g) { return '<h2 class="bolim-yorliq">' + T(g[0]) + '</h2><div class="il-kartalar">' + g[1].map(function (b) { return '<a class="il-karta" href="' + b[0] + '"><span aria-hidden="true">' + b[1] + '</span><strong>' + T(b[2]) + '</strong><small>' + T(b[3]) + '</small></a>'; }).join('') + '</div>'; }).join(''), T('Ilmiy ish bo‘limi'));
+      [['Yozish va rasmiylashtirish', BOLIM.slice(0, 8)], ['Tadqiqot vositalari', BOLIM.slice(8)]].map(function (g) { return '<h2 class="bolim-yorliq">' + T(g[0]) + '</h2><div class="il-kartalar">' + g[1].map(function (b) { var k = '<a class="il-karta" href="' + b[0] + '"><span aria-hidden="true">' + b[1] + '</span><strong>' + T(b[2]) + '</strong><small>' + T(b[3]) + '</small></a>';
+        return b[0] === '#/maqola' && window.YOZAMIZ ? '<div class="il-maqola">' + k + YOZAMIZ.tugma() + '</div>' : k; }).join('') + '</div>'; }).join(''), T('Ilmiy ish bo‘limi'));
   }
 
   /* ---------- Mavzular va maqola qoliplari ---------- */
@@ -240,13 +244,20 @@
     X.sahifa(yol(T('Kurs ishi va diplom qoliplari')) + bosh(T('Kurs ishi va diplom qoliplari'), T('Kerakli joylarni yozing. Word faylda titul, mundarija va boblar tayyor bo‘ladi; [..] joylarni Word’da to‘ldirasiz.')) +
       '<form id="ilKI" class="il-forma"><label class="mq-kichik"><span>' + T('Ish turi') + '</span><select name="tur"><option value="kurs">' + T('Kurs ishi') + '</option><option value="bmi">' + T('Bitiruv malakaviy ishi (diplom)') + '</option></select></label>' +
       KI_MAYDON.map(function (m) { return '<label class="mq-kichik"><span>' + T(m[1]) + '</span><input type="text" name="' + m[0] + '" autocomplete="off"></label>'; }).join('') +
-      (M().obuna() ? '<button type="submit" class="tugma katta">⬇ ' + T('Word qolipni yuklab olish') + '</button>' : '<button type="submit" class="tugma katta">👁 ' + T('Qolipni ko‘rish') + '</button>') + '<p class="mq-xabar" id="mqXabar" role="status"></p></form>' +
+      (M().obuna() ? '<button type="submit" class="tugma katta">⬇ ' + T('Word qolipni yuklab olish') + '</button>' + (M().api.faylUlashTurlari().docx ? M().api.yuborTugma('kiYubor', 'Word faylni Telegramga yuborish') : '') : '<button type="submit" class="tugma katta">👁 ' + T('Qolipni ko‘rish') + '</button>') + '<p class="mq-xabar" id="mqXabar" role="status"></p></form>' +
+      (M().obuna() && navigator.share && !M().api.faylUlashTurlari().docx ? '<p class="mq-izoh">' + T(M().api.ANDROID_IZOH) + '</p>' : '') +
       (M().obuna() ? '' : '<p class="mq-izoh">' + T('Ko‘rish bepul, yuklab olish obunada.') + ' ' + M().api.qulfTugma('Word qolipni yuklab olish') + '</p><div id="kiKor" class="fl-yopiq"></div>') + '<p class="mq-izoh">' + T('Qolip hozircha o‘zbek tilida. Kafedrangizning rasmiy namunasi bo‘lsa, unga moslang.') + '</p>', T('Kurs ishi va diplom qoliplari'));
     var f = document.getElementById('ilKI');
+    function qiymat() { var v = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) v[el.name] = el.value.trim(); }); return v; }
+    function faylNom(v) { return (v.tur === 'bmi' ? 'BMI' : 'Kurs_ishi') + '_qolip.docx'; }
+    var ky = document.getElementById('kiYubor');
+    if (ky) {
+      var unut = M().api.yuborUla(ky, function () { var v = qiymat(); return new File([kursIshiFayl(v)], faylNom(v), { type: M().api.DOCX }); }, document.getElementById('mqXabar'));
+      f.addEventListener('input', unut); f.addEventListener('change', unut);
+    }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var v = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) v[el.name] = el.value.trim(); });
-      var nom = (v.tur === 'bmi' ? 'BMI' : 'Kurs_ishi') + '_qolip.docx';
+      var v = qiymat(), nom = faylNom(v);
       if (!M().obuna()) {
         /* bepul: faqat ekranda ko‘rsatiladi */
         var kor = document.getElementById('kiKor'), A = M().api, qism = A.zip(A.docxTuzi(kursIshiQismi(v), { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, 'uz', KI_USLUB));
@@ -323,7 +334,14 @@
     var mw = 10515600, mh = 4846320, k = Math.min(mw / (r.w * 12700), mh / (r.h * 12700)), cx = Math.round(r.w * 12700 * k), cy = Math.round(r.h * 12700 * k);
     return '<p:pic><p:nvPicPr><p:cNvPr id="4" name="rasm"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="' + (838200 + Math.round((mw - cx) / 2)) + '" y="1554480"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>';
   }
+  /* slayd dizaynlari: fon, birinchi slayd foni, ranglar */
+  var DIZAYN = {
+    kok: { nom: 'Ko‘k', fon: '', boshFon: '0C22A8', boshSarl: 'FFFFFF', boshMatn: 'D5DEFC', chiziq: '1F46EE', sarl: '0C22A8', matn: '1F2937' },
+    yashil: { nom: 'Yashil', fon: 'F0FDF4', boshFon: '065F46', boshSarl: 'FFFFFF', boshMatn: 'D1FAE5', chiziq: '059669', sarl: '065F46', matn: '1F2937' },
+    toq: { nom: 'To‘q', fon: '0F172A', boshFon: '1E293B', boshSarl: 'FFFFFF', boshMatn: 'CBD5E1', chiziq: 'F59E0B', sarl: 'FBBF24', matn: 'F1F5F9' }
+  };
   function pptxQism(m, tayyor) {
+    var dz = DIZAYN[m.dizayn] || DIZAYN.kok;
     var xml = M().api.xml, l = tayyor || slaydlar(m), lang = { uz: 'uz-Latn-UZ', ru: 'ru-RU', en: 'en-US' }[m.til] || 'uz-Latn-UZ';
     var CT = 'application/vnd.openxmlformats-officedocument.';
     var f = [
@@ -341,14 +359,14 @@
     l.forEach(function (s, i) {
       var t = BOSH_DARAXT;
       if (s.bosh) {
-        t += shakl(2, 0, 0, 12192000, 6858000, '', '0C22A8') +
-          shakl(3, 914400, 1371600, 10363200, 2560320, matnQutisi(xml, [s.sarlavha], { sz: s.sarlavha.length > 80 ? 3200 : 4000, b: 1, rang: 'FFFFFF', algn: 'ctr', anchor: 'b', lang: lang })) +
-          shakl(4, 914400, 4297680, 10363200, 1645920, matnQutisi(xml, s.bandlar, { sz: 2000, rang: 'D5DEFC', algn: 'ctr', lang: lang }));
+        t += shakl(2, 0, 0, 12192000, 6858000, '', dz.boshFon) +
+          shakl(3, 914400, 1371600, 10363200, 2560320, matnQutisi(xml, [s.sarlavha], { sz: s.sarlavha.length > 80 ? 3200 : 4000, b: 1, rang: dz.boshSarl, algn: 'ctr', anchor: 'b', lang: lang })) +
+          shakl(4, 914400, 4297680, 10363200, 1645920, matnQutisi(xml, s.bandlar, { sz: 2000, rang: dz.boshMatn, algn: 'ctr', lang: lang }));
       } else {
         var uz = s.bandlar.join(' ').length;
-        t += shakl(2, 0, 0, 228600, 6858000, '', '1F46EE') +
-          shakl(3, 838200, 365760, 10515600, 914400, matnQutisi(xml, [s.sarlavha], { sz: 3200, b: 1, rang: '0C22A8', anchor: 'b', lang: lang })) +
-          (s.jadval ? jadvalShakl(s.jadval, lang) : s.rasm ? rasmShakl(s.rasm) : shakl(4, 838200, 1554480, 10515600, 4846320, matnQutisi(xml, s.bandlar, { sz: uz > 420 ? 1600 : uz > 240 ? 2000 : 2400, rang: '1F2937', bullet: true, lang: lang })));
+        t += (dz.fon ? shakl(5, 0, 0, 12192000, 6858000, '', dz.fon) : '') + shakl(2, 0, 0, 228600, 6858000, '', dz.chiziq) +
+          shakl(3, 838200, 365760, 10515600, 914400, matnQutisi(xml, [s.sarlavha], { sz: 3200, b: 1, rang: dz.sarl, anchor: 'b', lang: lang })) +
+          (s.jadval ? jadvalShakl(s.jadval, lang) : s.rasm ? rasmShakl(s.rasm) : shakl(4, 838200, 1554480, 10515600, 4846320, matnQutisi(xml, s.bandlar, { sz: uz > 420 ? 1600 : uz > 240 ? 2000 : 2400, rang: dz.matn, bullet: true, lang: lang })));
       }
       f.push(['ppt/slides/slide' + (i + 1) + '.xml', XH + '<p:sld ' + PNS + '><p:cSld><p:spTree>' + t + '</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>']);
       var bog = [['slideLayout', '../slideLayouts/slideLayout1.xml']];
@@ -379,6 +397,6 @@
       if (bet === 'ilmiy' && q[1] === 'obuna') return obunaSahifa();
       bolimSahifa();
     },
-    ich: { slaydlar: slaydlar, pptxQism: pptxQism, kursIshiQismi: kursIshiQismi, kursIshiFayl: kursIshiFayl }
+    ich: { USLUB: KI_USLUB, slaydlar: slaydlar, pptxQism: pptxQism, DIZAYN: DIZAYN, kursIshiQismi: kursIshiQismi, kursIshiFayl: kursIshiFayl }
   };
 })();

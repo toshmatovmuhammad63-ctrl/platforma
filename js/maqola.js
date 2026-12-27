@@ -28,7 +28,19 @@
     'Gapni tanlang, bo‘sh joylarni to‘ldiring va «Matnga qo‘shish»ni bosing.': ['Выберите фразу, заполните пропуски и нажмите «Добавить в текст».', 'Pick a sentence, fill in the blanks and press “Add to text”.'],
     'Matnga qo‘shish': ['Добавить в текст', 'Add to text'],
     'Faylni olish': ['Получить файл', 'Get the file'],
-    'Faylni ulashish': ['Поделиться файлом', 'Share the file'],
+    'Word faylni Telegramga yuborish': ['Отправить Word в Telegram', 'Send the Word file to Telegram'],
+    'PDF faylni Telegramga yuborish': ['Отправить PDF в Telegram', 'Send the PDF to Telegram'],
+    'Taqdimotni Telegramga yuborish': ['Отправить презентацию в Telegram', 'Send the slides to Telegram'],
+    'Fayllarni Telegramga yuborish': ['Отправка файлов в Telegram', 'Send files to Telegram'],
+    'Matnni ulashish va nusxalash': ['Поделиться и копировать текст', 'Share and copy the text'],
+    'Fayl tayyor. Yuborish uchun yana bir marta bosing.': ['Файл готов. Нажмите ещё раз, чтобы отправить.', 'The file is ready. Tap once more to send.'],
+    'Yuborib bo‘lmadi. Faylni yuklab, Telegramda 📎 → Fayl orqali yuboring.': ['Не удалось отправить. Скачайте файл и отправьте в Telegram через 📎 → Файл.', 'Could not send. Download the file and send it in Telegram with 📎 → File.'],
+    'Faylni tayyorlab bo‘lmadi. Internetni tekshirib, qayta bosing.': ['Не удалось подготовить файл. Проверьте интернет и нажмите снова.', 'Could not make the file. Check your connection and tap again.'],
+    'Fayl tayyorlanmoqda…': ['Готовим файл…', 'Making the file…'],
+    'Bu telefonda Telegramga to‘g‘ridan-to‘g‘ri faqat PDF ketadi. Word va taqdimotni yuklab, Telegramda 📎 → Fayl orqali yuboring.': ['На этом телефоне напрямую в Telegram уходит только PDF. Word и презентацию скачайте и отправьте через 📎 → Файл.', 'On this phone only the PDF goes straight to Telegram. Download Word and slides, then send them with 📎 → File.'],
+    'Yozish va ko‘rish bepul, faylni yuklab olish va yuborish obunada.': ['Писать и смотреть бесплатно, скачивание и отправка файла по подписке.', 'Writing and viewing are free; downloading and sending need a subscription.'],
+    'Bu yerda yozganingiz Chrome’ga o‘zi o‘tmaydi: Chrome’da ochib, yozishni o‘sha yerda boshlang.': ['Написанное здесь само в Chrome не перейдёт: откройте в Chrome и пишите там.', 'What you write here will not move to Chrome by itself: open in Chrome and write there.'],
+    'Ulashib bo‘lmadi. «Qoralamani faylga saqlash»ni bosing.': ['Не удалось поделиться. Нажмите «Сохранить черновик в файл».', 'Could not share. Press “Save the draft to a file”.'],
     'Matnni ulashish (Telegram va boshqalar)': ['Поделиться текстом (Telegram и др.)', 'Share the text (Telegram and others)'],
     'Ulashib bo‘lmadi. «Matnni nusxalash»ni bosing.': ['Не удалось поделиться. Нажмите «Скопировать текст».', 'Could not share. Press “Copy the text”.'],
     'Fayl tayyor: {0}. «Yuklab olishlar» (Downloads) papkasidan Word, WPS Office yoki Google Docs bilan oching.': ['Файл готов: {0}. Откройте из «Загрузок» в Word, WPS Office или Google Docs.', 'File ready: {0}. Open it from Downloads with Word, WPS Office or Google Docs.'],
@@ -887,7 +899,7 @@
     var h = X.yolak([[T('Bosh sahifa'), '#/'], [T('Maqola ustaxonasi')]]) + '<div class="mq mq-ikki">' + yonPanel(n, hl) + '<div class="mq-asos"><header class="mq-bosh"><p class="mq-qayer">' + T('{0}-qadam, {1} tadan: {2}', n, JAMI, T(NOM[n - 1])) + '</p><h1>' + T(NOM[n - 1]) + '</h1>' +
       '<nav class="mq-qadamlar">' + NOM.map(function (x, i) { return '<a href="#/maqola/' + (i + 1) + '"' + (i + 1 === n ? ' aria-current="step"' : '') + ' class="' + hl[i] + '" aria-label="' + (i + 1) + '. ' + T(x) + '"></a>'; }).join('') + '</nav><p class="mq-tayyor-son">' + T('Tayyor: {0} / {1}', tayyorSon, JAMI) + '</p></header>';
     if (n === 1) {
-      h += ichOgoh(T('Yozishni boshlashdan oldin Chrome’da oching: shunda Word fayl yuklanadi.')) + (ochildi ? '<p class="mq-ochildi" role="status">' + T('Qoralama fayldan ochildi ✓') + '</p>' : '') + nimaQiladi() + '<p class="mq-yordamlar"><a href="#/mavzular">💡 ' + T('Tayyor mavzular') + '</a><a href="#/namuna">👀 ' + T('Namuna maqola') + '</a><a href="#/loyihalar">🗂 ' + T('Loyihalarim') + '</a></p>' + maydon(m, 'mavzu', 'Maqola mavzusi (sarlavha)', 'qator', 'Masalan: uyqu vaqtining talabalar diqqatiga ta’siri') + qoliplar(m, 'mavzu') + maydon(m, 'muallif', 'Ism va familiya', 'qator') +
+      h += ichOgoh(T('Yozishni boshlashdan oldin Chrome’da oching: shunda Word fayl yuklanadi.')) + (ochildi ? '<p class="mq-ochildi" role="status">' + T('Qoralama fayldan ochildi ✓') + '</p>' : '') + (window.YOZAMIZ ? YOZAMIZ.tugma() : '') + nimaQiladi() + '<p class="mq-yordamlar"><a href="#/mavzular">💡 ' + T('Tayyor mavzular') + '</a><a href="#/namuna">👀 ' + T('Namuna maqola') + '</a><a href="#/loyihalar">🗂 ' + T('Loyihalarim') + '</a></p>' + maydon(m, 'mavzu', 'Maqola mavzusi (sarlavha)', 'qator', 'Masalan: uyqu vaqtining talabalar diqqatiga ta’siri') + qoliplar(m, 'mavzu') + maydon(m, 'muallif', 'Ism va familiya', 'qator') +
         maydon(m, 'joy', 'O‘qish yoki ish joyi', 'qator', 'Masalan: Toshkent davlat pedagogika universiteti, 2-kurs') + maydon(m, 'rahbar', 'Ilmiy rahbar (bo‘lmasa, bo‘sh qoldiring)', 'qator') +
         '<div class="mq-maydon"><label for="mq-til">' + T('Maqola qaysi tilda yozilyapti?') + '</label><select id="mq-til" data-k="til">' + [['uz', 'O‘zbekcha'], ['ru', 'Русский'], ['en', 'English']].map(function (t) { return '<option value="' + t[0] + '"' + (m.til === t[0] ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select><div class="mq-ostida"><span class="mq-saqlandi" role="status">' + T('Yozganingiz o‘zi saqlanadi.') + '</span></div></div>' +
         '<div class="mq-bor"><p class="mq-izoh">' + T('Qoralama faylingiz bormi?') + '</p>' + faylTanlash() + '<div id="mqOchXabar" role="status"></div></div>';
@@ -907,6 +919,11 @@
     ogohUla();
     iboraUla();
     ochUla();
+    /* har yozish maydoni ostida: xatolarni tuzatish va yangi alifbo. Manbalar asl holicha qoladi */
+    if (window.IMLO) Array.prototype.forEach.call(document.querySelectorAll('.mq-maydon textarea[data-k]'), function (el) {
+      var k = el.getAttribute('data-k');
+      IMLO.qurol(el, { til: function () { return m.til; }, imlo: k !== 'manba', katta: k !== 'manba' && k !== 'kalit', alifbo: k !== 'manba', keyin: el.parentNode.querySelector('.mq-ostida') || el });
+    });
   }
   /* Yozish maydoni matnga qarab cho‘ziladi */
   function boy(el) { if (el.tagName !== 'TEXTAREA') return; el.style.height = 'auto'; if (el.scrollHeight) el.style.height = (el.scrollHeight + 4) + 'px'; }
@@ -973,32 +990,60 @@
     });
   }
 
-  function ulashsaBoladi(m) {
-    /* Android Chrome .docx faylni ulashishga ruxsat bermaydi, iPhone’da mumkin */
-    if (!/iPad|iPhone|iPod/.test(navigator.userAgent) || !navigator.canShare || !window.File) return null;
-    var f = new File(zip(docxQism(m)), faylNomi(m), { type: DOCX });
-    return navigator.canShare({ files: [f] }) ? f : null;
+  /* ---------- Tayyor faylni Telegramga (telefonning «Ulashish» oynasi) ----------
+     Android Chrome faqat PDF (rasm, matn) fayllarini ulashtiradi, .docx va .pptx ni emas; iPhone hammasini. */
+  var PDF = 'application/pdf', PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
+  function ulashaOladi(nom, tur) {
+    if (!navigator.share || !navigator.canShare || !window.File) return false;
+    try { return navigator.canShare({ files: [new File(['x'], nom, { type: tur })] }); } catch (e) { return false; }
   }
+  function faylUlashTurlari() { return { docx: ulashaOladi('a.docx', DOCX), pdf: ulashaOladi('a.pdf', PDF), pptx: ulashaOladi('a.pptx', PPTX) }; }
+  /* tayyorla(): File yoki File beradigan Promise. Qaytaradi: tayyorlangan faylni unutish */
+  function yuborUla(b, tayyorla, xabar) {
+    var fayl = null, band = false;
+    function ayt(t) { xabar.textContent = t; if (xabar.scrollIntoView) xabar.scrollIntoView({ block: 'nearest' }); }
+    function ulash() {
+      navigator.share({ files: [fayl] }).then(function () { ayt(''); }, function (e) {
+        if (e && e.name === 'AbortError') return;
+        /* uzoq tayyorlansa, brauzer yana bir bosishni so‘raydi */
+        ayt(e && e.name === 'NotAllowedError' ? T('Fayl tayyor. Yuborish uchun yana bir marta bosing.') : T('Yuborib bo‘lmadi. Faylni yuklab, Telegramda 📎 → Fayl orqali yuboring.'));
+      });
+    }
+    b.addEventListener('click', function () {
+      if (fayl) return ulash();
+      if (band) return;
+      function xato(e) { band = false; if (window.console) console.error(e); ayt(T('Faylni tayyorlab bo‘lmadi. Internetni tekshirib, qayta bosing.')); }
+      var r; try { r = tayyorla(); } catch (e) { return xato(e); }
+      if (!r.then) { fayl = r; return ulash(); }
+      band = true; ayt(T('Fayl tayyorlanmoqda…'));
+      r.then(function (f) { band = false; fayl = f; ayt(''); ulash(); }, xato);
+    });
+    return function () { fayl = null; };
+  }
+  function yuborTugma(id, nom) { return '<button type="button" class="tugma ikkinchi mq-yubor" id="' + id + '">📨 ' + T(nom) + '</button>'; }
+  var ANDROID_IZOH = 'Bu telefonda Telegramga to‘g‘ridan-to‘g‘ri faqat PDF ketadi. Word va taqdimotni yuklab, Telegramda 📎 → Fayl orqali yuboring.';
   function korish() {
     var X = I(), m = oqi(), t = tekshir(m), yoq = t.filter(function (x) { return !x[0]; }), bor = t.filter(function (x) { return x[0]; });
     function qator(x) { return '<li class="' + (x[0] ? 'ok' : 'diqqat') + '"><i aria-hidden="true">' + (x[0] ? '✓' : '!') + '</i><span>' + X.esc(x[1]) + '</span>' + (x[0] ? '' : '<a href="#/maqola/' + x[2] + '">' + T(x[3] ? 'Tuzatish' : 'Yozish') + ' →</a>') + '</li>'; }
     var bosh = !yozilganmi(m);
-    var telefon = window.matchMedia && window.matchMedia('(pointer: coarse)').matches, fayl = obuna() && ulashsaBoladi(m), qfayl = null;
+    var telefon = window.matchMedia && window.matchMedia('(pointer: coarse)').matches, yb = faylUlashTurlari(), qfayl = null;
+    var yubor = obuna() && (yb.docx || yb.pdf || yb.pptx);
     if (telefon && navigator.canShare && window.File) { var qf = new File([qoralamaMatn(m)], qoralamaNomi(m), { type: 'text/plain' }); if (navigator.canShare({ files: [qf] })) qfayl = qf; }
     var h = X.yolak([[T('Bosh sahifa'), '#/'], [T('Maqola ustaxonasi'), '#/maqola/' + JAMI], [T('Tekshiruv')]]) + '<div class="mq mq-korish"><header class="mq-bosh"><h1>' + T('Maqolangizni tekshiring') + '</h1></header>' +
       (window.PROPI ? PROPI.ayt(yoq.length ? 'dalda' : 'xursand', T(bosh ? 'Hali boshlanmagan. Birinchi qadamdan boshlang.' : yoq.length ? 'Yaxshi ketyapti. Belgilangan joylarni to‘ldiring.' : 'Maqolangiz tayyor. Ofarin!')) : '') +
       '<div class="mq-korish-ikki"><div>' +
       (yoq.length ? '<h2 class="bolim-yorliq">' + T('Yetishmayotgan joylar: {0} ta', yoq.length) + '</h2><ul class="mq-tekshiruv">' + yoq.map(qator).join('') + '</ul>' : '') +
       (bor.length ? '<details class="mq-tayyor"' + (yoq.length ? '' : ' open') + '><summary>' + T('Tayyor bo‘limlar: {0} ta', bor.length) + '</summary><ul class="mq-tekshiruv">' + bor.map(qator).join('') + '</ul></details>' : '') +
-      ichOgoh(T('Bu yerda fayl yuklanmasligi mumkin. Chrome’da oching. Bu yerda yozganingiz Chrome’ga o‘zi o‘tmaydi: avval «Matnni nusxalash»ni bosing.')) +
+      ichOgoh(T(obuna() ? 'Bu yerda fayl yuklanmasligi mumkin. Chrome’da oching. Bu yerda yozganingiz Chrome’ga o‘zi o‘tmaydi: avval «Matnni nusxalash»ni bosing.' : 'Bu yerda yozganingiz Chrome’ga o‘zi o‘tmaydi: Chrome’da ochib, yozishni o‘sha yerda boshlang.')) +
       '<h2 class="bolim-yorliq">' + T('Faylni olish') + '</h2><div class="mq-yuklash">' + (yoq.length ? '<p class="mq-izoh">' + T('Shunday holida ham faylni yuklab olsangiz bo‘ladi.') + '</p>' : '') +
-      (obuna() ? '<button type="button" class="tugma katta" id="mqWord">⬇ ' + T('Word faylni yuklab olish') + '</button>' : '<p class="mq-izoh">' + T('Yozish va ko‘rish bepul, faylni yuklab olish obunada.') + '</p>' + qulfTugma('Word faylni yuklab olish')) +
+      (obuna() ? '<button type="button" class="tugma katta" id="mqWord">⬇ ' + T('Word faylni yuklab olish') + '</button>' + (yb.docx ? yuborTugma('mqYWord', 'Word faylni Telegramga yuborish') : '') : '<p class="mq-izoh">' + T('Yozish va ko‘rish bepul, faylni yuklab olish va yuborish obunada.') + '</p>' + qulfTugma('Word faylni yuklab olish')) +
       '<p class="mq-xabar" id="mqXabar" role="status"></p>' + (obuna() ? sozlamaHtml(m) : '') +
-      (obuna() ? '<button type="button" class="tugma ikkinchi" id="mqPdf">🖨 ' + T('PDF qilish (chop etish)') + '</button>' : qulfTugma('PDF qilish (chop etish)')) +
-      (window.ILMIY ? (obuna() ? '<button type="button" class="tugma ikkinchi" id="mqPptx">📊 ' + T('Taqdimot (PowerPoint)') + '</button>' : qulfTugma('Taqdimot (PowerPoint)')) : '') +
-      (fayl ? '<button type="button" class="tugma ikkinchi" id="mqFayl">' + T('Faylni ulashish') + '</button>' : '') +
-      (telefon && navigator.share ? '<button type="button" class="tugma ikkinchi" id="mqUlash">' + T('Matnni ulashish (Telegram va boshqalar)') + '</button>' : '') +
-      '<button type="button" class="tugma ikkinchi" id="mqNusxa">' + T('Matnni nusxalash') + '</button></div>' +
+      (obuna() ? '<button type="button" class="tugma ikkinchi" id="mqPdf">🖨 ' + T('PDF qilish (chop etish)') + '</button>' + (yb.pdf && window.CHIQARISH ? yuborTugma('mqYPdf', 'PDF faylni Telegramga yuborish') : '') : qulfTugma('PDF qilish (chop etish)')) +
+      (window.ILMIY ? (obuna() ? '<button type="button" class="tugma ikkinchi" id="mqPptx">📊 ' + T('Taqdimot (PowerPoint)') + '</button>' + (yb.pptx && window.ILMIY.ich ? yuborTugma('mqYPptx', 'Taqdimotni Telegramga yuborish') : '') : qulfTugma('Taqdimot (PowerPoint)')) : '') +
+      (yubor && !yb.docx ? '<p class="mq-izoh">' + T(ANDROID_IZOH) + '</p>' : '') +
+      (obuna() ? (telefon && navigator.share ? '<button type="button" class="tugma ikkinchi" id="mqUlash">' + T('Matnni ulashish (Telegram va boshqalar)') + '</button>' : '') +
+        '<button type="button" class="tugma ikkinchi" id="mqNusxa">' + T('Matnni nusxalash') + '</button>'
+        : qulfTugma('Fayllarni Telegramga yuborish') + qulfTugma('Matnni ulashish va nusxalash')) + '</div>' +
       '<p class="mq-izoh">' + T('Topshirishdan oldin jurnal yoki kafedra talabini tekshiring.') + ' ' + T('Sayt maqolani o‘zi yozmaydi. Plagiat va ilmiy sifatni ham tekshirmaydi: faqat bo‘sh yoki juda qisqa bo‘limlar va havolalarni ko‘rsatadi.') + '</p>' +
       '<p class="mq-yordamlar"><a href="#/loyihalar">🗂 ' + T('Loyihalarim') + '</a></p>' +
       '<section class="mq-kochirish"><h2 class="bolim-yorliq">' + T('Boshqa qurilmada davom ettirish') + '</h2><p class="mq-izoh">' + T('Qoralamani faylga saqlang, o‘zingizga yuboring (masalan, Telegramdagi «Saqlangan xabarlar»ga) va boshqa qurilmada «Fayldan ochish»ni bosing.') + '</p><div class="mq-yuklash">' +
@@ -1016,21 +1061,27 @@
       yuklab(m);
     });
     function ulash(nima) { navigator.share(nima).catch(function (e) { if (!e || e.name !== 'AbortError') xabar.textContent = T('Ulashib bo‘lmadi. «Matnni nusxalash»ni bosing.'); }); }
-    var bf = document.getElementById('mqFayl'), bu = document.getElementById('mqUlash');
-    if (bf) bf.addEventListener('click', function () { ulash({ files: [fayl], title: m.mavzu }); });
+    var bu = document.getElementById('mqUlash'), bn = document.getElementById('mqNusxa'), unut = [];
     if (bu) bu.addEventListener('click', function () { ulash({ title: m.mavzu, text: oddiyMatn(m) }); });
-    document.getElementById('mqNusxa').addEventListener('click', function () { nusxala(oddiyMatn(m), function (ok) { xabar.textContent = T(ok ? 'Nusxalandi ✓' : 'Nusxalab bo‘lmadi.'); }); });
+    if (bn) bn.addEventListener('click', function () { nusxala(oddiyMatn(m), function (ok) { xabar.textContent = T(ok ? 'Nusxalandi ✓' : 'Nusxalab bo‘lmadi.'); }); });
+    function yubor_(id, tayyorla) { var b = document.getElementById(id); if (b) unut.push(yuborUla(b, tayyorla, xabar)); }
+    function docxBayt() { var q = zip(docxQism(m)), u = new Uint8Array(q.reduce(function (s, x) { return s + x.length; }, 0)), j = 0; q.forEach(function (x) { u.set(x, j); j += x.length; }); return u; }
+    var asosNom = faylNomi(m).replace(/\.docx$/, '');
+    yubor_('mqYWord', function () { return new File([docxBayt()], asosNom + '.docx', { type: DOCX }); });
+    yubor_('mqYPdf', function () { return CHIQARISH.pdf(docxBayt()).then(function (p) { return new File([p.blob], asosNom + '.pdf', { type: PDF }); }); });
+    yubor_('mqYPptx', function () { return new File(zip(ILMIY.ich.pptxQism(m)), asosNom + '.pptx', { type: PPTX }); });
     var qx = document.getElementById('mqQXabar'), qb = document.getElementById('mqQYubor');
     document.getElementById('mqSaqla').addEventListener('click', function () {
       qx.textContent = T('Qoralama faylga saqlandi: {0}', qoralamaNomi(m));
       faylYukla(new Blob([qoralamaMatn(m)], { type: 'text/plain' }), qoralamaNomi(m), qx);
     });
-    if (qb) qb.addEventListener('click', function () { navigator.share({ files: [qfayl] }).catch(function (e) { if (!e || e.name !== 'AbortError') qx.textContent = T('Ulashib bo‘lmadi. «Matnni nusxalash»ni bosing.'); }); });
+    if (qb) qb.addEventListener('click', function () { navigator.share({ files: [qfayl] }).catch(function (e) { if (!e || e.name !== 'AbortError') qx.textContent = T('Ulashib bo‘lmadi. «Qoralamani faylga saqlash»ni bosing.'); }); });
     ochUla();
     Array.prototype.forEach.call(document.querySelectorAll('[data-soz]'), function (el) {
       el.addEventListener('change', function () {
         var k = el.getAttribute('data-soz');
         m.sozlama[k] = el.type === 'checkbox' ? el.checked : k === 'hoshiya' ? el.value : +el.value; yoz(m);
+        unut.forEach(function (f) { f(); });
       });
     });
     var bpdf = document.getElementById('mqPdf');
@@ -1087,7 +1138,7 @@
   window.MAQOLA = {
     karta: karta,
     loyihalar: loyihalar, ochLoyiha: ochLoyiha, ochirLoyiha: ochirLoyiha, yangiLoyiha: yangiLoyiha, flush: flush, joriy: oqi, obuna: obuna,
-    api: { qulfTugma: qulfTugma, tutuq: tutuq, zip: zip, xml: xml, docxTuzi: docxTuzi, faylYukla: faylYukla, faylNomi: faylNomi, hujjat: hujjat, kalitlar: kalitlar, manbalar: manbalar, DOCX: DOCX },
+    api: { yuborUla: yuborUla, yuborTugma: yuborTugma, faylUlashTurlari: faylUlashTurlari, ANDROID_IZOH: ANDROID_IZOH, PDF: PDF, PPTX: PPTX, qulfTugma: qulfTugma, tutuq: tutuq, zip: zip, xml: xml, docxTuzi: docxTuzi, faylYukla: faylYukla, faylNomi: faylNomi, hujjat: hujjat, kalitlar: kalitlar, manbalar: manbalar, DOCX: DOCX },
     sahifa: function (q) {
       yangila();
       if (q === 'korish') return korish();
@@ -1096,6 +1147,6 @@
       qadamSahifa(n);
     },
     /* sinov uchun */
-    ich: { manbaUslub: manbaMatn, mualliflar: mualliflar, takrorManba: takrorManba, takrorGap: takrorGap, crossYozuv: crossYozuv, IBORA: IBORA, qoyMatn: qoyMatn, tutuq: tutuq, qoralamaMatn: qoralamaMatn, qoralamaOqi: qoralamaOqi, QOLIP: QOLIP, qolipMatn: qolipMatn, havolalar: havolalar, tekshir: tekshir, docxQism: docxQism, zip: zip, manbaMatn: manbaMatn, hujjat: hujjat, sozSon: sozSon }
+    ich: { doiQidir: doiQidir, manbaUslub: manbaMatn, mualliflar: mualliflar, takrorManba: takrorManba, takrorGap: takrorGap, crossYozuv: crossYozuv, IBORA: IBORA, qoyMatn: qoyMatn, tutuq: tutuq, qoralamaMatn: qoralamaMatn, qoralamaOqi: qoralamaOqi, QOLIP: QOLIP, qolipMatn: qolipMatn, havolalar: havolalar, tekshir: tekshir, docxQism: docxQism, zip: zip, manbaMatn: manbaMatn, hujjat: hujjat, sozSon: sozSon }
   };
 })();

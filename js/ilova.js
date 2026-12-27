@@ -1521,6 +1521,9 @@
     else if (/^(ilmiy|mavzular|namuna|loyihalar|kursishi)$/.test(q[0]) && window.ILMIY) ILMIY.sahifa(q);
     else if (/^(tahlil|sxema|jurnal)$/.test(q[0]) && window.TAHLIL) TAHLIL.sahifa(q[0]);
     else if (q[0] === 'formatlash' && window.FORMATLASH) FORMATLASH.sahifa();
+    else if (q[0] === 'tuzatish' && window.IMLO) IMLO.sahifa();
+    else if (q[0] === 'materiallar' && window.MATERIALLAR) MATERIALLAR.sahifa();
+    else if (q[0] === 'yozamiz' && window.YOZAMIZ) YOZAMIZ.sahifa(q);
     else topilmadi();
   }
   /* ---------- Tepa panel: til tanlash va bildirishnomalar ---------- */

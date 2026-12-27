@@ -602,7 +602,7 @@ function pptx(baytlar, o) {
   return model(baytlar).then(function (mo) {
     return Promise.all(rasmlar(mo).map(rasmTayyor)).then(function () {
       var l = slaydlar(mo, o), m = o.m || {};
-      var qism = window.ILMIY.ich.pptxQism({ til: 'uz', mavzu: l[0].sarlavha, muallif: m.ism || '' }, l);
+      var qism = window.ILMIY.ich.pptxQism({ til: 'uz', mavzu: l[0].sarlavha, muallif: m.ism || '', dizayn: m.dizayn }, l);
       var q = window.FORMATLASH.ich.zipYoz(qism.map(function (x) { return { nom: x[0], data: x[1] }; }));
       return { qismlar: q, slaydlar: l.length };
     });

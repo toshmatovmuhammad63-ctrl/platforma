@@ -195,7 +195,13 @@
   var TOC_QATOR = /(\.{4,}|…{2,}|\t\s*\d{1,3}\s*$)/;
   var IZOHLAR = /^\s*(\d{1,3}-?\s*(rasm|jadval)|rasm\s*\d|jadval\s*\d|рис\.?\s*\d|таблица\s*\d|figure\s*\d|fig\.\s*\d|table\s*\d|\d{1,3}\s*-\s*(ilova))/i;
   function boshSarlavha(t) { t = t.trim(); return t.length < 130 && !TOC_QATOR.test(t) && BOSH_SOZ.test(t); }
-  function kichikSarlavha(t) { t = t.trim(); return t.length < 130 && !TOC_QATOR.test(t) && /^\d{1,2}\.\d{1,2}(\.\d{1,2})?\.?\s*(-\s*§\s*)?\S/.test(t) && !/[;,]$/.test(t) && !/^\d{1,2}\.\d{1,2}\s*[%]/.test(t); }
+  function kichikSarlavha(t) {
+    t = t.trim();
+    if (!(t.length < 130 && !TOC_QATOR.test(t) && /^\d{1,2}\.\d{1,2}(\.\d{1,2})?\.?\s*(-\s*§\s*)?\S/.test(t) && !/[;,]$/.test(t) && !/^\d{1,2}\.\d{1,2}\s*[%]/.test(t))) return false;
+    /* shartnoma va nizomdagi raqamli bandlar to‘liq gap: sarlavha emas */
+    var q = t.replace(/^[\d.\s§-]+/, ''), n = q.split(/\s+/).length;
+    return n <= 12 && !(n > 7 && (/[.:]$/.test(q) || /\s[–—-]\s/.test(q)));
+  }
   function uslublar(xml) {
     var m = {}; if (!xml) return m;
     var d = xmlOqi(xml);
@@ -313,11 +319,11 @@
     reja: { re: /^(REJA|MUNDARIJA|ПЛАН|СОДЕРЖАНИЕ|CONTENTS)/i }
   };
   var TURLAR = {
+    korinish: { nom: 'Oddiy hujjat (faqat bezash)', soz: { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, bolim: [], mundarija: false, yangiBet: false },
     maqola: { nom: 'Ilmiy maqola', soz: { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, bolim: ['annot', 'kalit', 'kirish', 'usul', 'natija', 'xulosa', 'adabiyot'], mundarija: false, yangiBet: false },
     loyiha: { nom: 'Loyiha ishi', sarlavha: 'LOYIHA ISHI', soz: { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, bolim: ['kirish', 'asosiy', 'natija', 'xulosa', 'adabiyot'], mundarija: true, yangiBet: false },
     mustaqil: { nom: 'Mustaqil ish (mustaqil ta’lim)', sarlavha: 'MUSTAQIL ISH', soz: { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, bolim: ['kirish', 'asosiy', 'xulosa', 'adabiyot'], mundarija: true, yangiBet: false },
-    kurs: { nom: 'Kurs ishi yoki BMI', sarlavha: 'KURS ISHI', soz: { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, bolim: ['kirish', 'bob1', 'bob2', 'xulosa', 'adabiyot'], mundarija: true, yangiBet: true },
-    korinish: { nom: 'Faqat ko‘rinishni tartibga solish', soz: { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, bolim: [], mundarija: false, yangiBet: false }
+    kurs: { nom: 'Kurs ishi yoki BMI', sarlavha: 'KURS ISHI', soz: { shrift: 14, oraliq: 1.5, hoshiya: 'standart', raqam: true }, bolim: ['kirish', 'bob1', 'bob2', 'xulosa', 'adabiyot'], mundarija: true, yangiBet: true }
   };
   var BOB = /^(?:([IVXLC]{1,4}|\d{1,2})\s*[-–.]?\s*(?:BOB|ГЛАВА|CHAPTER)|(?:ГЛАВА|CHAPTER)\s+([\dIVX]+))/i;
 
@@ -455,6 +461,13 @@
         break;
       }
 
+      /* tanlangan turga xos birorta ham bo‘lim topilmasa (shartnoma, ariza va h.k.), bo‘sh joylar qo‘shilmaydi */
+      var oddiyga = '';
+      if (!o.majbur && tur.bolim.length) {
+        var topildi = bormi(ks, o.tur), belgi = ['annot', 'kalit', 'kirish', 'usul', 'natija', 'xulosa', 'adabiyot'].some(function (n) { return topildi[n] !== undefined; }) || ks.some(function (k) { return k.h && BOB.test(k.q); });
+        if (!belgi) { oddiyga = o.tur; o = Object.assign({}, o, { tur: 'korinish', titul: false }); tur = TURLAR.korinish; s = o.soz || tur.soz; }
+      }
+
       /* bo‘lim sarlavhalari yangi betdan (kurs ishi) */
       if (tur.yangiBet) ks.forEach(function (k, i) { if (k.asosiy && k.h === 1 && i > 0 && !sahifaUzildi(ks[i - 1].p) && !BOLIM.reja.re.test(k.q)) k.yangiBet = true; });
 
@@ -464,7 +477,7 @@
         xatboshi: ks.filter(function (k) { return k.q && !k.jadvalda && !k.h; }).length,
         jadval: hamma(body, 'tbl').length,
         rasm: hamma(body, 'blip', 'http://schemas.openxmlformats.org/drawingml/2006/main').length + hamma(body, 'imagedata', 'urn:schemas-microsoft-com:vml').length,
-        sarlavhalar: [], yoq: yoq.map(function (n) { return BOLIM[n].nom; }), titulBor: titulBor, kichraytirildi: 0, kolontitul: 'yoq'
+        sarlavhalar: [], yoq: yoq.map(function (n) { return BOLIM[n].nom; }), titulBor: titulBor, kichraytirildi: 0, kolontitul: 'yoq', oddiyga: oddiyga
       };
 
       ks.forEach(function (k) { paragrafBer(k, s, o); });
@@ -586,10 +599,51 @@
           hisobot.kolontitul = 'qoshildi';
         }
       }
+      if (window.IMLO && (o.tuzat || o.alifbo)) matnTuzat(body, ps, ks, o, hisobot);
       ozgarish['word/document.xml'] = xmlYoz(doc);
       var chiqish = z.map(function (f) { return ozgarish[f.nom] !== undefined ? { nom: f.nom, data: ozgarish[f.nom] } : f; });
       for (var n in ozgarish) if (!xaritaZ[n]) chiqish.push({ nom: n, data: ozgarish[n] });
       return { qismlar: zipYoz(chiqish), hisobot: hisobot };
+    });
+  }
+
+  /* ---------- Matndagi xatolar va yangi alifbo (faqat o‘quvchi belgilaganda) ---------- */
+  var ADABIYOT = /^\s*(FOYDALANILGAN\s+)?(ADABIYOTLAR|ADABIYOT|MANBALAR)\b|^\s*(СПИСОК\s+)?(ИСПОЛЬЗОВАННОЙ\s+)?ЛИТЕРАТУР|^\s*REFERENCES\b/i;
+  function matnTuzat(body, ps, ks, o, hisobot) {
+    var kor = new Map(); ps.forEach(function (p, i) { kor.set(p, ks[i]); });
+    var adab = false, oldingi = '';
+    hisobot.tuzatildi = 0; hisobot.ogirildi = 0;
+    hamma(body, 'p').forEach(function (p) {
+      if (ajdodda(p, 'txbxContent')) return;
+      var k = kor.get(p), matn = paragrafMatni(p);
+      if (!matn.trim()) return;
+      var sarlavha = (k && k.h) || (bola(p, 'pPr') && bola(bola(p, 'pPr'), 'outlineLvl'));
+      if (sarlavha) adab = ADABIYOT.test(matn);
+      else if (ADABIYOT.test(matn) && matn.length < 60) { adab = true; }
+      if (adab && !sarlavha) return; /* adabiyotlar asl holicha qoladi */
+      if (k && k.toc) return;
+      var qismlar = [], tlar = [];
+      (function yur(e) {
+        for (var c = e.firstElementChild; c; c = c.nextElementSibling) {
+          if (c.localName === 'txbxContent' || c.localName === 'del' || c.localName === 'instrText' || c.localName === 'pPr' || c.localName === 'rPr') continue;
+          if (c.namespaceURI === W && c.localName === 't') { qismlar.push({ t: c.textContent }); tlar.push(c); }
+          else if (c.namespaceURI === W && (c.localName === 'tab' || c.localName === 'br')) { qismlar.push({ t: c.localName === 'tab' ? '\t' : '\n', qulf: true }); tlar.push(null); }
+          else yur(c);
+        }
+      })(p);
+      function joriy() { return qismlar.map(function (q) { return q.t; }).join(''); }
+      if (o.tuzat && !(k && k.titul)) {
+        var l = IMLO.tekshir(joriy(), { boshKatta: !(k && k.royxat) && !/^\s*[-–—•*]/.test(matn) && !/[:;,]\s*$/.test(oldingi), katta: !(k && k.jadvalda) })
+          .filter(function (e) { return e.aniq && e.yangi.length; }).map(function (e) { return { a: e.a, b: e.b, y: e.yangi[0] }; });
+        hisobot.tuzatildi += IMLO.bolakQolla(qismlar, l);
+      }
+      if (o.alifbo) hisobot.ogirildi += IMLO.bolakQolla(qismlar, IMLO.alifbo(joriy()).map(function (e) { return { a: e.a, b: e.b, y: e.y }; }));
+      qismlar.forEach(function (q, i) {
+        if (!q.ozgardi || !tlar[i]) return;
+        tlar[i].textContent = q.t;
+        tlar[i].setAttributeNS('http://www.w3.org/XML/1998/namespace', 'xml:space', 'preserve');
+      });
+      oldingi = matn;
     });
   }
 
@@ -675,6 +729,7 @@
 
   /* ---------- Fayl turini aniqlash va butun yo‘l ---------- */
   function formatla(buf, o, jarayon) {
+    if ((o.tuzat || o.alifbo) && window.IMLO && !o.lugatTayyor) return IMLO.yukla().catch(function () { var e = new Error('lugat'); e.kod = 'lugat'; throw e; }).then(function () { o.lugatTayyor = true; return formatla(buf, o, jarayon); });
     var h = new Uint8Array(buf, 0, Math.min(8, buf.byteLength));
     function xato(k) { var e = new Error(k); e.kod = k; return e; }
     if (h[0] === 0xd0 && h[1] === 0xcf) return Promise.reject(xato('eski'));
@@ -693,7 +748,7 @@
     eski: 'Eski .doc yoki parol bilan himoyalangan fayl. Word’da «.docx» qilib parolsiz saqlang.',
     emas: 'Bu Word yoki PDF fayl emas.', buzuq: 'Faylni o‘qib bo‘lmadi. Fayl buzilgan bo‘lishi mumkin. Word’da qayta saqlab ko‘ring.',
     parolPdf: 'Bu PDF parol bilan himoyalangan.', skaner: 'Bu PDF skaner qilingan rasm: ichida matn yo‘q. Matnli PDF yoki Word faylni yuklang.',
-    kutubxona: 'PDF o‘qiydigan qism yuklanmadi. Internetni tekshiring yoki Word faylni yuklang.', brauzer: 'Qurilmangiz bu faylni ochib bera olmadi. Brauzerni yangilang.'
+    kutubxona: 'PDF o‘qiydigan qism yuklanmadi. Internetni tekshiring yoki Word faylni yuklang.', lugat: 'Imlo lug‘ati yuklanmadi. Internetni tekshirib qayta bosing yoki belgilarni olib tashlang.', brauzer: 'Qurilmangiz bu faylni ochib bera olmadi. Brauzerni yangilang.'
   };
 
   /* ---------- Sahifa ---------- */
@@ -703,7 +758,7 @@
   function sahifa() {
     var X_ = I(), ochiq = window.MAQOLA && MAQOLA.obuna();
     var yol = X_.yolak([[T('Bosh sahifa'), '#/'], [T('Ilmiy ish bo‘limi'), '#/ilmiy'], [T('Tayyor ishni qolipga solish')]]);
-    var bosh = '<header class="mavzu-bosh"><h1>' + T('Tayyor ishni qolipga solish') + '</h1><p>' + T('Word yoki PDF yuklang, tayyor Word, PDF va taqdimot oling. Matningiz o‘zgarmaydi.') + '</p></header>';
+    var bosh = '<header class="mavzu-bosh"><h1>' + T('Tayyor ishni qolipga solish') + '</h1><p>' + T('Word yoki PDF yuklang, tayyor Word, PDF va taqdimot oling. O‘zingiz belgilamasangiz, matningiz o‘zgarmaydi.') + '</p></header>';
     if (!tanlov.m.ism && X_.S && X_.S.ism) tanlov.m.ism = X_.S.ism;
     if (!tanlov.m.yil) tanlov.m.yil = String(new Date().getFullYear());
     var s = TURLAR[tanlov.tur].soz;
@@ -721,6 +776,8 @@
         '<details class="mq-sozlama"><summary>⚙ ' + T('Shrift va hoshiya') + '</summary>' + sel('flShrift', 'Shrift o‘lchami', [[14, '14'], [12, '12']], s.shrift) + sel('flOraliq', 'Qator oralig‘i', [[1.5, '1,5'], [1.15, '1,15'], [1, '1']], s.oraliq) +
         sel('flHoshiya', 'Hoshiya', [['standart', T('Chap 3 sm, o‘ng 1,5 sm, tepa-past 2 sm')], ['tor', T('Chap 3 sm, o‘ng 1 sm, tepa-past 2 sm')], ['teng', T('Har tomondan 2 sm')]], s.hoshiya) +
         '<label class="mq-belgila"><input type="checkbox" id="flRaqam" checked> ' + T('Sahifa raqami') + '</label></details>') +
+      '<div class="fl-qoshimcha"><label class="mq-belgila"><input type="checkbox" id="flXato"> ✓ ' + T('Aniq xatolarni ham tuzatish') + '</label>' +
+      '<label class="mq-belgila"><input type="checkbox" id="flAlifbo"> Ş ' + T('Yangi alifboga o‘girish (Ö, Ğ, Ş, Ç)') + '</label></div>' +
       (ochiq ? '' : '<p class="mq-izoh">' + T('Ko‘rish bepul, yuklab olish obunada.') + '</p>') +
       qadam(3, ochiq ? 'Yuklab oling' : 'Ko‘ring va yuklab oling',
         '<button type="button" class="tugma katta fl-katta" id="flBoshla">✨ ' + T('Tayyorlash') + '</button><div id="flNatija" aria-live="polite"></div>', 'flUch'), T('Tayyor ishni qolipga solish'));
@@ -732,27 +789,33 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-fm]'), function (i) { i.addEventListener('input', function () { tanlov.m[i.getAttribute('data-fm')] = i.value; }); });
     el('flFayl').addEventListener('change', function () { var f = this.files && this.files[0]; el('flNom').textContent = f ? '✓ ' + f.name : T('Word yoki PDF faylni tanlang'); this.parentNode.classList.toggle('tanlandi', !!f); joy.innerHTML = ''; el('flBoshla').hidden = false; });
     function xabar(t) { joy.innerHTML = '<p class="mq-xabar">' + t + '</p>'; }
-    el('flBoshla').addEventListener('click', function () {
+    function ishla(qoshimcha) {
       if (band) return;
       var f = el('flFayl').files && el('flFayl').files[0];
       if (!f) return xabar(T('Avval faylni tanlang.'));
       if (f.size > 20000000) return xabar(T('Fayl juda katta (20 MB gacha).'));
       var tv = turOl();
-      var o = { tur: tv, m: tanlov.m, titul: tv !== 'korinish' && el('flTitul').checked, titulAlmashtir: el('flAlm').checked,
+      var o = { tur: tv, majbur: !!(qoshimcha && qoshimcha.majbur), m: tanlov.m, titul: tv !== 'korinish' && el('flTitul').checked, titulAlmashtir: el('flAlm').checked,
+        tuzat: el('flXato').checked, alifbo: el('flAlifbo').checked,
         soz: { shrift: +el('flShrift').value, oraliq: +el('flOraliq').value, hoshiya: el('flHoshiya').value, raqam: el('flRaqam').checked } };
       band = true; xabar(T('O‘qilmoqda…'));
       var oq = new FileReader();
       oq.onload = function () {
         formatla(oq.result, o, function (k, n) { xabar(T('PDF sahifasi o‘qilmoqda: {0} / {1}', k, n)); }).then(function (r) {
-          band = false; natija(joy, r, f.name, o); el('flBoshla').hidden = true;
+          band = false; natija(joy, r, f.name, o, qayta); el('flBoshla').hidden = true;
           if (el('flUch').scrollIntoView) el('flUch').scrollIntoView({ block: 'start', behavior: 'smooth' });
         }).catch(function (e) { band = false; xabar(T(XATOLAR[e.kod] || XATOLAR.buzuq)); });
       };
       oq.onerror = function () { band = false; xabar(T(XATOLAR.buzuq)); };
       oq.readAsArrayBuffer(f);
-    });
+    }
+    el('flBoshla').addEventListener('click', function () { ishla(); });
+    function qayta(tur, majbur) {
+      var rd = document.querySelector('input[name=flTur][value="' + tur + '"]'); if (!rd) return;
+      rd.checked = true; turOzgardi(); ishla({ majbur: majbur });
+    }
   }
-  function natija(joy, r, asl, o) {
+  function natija(joy, r, asl, o, qayta) {
     var X_ = I(), h = r.hisobot, ogoh = [];
     if (r.pdf) {
       var p = r.pdfHisobot; ogoh.push(T('PDF’dan olindi: albatta asl fayl bilan solishtiring, ayniqsa jadval va rasmlarni.'));
@@ -768,15 +831,22 @@
     var nom = asl.replace(/\.(docx|pdf|doc)$/i, '').replace(/[^0-9A-Za-z\u00C0-\u024F\u0400-\u04FF‘’-]+/g, '_').slice(0, 60) + '_qolipda';
     ogoh.push(T('Formulalar, maxsus belgilar va murakkab joylashuv PDF va taqdimotda soddalashishi mumkin.'));
     ogoh.push(T('Taqdimot matningizdagi gaplardan tuziladi: ochib, qisqartirib chiqing.'));
-    var qisqa = T('Asl faylingiz bilan solishtiring.') + (h.yoq.length ? ' ' + T('{0} ta bo‘lim faylda yo‘q: bo‘sh joyini o‘zingiz yozing.', h.yoq.length) : '');
-    var ochiq = window.MAQOLA && MAQOLA.obuna();
+    var tuzatXabar = (o.tuzat ? T('Tuzatilgan xatolar: {0}.', h.tuzatildi || 0) + ' ' : '') + (o.alifbo ? T('Yangi alifboga o‘girilgan so‘zlar: {0}.', h.ogirildi || 0) + ' ' : '');
+    var qisqa = o.yozilgan ? T('Ochib o‘qib chiqing va o‘z fikringiz bilan to‘ldiring.') : T('Asl faylingiz bilan solishtiring.');
+    var turXabar = h.oddiyga ? '<div class="fl-turxabar"><p>' + T('Faylingizda «{0}» bo‘limlari topilmadi, shuning uchun oddiy hujjat qilib bezadik. Bo‘sh joy qo‘shilmadi.', T(TURLAR[h.oddiyga].nom)) + '</p><button type="button" class="tugma ikkinchi" data-qayta="' + h.oddiyga + '" data-majbur="1">' + T('Baribir «{0}» qolipiga solish', T(TURLAR[h.oddiyga].nom)) + '</button></div>'
+      : h.yoq.length && !o.yozilgan ? '<div class="fl-turxabar"><p>' + T('Siz «{0}» turini tanladingiz. Faylingizda {1} ta bo‘lim yo‘q, ularga bo‘sh joy qo‘yildi: o‘zingiz yozasiz.', T(TURLAR[o.tur].nom), h.yoq.length) + '</p><button type="button" class="tugma ikkinchi" data-qayta="korinish">' + T('Bo‘sh joylarsiz, oddiy hujjat qilish') + '</button></div>' : '';
+    var ochiq = window.MAQOLA && MAQOLA.obuna(), A = MAQOLA.api, yb = A.faylUlashTurlari();
     function tugma(id, sinf, belgi, nom) {
       return ochiq ? '<button type="button" class="tugma katta ' + sinf + '" id="' + id + '">' + belgi + ' ' + T(nom) + '</button>'
         : '<a class="tugma katta fl-qulf ' + sinf + '" href="#flObuna" data-obuna>🔒 ' + T(nom) + '</a>';
     }
-    joy.innerHTML = '<div class="fl-natija"><p class="fl-tayyor">✓ ' + T('Tayyor!') + '</p><div class="fl-tugmalar">' +
+    var yuborishlar = ochiq ? [yb.docx && ['flYWord', 'Word faylni Telegramga yuborish'], yb.pdf && ['flYPdf', 'PDF faylni Telegramga yuborish'], yb.pptx && ['flYTaq', 'Taqdimotni Telegramga yuborish']].filter(Boolean) : [];
+    joy.innerHTML = '<div class="fl-natija"><p class="fl-tayyor">✓ ' + T('Tayyor!') + '</p>' + turXabar + '<div class="fl-tugmalar">' +
       tugma('flYukla', 'fl-word', '⬇', 'Word') + tugma('flPdf', 'fl-pdf', '⬇', 'PDF') + tugma('flTaqdimot', 'fl-taq', '📊', 'Taqdimot (PowerPoint)') + '</div>' +
+      (yuborishlar.length ? '<div class="fl-yubor">' + yuborishlar.map(function (x) { return A.yuborTugma(x[0], x[1]); }).join('') + '</div>' + (!yb.docx ? '<p class="mq-izoh">' + T(A.ANDROID_IZOH) + '</p>' : '') : '') +
+      (ochiq ? '' : '<div class="fl-yubor"><a class="tugma ikkinchi mq-yubor fl-qulf" href="#flObuna" data-obuna>🔒 ' + T('Fayllarni Telegramga yuborish') + '</a></div>') +
       '<p class="mq-xabar" id="mqXabar" role="status"></p>' +
+      (tuzatXabar ? '<p class="fl-tuzatildi">✓ ' + X_.esc(tuzatXabar) + T('Ko‘rinishda tekshirib chiqing.') + '</p>' : '') +
       '<details class="fl-batafsil"><summary><span>⚠ ' + X_.esc(qisqa) + '</span><b>' + T('Batafsil') + '</b></summary>' +
       '<p>' + T('Matn: {0} ta xatboshi. Jadvallar: {1}. Rasmlar: {2}.', h.xatboshi, h.jadval, h.rasm) + '</p>' +
       (h.yoq.length ? '<p><b>' + T('Faylda yo‘q bo‘limlar (bo‘sh joy qo‘yildi, o‘zingiz yozing)') + ':</b></p><ul class="tl-royxat">' + h.yoq.map(function (x) { return '<li>' + X_.esc(x) + '</li>'; }).join('') + '</ul>' : '') +
@@ -784,6 +854,9 @@
       ogoh.map(function (x) { return '<p>' + X_.esc(x) + '</p>'; }).join('') + '</details>' +
       '<h3 class="fl-kor-bosh">👁 ' + T('Ko‘rinishi') + '</h3><div id="flKor"' + (ochiq ? '' : ' class="fl-yopiq"') + '><p class="mq-xabar">' + T('Ko‘rinish chizilmoqda…') + '</p></div>' +
       (ochiq ? '' : '<div id="flObuna"><p class="mq-izoh">' + T('Ko‘rish bepul, yuklab olish obunada.') + '</p>' + (window.QULF ? QULF.blok() : '') + '</div>') + '</div>';
+    Array.prototype.forEach.call(joy.querySelectorAll('[data-qayta]'), function (b) {
+      b.addEventListener('click', function () { if (qayta) qayta(b.getAttribute('data-qayta'), !!b.getAttribute('data-majbur')); });
+    });
     var xabar = document.getElementById('mqXabar'), band = false;
     function yukla(blob, f, matn) { xabar.textContent = matn || T('Fayl tayyor: {0}', f); MAQOLA.api.faylYukla(blob, f); }
     function baytlar() { var uz = r.qismlar.reduce(function (a, x) { return a + x.length; }, 0), u = new Uint8Array(uz), j = 0; r.qismlar.forEach(function (x) { u.set(x, j); j += x.length; }); return u; }
@@ -798,6 +871,10 @@
       Array.prototype.forEach.call(joy.querySelectorAll('[data-obuna]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var o2 = document.getElementById('flObuna'); if (o2.scrollIntoView) o2.scrollIntoView({ block: 'start', behavior: 'smooth' }); }); });
       return;
     }
+    function yubor_(id, tayyorla) { var b = document.getElementById(id); if (b) A.yuborUla(b, tayyorla, xabar); }
+    yubor_('flYWord', function () { return new File([baytlar()], nom + '.docx', { type: DOCX }); });
+    yubor_('flYPdf', function () { return CHIQARISH.pdf(baytlar()).then(function (p) { return new File([p.blob], nom + '.pdf', { type: A.PDF }); }); });
+    yubor_('flYTaq', function () { return CHIQARISH.pptx(baytlar(), { m: o.m, nom: asl }).then(function (p) { return new File(p.qismlar, nom + '.pptx', { type: A.PPTX }); }); });
     document.getElementById('flYukla').addEventListener('click', function () { yukla(new Blob(r.qismlar, { type: DOCX }), nom + '.docx'); });
     document.getElementById('flPdf').addEventListener('click', function () {
       yasash(T('PDF tayyorlanmoqda…'), function (u) { return CHIQARISH.pdf(u).then(function (p) { yukla(p.blob, nom + '.pdf'); }); });
@@ -807,5 +884,20 @@
     });
   }
 
-  window.FORMATLASH = { sahifa: sahifa, formatla: formatla, TURLAR: TURLAR, ich: { zipOqi: zipOqi, zipYoz: zipYoz, och: och, pdfdanWord: pdfdanWord, formatDocx: formatDocx, boshSarlavha: boshSarlavha } };
+  TIL.qosh({
+    'Oddiy hujjat (faqat bezash)': ['Обычный документ (только оформление)', 'Plain document (formatting only)'],
+    'Faylingizda «{0}» bo‘limlari topilmadi, shuning uchun oddiy hujjat qilib bezadik. Bo‘sh joy qo‘shilmadi.': ['В файле нет разделов «{0}», поэтому оформили его как обычный документ. Пустые разделы не добавлены.', 'No “{0}” sections were found, so it was formatted as a plain document. No empty sections were added.'],
+    'Baribir «{0}» qolipiga solish': ['Всё равно оформить как «{0}»', 'Use the “{0}” template anyway'],
+    'Siz «{0}» turini tanladingiz. Faylingizda {1} ta bo‘lim yo‘q, ularga bo‘sh joy qo‘yildi: o‘zingiz yozasiz.': ['Вы выбрали «{0}». В файле нет разделов: {1}. Для них оставлено место, напишите сами.', 'You chose “{0}”. {1} sections are missing from your file; space was left for you to write them.'],
+    'Bo‘sh joylarsiz, oddiy hujjat qilish': ['Без пустых разделов, как обычный документ', 'Plain document without empty sections'],
+    'Aniq xatolarni ham tuzatish': ['Заодно исправить очевидные ошибки', 'Also fix clear mistakes'],
+    'Yangi alifboga o‘girish (Ö, Ğ, Ş, Ç)': ['Перевести в новый алфавит (Ö, Ğ, Ş, Ç)', 'Convert to the new alphabet (Ö, Ğ, Ş, Ç)'],
+    'Word yoki PDF yuklang, tayyor Word, PDF va taqdimot oling. O‘zingiz belgilamasangiz, matningiz o‘zgarmaydi.': ['Загрузите Word или PDF, получите готовые Word, PDF и презентацию. Если не отметить, текст не меняется.', 'Upload Word or PDF and get Word, PDF and slides. Unless you tick the boxes, your text stays as it is.'],
+    'Tuzatilgan xatolar: {0}.': ['Исправлено ошибок: {0}.', 'Mistakes fixed: {0}.'],
+    'Yangi alifboga o‘girilgan so‘zlar: {0}.': ['Слов переведено в новый алфавит: {0}.', 'Words converted to the new alphabet: {0}.'],
+    'Ko‘rinishda tekshirib chiqing.': ['Проверьте в предпросмотре.', 'Check them in the preview.'],
+    'Imlo lug‘ati yuklanmadi. Internetni tekshirib qayta bosing yoki belgilarni olib tashlang.': ['Словарь не загрузился. Проверьте интернет или снимите отметки.', 'The dictionary did not load. Check your connection or untick the boxes.']
+  });
+
+  window.FORMATLASH = { sahifa: sahifa, formatla: formatla, TURLAR: TURLAR, ich: { natija: natija, zipOqi: zipOqi, zipYoz: zipYoz, och: och, pdfdanWord: pdfdanWord, formatDocx: formatDocx, boshSarlavha: boshSarlavha } };
 })();
