@@ -126,7 +126,10 @@
 .im-j.ok{color:var(--ok);font-weight:600}
 
 /* Natija sahifasidagi Propi */
-.natija-propi{justify-content:center;text-align:left;margin:0 0 8px}
+.natija-propi{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:10px;align-items:center;text-align:left;margin:0 0 8px}
+.natija-propi .propi{grid-column:1;grid-row:1;cursor:pointer}
+.natija-propi .propi-gap{grid-column:2;grid-row:1/span 2;margin:0}
+.natija-propi .pr-ovoz{grid-column:1;grid-row:2;justify-self:center;margin:4px 0 0}
 
 /* Bosh sahifadan oldin ko‘radiganlar uchun */
 .lnd-propi{display:grid;gap:12px;background:radial-gradient(120% 90% at 80% 0%,#2a55f0 0%,#0c22a8 45%,#030c5a 100%);color:#fff;border-radius:24px;padding:20px;margin:18px 0}

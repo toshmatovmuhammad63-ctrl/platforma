@@ -220,6 +220,8 @@
     r.xp = Math.max(a.xp || 0, b.xp || 0, xpHisob(r));
     if (a.eski || b.eski) { r.eski = {}; [a.eski, b.eski].forEach(function (x) { for (var k in x || {}) r.eski[k] = 1; }); }
     if (a.eskiOk || b.eskiOk) r.eskiOk = 1;
+    /* maqola loyihalari: har biri alohida, keyinroq o‘zgartirilgani (yoki o‘chirilgani) qoladi */
+    if (a.loyihalar || b.loyihalar) { r.loyihalar = {}; [a.loyihalar, b.loyihalar].forEach(function (x) { for (var k in x || {}) { var v = x[k]; if (v && typeof v === 'object' && (!r.loyihalar[k] || (+v.v || 0) > (+r.loyihalar[k].v || 0))) r.loyihalar[k] = v; } }); }
     r.ism = a.ism || b.ism;
     return r;
   }
@@ -288,6 +290,8 @@
     var X = I(); if (!ulanganmi()) return;
     clearTimeout(vaqt); vaqt = null;
     var tana = JSON.stringify({ ism: X.S.ism, malumot: X.S });
+    /* juda katta bo‘lsa, loyihalar shu qurilmada qoladi: natijalar baribir saqlansin */
+    if (X.S.loyihalar && new Blob([tana]).size > 390000) { var m = {}; for (var k in X.S) if (k !== 'loyihalar') m[k] = X.S[k]; tana = JSON.stringify({ ism: X.S.ism, malumot: m }); }
     if (beacon && navigator.sendBeacon) { try { navigator.sendBeacon('kabinet/saqla', new Blob([tana], { type: 'application/json' })); } catch (e) {} return; }
     holatYoz('yuborilmoqda');
     fetch('kabinet/saqla', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: tana })

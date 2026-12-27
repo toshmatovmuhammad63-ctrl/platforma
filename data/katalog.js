@@ -28,7 +28,9 @@ window.PLATFORMA = {
     { id: 'scratch-logo', nomi: 'Scratch va LOGO', belgi: 'bloklar', rang: '#d97706',
       tavsif: 'Toshbaqa buyruqlari va Scratch bloklari bilan algoritm tuzishni o‘rganamiz.' },
     { id: 'tez-yozish', nomi: 'Tez yozish', belgi: 'klaviatura', rang: '#475569',
-      tavsif: 'O‘n barmoq bilan klaviaturada tez va xatosiz yozish mashqlari.' }
+      tavsif: 'O‘n barmoq bilan klaviaturada tez va xatosiz yozish mashqlari.' },
+    { id: 'maqola', nomi: 'Ilmiy maqola yozish', belgi: 'maqola', rang: '#7c3aed',
+      tavsif: 'Istalgan fandan: mavzu tanlashdan adabiyotlar ro‘yxatigacha. Maqolangizni ustaxonada bo‘lim-bo‘lim yozib, Word fayl qilib oling.' }
   ],
   /* O‘quvchilar fikri: faqat haqiqiy fikrlar, o‘quvchi roziligi bilan. Ism o‘rniga bosh harflar. */
   fikrlar: [

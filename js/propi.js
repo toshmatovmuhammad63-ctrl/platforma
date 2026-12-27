@@ -59,7 +59,7 @@
   /* ---------- Ovoz ----------
      Bitta fayl (ovoz/propi.mp3), ichida tayyor jumlalar; har biri [boshi, oxiri (soniya), matn].
      Muallifning klon ovozi. Faqat o‘zbekcha interfeysda, faqat foydalanuvchi ekranga tekkanidan keyin chalinadi. */
-  var FAYL = 'ovoz/propi.mp3?v=57', OCHIQ = 'platforma-propi-ovoz';
+  var FAYL = 'ovoz/propi.mp3?v=58', OCHIQ = 'platforma-propi-ovoz';
   var JUMLA = {
     salom: [0, 3.65, 'Salom! Men Propi. Bugungi rejani birga bajaramizmi?'],
     davom: [3.8, 6.1, 'Zo‘r boshlanish! Davom etamiz.'],
@@ -80,7 +80,8 @@
   function toxta() { if (manba) { var m = manba; manba = null; try { m.stop(); } catch (e) {} if (m.tugadi) m.tugadi(); } }
   /* id — jumla; quti — ichida .propi bor element (gapirayotganda og‘zi qimirlaydi) */
   function gapir(id, quti) {
-    var j = JUMLA[id];
+    var j = JUMLA[id], k = quti && quti.closest('.propi-qator, .bg-propi');
+    if (j && k) k.setAttribute('data-jumla', id); /* karnay yoki Propi bosilsa, shu jumla qayta aytiladi */
     if (!j || !yoniq() || !mumkin() || !tegildi) return;
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === 'suspended') ctx.resume();
@@ -107,11 +108,22 @@
     var y = yoniq();
     return '<button type="button" class="pr-ovoz" data-propi-ovoz aria-pressed="' + y + '" aria-label="Propi ovozi">' + (y ? KARNAY.bor : KARNAY.yoq) + '</button>';
   }
+  /* Karnay: Propi gapirayotgan bo‘lsa — ovozni o‘chiradi; jim bo‘lsa — yoqadi va gapni aytadi. */
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-propi-ovoz]'); if (!b) return;
-    var y = !yoniq(); try { localStorage.setItem(OCHIQ, y ? '1' : '0'); } catch (x) {}
+    if (!e.target.closest) return;
+    var b = e.target.closest('[data-propi-ovoz]');
+    if (!b) { /* natija ekranida Propining o‘zini bosish ham gapni qayta aytadi */
+      var p = e.target.closest('svg.propi'), q = p && p.closest('.propi-qator[data-jumla]');
+      if (q) gapir(q.getAttribute('data-jumla'), q);
+      return;
+    }
+    var y = !(manba && yoniq()); try { localStorage.setItem(OCHIQ, y ? '1' : '0'); } catch (x) {}
     b.setAttribute('aria-pressed', y); b.innerHTML = y ? KARNAY.bor : KARNAY.yoq;
-    if (!y) toxta();
+    if (!y) { toxta(); return; }
+    var k = b.closest('.propi-qator, .bg-propi');
+    if (!k) return;
+    if (k.classList.contains('bg-propi')) k.querySelector('.bg-propi-tugma').click(); /* bosh sahifa: gap matni ham yangilanadi */
+    else gapir(k.getAttribute('data-jumla'), k);
   });
   window.addEventListener('hashchange', toxta);
   window.PROPI = { svg: svg, ayt: ayt, gapir: gapir, tugma: tugma, matn: function (id) { return JUMLA[id][2]; } };

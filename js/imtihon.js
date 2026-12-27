@@ -160,10 +160,11 @@
     var S = X.S; S.imtihon = (S.imtihon || []).concat([{ sana: bugun(), ball: ball, jami: n, kurs: H.tanlov, vaqt: vaqt }]).slice(-20); X.saqla();
     var mavzular = {}; xato.forEach(function (x) { var y = x.q.k + '/' + x.q.m; mavzular[y] = (mavzular[y] || 0) + 1; });
     var zaif = Object.keys(mavzular).sort(function (a, b) { return mavzular[b] - mavzular[a]; });
-    var gap = T(f >= 70 ? 'Imtihondan o‘tdingiz!' : f >= 50 ? 'Hali o‘tmadingiz — lekin juda yaqin.' : 'Hali o‘tmadingiz. Xatolarni ko‘rib, yana urinib ko‘ring.');
+    var jumla = f >= 70 ? 'imtihon' : 'yana';
+    var gap = TIL.kod === 'uz' ? PROPI.matn(jumla) : T(f >= 70 ? 'Imtihondan o‘tdingiz!' : f >= 50 ? 'Hali o‘tmadingiz — lekin juda yaqin.' : 'Hali o‘tmadingiz. Xatolarni ko‘rib, yana urinib ko‘ring.');
     var h = X.yolak([[T('Bosh sahifa'), '#/'], [T('Imtihon')]]) + '<h1 class="vh">' + T('Imtihon') + '</h1>' +
-      PROPI.ayt(f >= 70 ? 'xursand' : 'dalda', (vaqtTugadi === true ? '<b>' + T('Vaqt tugadi!') + '</b> ' : '') + gap) +
-      '<div class="natija"><div class="doira" style="--f:' + f + '"><span>' + f + '%</span></div><h2>' + T('{0} / {1} to‘g‘ri', ball, n) + '</h2><p>' + T('Sarflangan vaqt: {0}', mmss(vaqt)) + '</p></div>';
+      PROPI.ayt(f >= 70 ? 'xursand' : 'dalda', gap) +
+      '<div class="natija">' + (vaqtTugadi === true ? '<p><b>' + T('Vaqt tugadi!') + '</b></p>' : '') + '<div class="doira" style="--f:' + f + '"><span>' + f + '%</span></div><h2>' + T('{0} / {1} to‘g‘ri', ball, n) + '</h2><p>' + T('Sarflangan vaqt: {0}', mmss(vaqt)) + '</p></div>';
     if (zaif.length) h += '<section class="im-zaif"><h2 class="bolim-yorliq">' + T('Qayta takrorlash kerak bo‘lgan mavzular') + '</h2>' + zaif.map(function (y) {
       var q = y.split('/'), m = X.mavzuTop(q[0], q[1]);
       return m ? '<a href="#/m/' + q[0] + '/' + q[1] + '"><span><strong>' + X.esc(m.t.nomi) + '</strong><small>' + X.esc(X.kNomi(X.kursTop(q[0]))) + ' · ' + T('{0} ta xato', mavzular[y]) + '</small></span><em aria-hidden="true">›</em></a>' : '';
@@ -175,7 +176,7 @@
     h += '<div class="qadam-tugmalar"><button type="button" class="tugma" id="imYangi">' + T('Yangi imtihon') + '</button><a class="tugma ikkinchi" href="#/">' + T('Bosh sahifaga') + '</a></div>';
     X.sahifa(h, T('Imtihon'));
     document.getElementById('imYangi').addEventListener('click', sozlash);
-    var q = document.querySelector('#ilova .propi-qator'); if (q) { q.insertAdjacentHTML('beforeend', PROPI.tugma()); PROPI.gapir(f >= 70 ? 'imtihon' : 'yana', q); }
+    var q = document.querySelector('#ilova .propi-qator'); if (q) { q.insertAdjacentHTML('beforeend', PROPI.tugma()); PROPI.gapir(jumla, q); }
   }
   window.IMTIHON = { sahifa: function () { if (oqi()) yurit(); else sozlash(); } };
 })();

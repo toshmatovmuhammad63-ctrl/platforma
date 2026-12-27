@@ -3,6 +3,20 @@
 (function () {
   'use strict';
   TIL.qosh({
+    'Bo‘limlar': ['Разделы', 'Sections'],
+    'Darslar va testlar': ['Уроки и тесты', 'Lessons and tests'],
+    'Amaliyot': ['Практика', 'Practice'],
+    'Virtual kompyuter, laboratoriya, lug‘at, imtihon': ['Виртуальный компьютер, лаборатории, словарь, экзамен', 'Virtual computer, labs, glossary, exam'],
+    'O‘yin bilan o‘rganish': ['Учимся играя', 'Learn by playing'],
+    'Ichida: Word va Excel darslari (video bilan)': ['Внутри: уроки Word и Excel (с видео)', 'Includes Word and Excel lessons (with video)'],
+    'PowerPoint va boshqa dasturlar': ['PowerPoint и другие программы', 'PowerPoint and other programs'],
+    'Amaliy mashq': ['Практика', 'Practice'],
+    'Ilmiy ish va hujjatlar': ['Научные работы и документы', 'Research and documents'],
+    'Maqola, kurs ishi, tayyor faylni qolipga solish': ['Статья, курсовая, оформление готового файла', 'Articles, coursework, formatting a finished file'],
+    'Kompyuterda ishlar, qadam-baqadam': ['Задачи на компьютере по шагам', 'Computer tasks step by step'],
+    'Shaxsiy kabinet': ['Личный кабинет', 'My account'],
+    'Natijalar, sertifikat, loyihalar': ['Результаты, сертификат, проекты', 'Results, certificate, projects'],
+    '{0} ta kurs · {1} ta mavzu · {2}+ amaliyot': ['Курсов: {0} · тем: {1} · практик: {2}+', '{0} courses · {1} topics · {2}+ tasks'],
     'Bugungi reja': ['План на сегодня', 'Today’s plan'],
     'Xayrli tong, {0}!': ['Доброе утро, {0}!', 'Good morning, {0}!'],
     'Xayrli kun, {0}!': ['Добрый день, {0}!', 'Good afternoon, {0}!'],
@@ -155,8 +169,11 @@
       '<div class="bg-seriya"><span class="bg-olov' + (s ? '' : ' sovuq') + '">' + BELGI.olov + '<b>' + s + '</b></span><span class="bg-sn">' + sn + '</span></div><div class="bg-hafta">' + hafta(S.kunlar) + '</div>' +
       '<div class="bg-reja"><div class="bg-reja-bosh"><h2>' + T('Bugungi reja') + '</h2><span>' + T('{0} / {1} bajarildi', tay, n) + '</span></div><span class="bg-chiziq"><i style="width:' + Math.round(tay * 100 / n) + '%"></i></span><ol>' +
       v.map(function (x, i) { return '<li class="' + (x.ok ? 'ok' : i === keyingi ? 'navbat' : '') + '"><a href="' + x.href + '"><i class="bg-doira">' + (x.ok ? BELGI.ok : i + 1) + '</i><span><strong>' + x.nom + '</strong><small>' + X.esc(x.past) + '</small></span><em aria-hidden="true">›</em></a></li>'; }).join('') +
-      '</ol></div></section>' +
-      '<section class="bg-ikki">' +
+      '</ol></div></section>';
+  }
+  /* lug‘at va imtihon — «Amaliyot» bo‘limida */
+  function mashq() {
+    return '<section class="bg-ikki">' +
       '<a class="bg-karta" href="#/lugat"><span class="bg-k-belgi">' + BELGI.lugat + '</span><strong>' + T('Kompyuter lug‘ati') + '</strong><small>' + T('{0} ta atama · 3 tilda', (window.LUGAT_MALUMOT || []).length) + '</small></a>' +
       '<a class="bg-karta imt" href="#/imtihon"><span class="bg-k-belgi">' + BELGI.soat + '</span><strong>' + T('Imtihon rejimi') + '</strong><small>' + T('Vaqt cheklangan, natija oxirida') + '</small></a></section>';
   }
@@ -166,7 +183,7 @@
     if (!b) return;
     /* 1-bosish — holatga mos jumla, keyingilari — maslahatlar. O‘zbekcha interfeysda ovoz bilan. */
     var l = maslahatlar();
-    if (TIL.kod === 'uz') l = [holatJumla, 'parol', 'saqlash', 'qaytarish'].map(function (id) { return { id: id, matn: PROPI.matn(id) }; }).concat([{ matn: l[0] }]);
+    if (TIL.kod === 'uz') l = [holatJumla, 'parol', 'saqlash', 'qaytarish'].map(function (id) { return { id: id, matn: PROPI.matn(id) }; }); /* faqat ovozi bor jumlalar */
     else l = l.map(function (x) { return { matn: x }; });
     b.addEventListener('click', function () {
       var x = l[i++ % l.length];
@@ -181,5 +198,5 @@
       li('Bugungi reja: dars, test va 5 ta yangi so‘z', 'Har kuni nimadan boshlashni o‘ylab o‘tirmaysiz.') + li('Ketma-ket kunlar', 'Har kuni kirsangiz olov o‘chmaydi.') + li('Kompyuter lug‘ati va imtihon rejimi', 'Atamalar 3 tilda, bilimingizni vaqt bilan sinang.') +
       '</ul><a class="tugma" href="#/kirish">' + T('Propi bilan boshlash') + ' →</a></section>';
   }
-  window.REJA = { html: html, ula: ula, seriya: seriya, landing: landing };
+  window.REJA = { html: html, mashq: mashq, ula: ula, seriya: seriya, landing: landing };
 })();

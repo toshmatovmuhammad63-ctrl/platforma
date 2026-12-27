@@ -69,9 +69,9 @@
     function karta() {
       var i = L();
       if (!navbat.length) {
-        k.innerHTML = '<div class="kt-tamom">' + PROPI.ayt('xursand', T('{0} ta yangi so‘z. Zo‘r ish!', tayyor)) + '<div class="qadam-tugmalar"><button type="button" class="tugma ikkinchi" id="yana">' + T('Yana 5 ta') + '</button><a class="tugma" href="#/">' + T('Bosh sahifaga') + '</a></div></div>';
+        k.innerHTML = '<div class="kt-tamom">' + PROPI.ayt('xursand', TIL.kod === 'uz' ? PROPI.matn('ajoyib') + '<br><small>' + tayyor + ' ta yangi so‘z o‘rgandingiz.</small>' : T('{0} ta yangi so‘z. Zo‘r ish!', tayyor)) + '<div class="qadam-tugmalar"><button type="button" class="tugma ikkinchi" id="yana">' + T('Yana 5 ta') + '</button><a class="tugma" href="#/">' + T('Bosh sahifaga') + '</a></div></div>';
         document.getElementById('yana').addEventListener('click', organish);
-        PROPI.gapir('ajoyib', k.querySelector('.propi-qator'));
+        var q = k.querySelector('.propi-qator'); q.insertAdjacentHTML('beforeend', PROPI.tugma()); PROPI.gapir('ajoyib', q);
         return;
       }
       var t = navbat[0];

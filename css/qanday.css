@@ -1,0 +1,34 @@
+/* «Qanday qilaman?» */
+.qd-karta{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1f46ee,#0c22a8);color:#fff;border-radius:var(--r);padding:16px;margin:0 0 14px;text-decoration:none;box-shadow:var(--soya)}
+.qd-k-belgi{width:46px;height:46px;flex:none;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:26px;font-weight:800}
+.qd-karta>span:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.qd-karta strong{font-size:18px}
+.qd-karta small{font-size:13px;line-height:1.4;opacity:.9}
+.qd-karta em{font-style:normal;font-size:26px}
+.qd-royxat{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.qd-qator{display:flex;align-items:center;justify-content:space-between;gap:10px;height:100%;min-height:52px;background:var(--karta);border:1px solid var(--chiziq);border-left:4px solid #1f46ee;border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--matn);font-weight:600;line-height:1.35}
+.qd-qator.si{border-left-color:#7c3aed}
+.qd-qator i{font-style:normal;color:var(--sus);flex:none}
+.qd-qator.ok i{color:var(--ok);font-weight:800}
+.qd-plitkalar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.qd-plitka{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:84px;background:#eef2ff;border-radius:14px;padding:12px 14px;text-decoration:none;color:#0c22a8}
+.qd-plitka.si{background:#f3edff;color:#5b21b6}
+.qd-plitka strong{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.qd-plitka small{font-size:12.5px;color:var(--sus)}
+.qd-son{color:var(--sus);font-size:14px;margin:6px 0 0}
+.qd-izoh{color:var(--sus);font-size:13px;margin:18px 0 0}
+.qd-qadam{list-style:none;counter-reset:qd;margin:0;padding:0;display:grid;gap:8px}
+.qd-qadam li{counter-increment:qd;position:relative;background:var(--karta);border:1px solid var(--chiziq);border-radius:14px;padding:13px 14px 13px 56px;line-height:1.55;overflow-wrap:anywhere}
+.qd-qadam li::before{content:counter(qd);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:#1f46ee;color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.qd-bosh.si~.qd-qadam li::before{background:#7c3aed}
+.qd-qadam kbd,.qd-eslatma kbd{display:inline-block;border:1px solid var(--chiziq);border-bottom-width:3px;border-radius:6px;background:#f8fafc;padding:0 6px;font:600 13.5px/1.6 ui-monospace,monospace;white-space:nowrap}
+.qd-sorov{margin-top:12px;border:1px solid #ddd0fb;border-radius:14px;overflow:hidden;background:var(--karta)}
+.qd-sorov>div{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f3edff;padding:8px 8px 8px 14px}
+.qd-sorov strong{font-size:14px;color:#5b21b6}
+.qd-sorov button{flex:none;min-height:40px;border:0;border-radius:999px;background:#7c3aed;color:#fff;font-weight:700;padding:8px 16px;cursor:pointer}
+.qd-sorov pre{margin:0;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:15px;line-height:1.55;user-select:all}
+.qd-sorov small{display:block;padding:0 14px 10px;color:var(--sus);font-size:13px}
+.qd-eslatma{margin-top:12px;background:#fff7e6;border:1px solid #fde3a7;border-radius:14px;padding:11px 14px;line-height:1.5}
+.qd-eslatma p{margin:2px 0 0}
+.qd-tugmalar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.qd-tugmalar .qd-bajarildi{background:var(--ok)}
