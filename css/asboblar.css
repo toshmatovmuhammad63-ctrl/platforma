@@ -67,6 +67,7 @@
 .as-klav button.teng{background:var(--asos);color:#fff}
 .as-chizma{max-width:100%;overflow:auto;max-height:70vh;border:1px solid var(--chiziq);border-radius:12px;background:#fff}
 .as-chizma svg{display:block;margin:0 auto;height:auto}
+.as-chizma.sigsin svg{max-width:100%}
 .as-chizma:empty{display:none}
 .as audio{width:100%}
 .as-test-nom{margin:0;font-size:20px;overflow-wrap:anywhere}

@@ -141,7 +141,7 @@ function varaqQatorlar(O, V, i) {
 function excel(joy) {
   var O = null, V = null, nom = '', i = 0;
   joy.innerHTML = tanla('asF', '.xlsx,.csv', false, L('Excel (.xlsx) yoki CSV faylni tanlang', 'Выберите файл Excel (.xlsx) или CSV', 'Choose an Excel (.xlsx) or CSV file')) +
-    '<div id="asI" class="as" hidden><div id="asV" class="as-varaqnom"></div><div id="asT"></div><div class="as-qator">' + tugma('asC', L('CSV qilib yuklab olish', 'Скачать как CSV', 'Download as CSV'), '') + tugma('asX', L('Excel qilib yuklab olish', 'Скачать как Excel', 'Download as Excel'), 'ikkinchi') + '</div></div>';
+    '<div id="asI" class="as" hidden><div id="asV" class="as-varaqnom"></div><div id="asT"></div><div class="as-qator">' + tugma('asC', L('CSV qilib yuklab olish', 'Скачать как CSV', 'Download as CSV'), '') + tugma('asXl', L('Excel qilib yuklab olish', 'Скачать как Excel', 'Download as Excel'), 'ikkinchi') + '</div></div>';
   function chiz() {
     var R = varaqQatorlar(O, V, i), eng = R.reduce(function (m, q) { return Math.max(m, q.length); }, 0);
     $('asV').innerHTML = V.length > 1 ? V.map(function (v, n) { return '<button type="button" data-v="' + n + '"' + (n === i ? ' aria-pressed="true"' : '') + '>' + E(v.nom) + '</button>'; }).join('') : '';
@@ -159,7 +159,7 @@ function excel(joy) {
   joy.onclick = function (e) {
     var b = e.target.closest('[data-v]'); if (b) { i = +b.getAttribute('data-v'); return chiz(); }
     if (e.target.id === 'asC') txt(csvYoz(varaqQatorlar(O, V, i)), nom + '.csv', 'text/csv');
-    if (e.target.id === 'asX') band(e.target, function () { yukla(new Blob([O.xlsx.yoz(V, function (S, k) { var x = Object.assign({}, S.K); x.$ = {}; try { return O.hisobla(x, k); } catch (er) { return ''; } })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), nom + '.xlsx'); });
+    if (e.target.id === 'asXl') band(e.target, function () { yukla(new Blob([O.xlsx.yoz(V, function (S, k) { var x = Object.assign({}, S.K); x.$ = {}; try { return O.hisobla(x, k); } catch (er) { return ''; } })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), nom + '.xlsx'); });
   };
 }
 
@@ -262,7 +262,7 @@ function sql(joy) {
 function tartibla(B, til, kod) {
   if (til === 'json') return JSON.stringify(JSON.parse(kod), null, 2);
   var o = { indent_size: 2, max_preserve_newlines: 2, end_with_newline: true };
-  return (til === 'js' ? B.js_beautify : til === 'css' ? B.css_beautify : B.html_beautify)(kod, o);
+  return (til === 'js' ? B.js : til === 'css' ? B.css : B.html)(kod, o);
 }
 function tartib(joy) {
   joy.innerHTML = tanlov('asT', L('Kod turi', 'Тип кода', 'Code type'), [['js', 'JavaScript'], ['html', 'HTML'], ['css', 'CSS'], ['json', 'JSON']]) + matnMaydon('asM', L('Kodni qo‘ying', 'Вставьте код', 'Paste the code'), 7) +
@@ -272,7 +272,7 @@ function tartib(joy) {
     var til = $('asT').value, kod = $('asM').value; if (!kod.trim()) return xabar(L('Avval kodni qo‘ying.', 'Сначала вставьте код.', 'Paste the code first.'), 'yoq');
     band(this, async function () {
       if (!window.beautifier) await skript('kutubxona/beautify/beautifier.min.js');
-      var n; try { n = tartibla(window.beautifier, til, kod); } catch (e) { return xabar(L('JSON noto‘g‘ri yozilgan: ', 'Ошибка в JSON: ', 'Invalid JSON: ') + e.message, 'yoq'); }
+      var n; try { n = tartibla(window.beautifier, til, kod); } catch (e) { return xabar(til === 'json' ? L('JSON noto‘g‘ri yozilgan: ', 'Ошибка в JSON: ', 'Invalid JSON: ') + e.message : L('Bu kodni tartiblab bo‘lmadi.', 'Не удалось отформатировать этот код.', 'Could not format this code.'), 'yoq'); }
       if (!$('asN')) return;
       $('asN').hidden = false; mh = window.MUHARRIR($('asK'), { id: 'asKod', til: til === 'json' ? 'js' : til, qiymat: n }); xabar('');
     });
@@ -409,7 +409,7 @@ function infografika(joy) {
   var NAMUNA = { son: '86%|o‘quvchi mashqni bajardi\n24|ta dars o‘tildi\n3|ta loyiha tayyor\n5|yulduzli baho', qadam: 'Mavzuni tanlang|Qiziqarli va foydali bo‘lsin\nMa’lumot to‘plang|Ishonchli manbalardan\nReja tuzing\nTaqdim eting', ustun: 'Python|45\nScratch|30\nWeb|25' };
   joy.innerHTML = tanlov('asT', L('Turi', 'Тип', 'Type'), [['son', L('Katta raqamlar', 'Большие цифры', 'Big numbers')], ['qadam', L('Bosqichlar', 'Этапы', 'Steps')], ['ustun', L('Taqqoslash (ustunlar)', 'Сравнение (столбцы)', 'Comparison (bars)')]]) +
     tanlov('asC', L('Rang', 'Цвет', 'Colour'), [['0', L('Ko‘k', 'Синий', 'Blue')], ['1', L('Yashil', 'Зелёный', 'Green')], ['2', L('To‘q sariq', 'Оранжевый', 'Orange')], ['4', L('Binafsha', 'Фиолетовый', 'Purple')]]) +
-    '<label class="as-maydon"><span>' + L('Sarlavha', 'Заголовок', 'Title') + '</span><input id="asS" maxlength="100"></label>' + matnMaydon('asM', L('Har qatorga bittadan: chap qismi | o‘ng qismi', 'По одному в строке: слева | справа', 'One per line: left | right'), 6) + '<div id="asN" class="as-chizma"></div>' + tugma('asB', L('Rasm qilib yuklab olish', 'Скачать картинкой', 'Download as a picture'));
+    '<label class="as-maydon"><span>' + L('Sarlavha', 'Заголовок', 'Title') + '</span><input id="asS" maxlength="100"></label>' + matnMaydon('asM', L('Har qatorga bittadan: chap qismi | o‘ng qismi', 'По одному в строке: слева | справа', 'One per line: left | right'), 6) + '<div id="asN" class="as-chizma sigsin"></div>' + tugma('asB', L('Rasm qilib yuklab olish', 'Скачать картинкой', 'Download as a picture'));
   var svg = '';
   $('asT').value = d.tur || 'son'; $('asC').value = d.rang || '0'; $('asS').value = d.s !== undefined ? d.s : L('Bizning natijalar', 'Наши результаты', 'Our results'); $('asM').value = d.m || NAMUNA[$('asT').value];
   function chiz() { svg = infoSvg($('asT').value, $('asS').value, $('asM').value, +$('asC').value); $('asN').innerHTML = svg; $('asB').disabled = !svg; }
