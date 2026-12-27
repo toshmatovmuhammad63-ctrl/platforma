@@ -28,7 +28,7 @@ function pdfJs() {
 
 function xabar(matn, tur) { var x = $('asX'); if (x) x.innerHTML = matn ? '<div class="izoh' + (tur ? ' ' + tur : '') + '">' + E(matn) + '</div>' : ''; }
 /* Obunadagi vositalar (obunasiz kuniga 1 marta) */
-var PULLIK = { rezyume: 1, skaner: 1, qolyozma: 1, matn: 1 };
+var PULLIK = { rezyume: 1, skaner: 1, qolyozma: 1, matn: 1, ovoz: 1 };
 function sinov() { return window.MAQOLA && MAQOLA.sinov; }
 function mumkin(nom, kalit) {
   var s = sinov(); if (!s || s.mumkin(nom, kalit)) return true;
@@ -722,5 +722,5 @@ function sahifa(q) {
     (PULLIK[a[0]] && sinov() ? sinov().izoh() : '') + '<div class="as" id="asJ"></div><div id="asX" aria-live="polite"></div>', nom);
   if (yechish) testYechish($('asJ'), q[2]); else a[4]($('asJ'));
 }
-window.ASBOBLAR = { sahifa: sahifa, yordam: { L: L, E: E, $: $, xabar: xabar, xatoMatn: xatoMatn, band: band, yukla: yukla, skript: skript, tanla: tanla, zip: zip, pdfLib: pdfLib, pdfJs: pdfJs, nusxa: nusxa, nomsiz: nomsiz, hajm: hajm, kanvas: kanvas, saqla: saqla, oqi: oqi }, ich: { testOqi: testOqi, testKod: testKod, testOch: testOch, testWord: testWord, cvWord: cvWord, oraliq: oraliq, birlashtirPdf: birlashtirPdf, sahifaPdf: sahifaPdf, rasmPdf: rasmPdf, burchakTop: burchakTop, tekisla: tekisla, tozala: tozala, qolSahifalar: qolSahifalar, QOL: QOL } };
+window.ASBOBLAR = { sahifa: sahifa, yordam: { L: L, E: E, $: $, xabar: xabar, xatoMatn: xatoMatn, band: band, yukla: yukla, skript: skript, tanla: tanla, zip: zip, pdfLib: pdfLib, pdfJs: pdfJs, nusxa: nusxa, nomsiz: nomsiz, hajm: hajm, kanvas: kanvas, saqla: saqla, oqi: oqi, mumkin: mumkin, yozildi: yozildi }, ich: { testOqi: testOqi, testKod: testKod, testOch: testOch, testWord: testWord, cvWord: cvWord, oraliq: oraliq, birlashtirPdf: birlashtirPdf, sahifaPdf: sahifaPdf, rasmPdf: rasmPdf, burchakTop: burchakTop, tekisla: tekisla, tozala: tozala, qolSahifalar: qolSahifalar, QOL: QOL } };
 })();

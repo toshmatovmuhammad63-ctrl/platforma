@@ -424,6 +424,8 @@ function infografika(joy) {
 /* ================= Ovoz yozish va aytib yozdirish ================= */
 function ovoz(joy) {
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, yozgich = null, oqim = null, tanish = null, tinglayapti = false, boshi = 0, soat = null;
+  /* Obunasiz kuniga 1 marta: bitta yozuv yoki bitta aytib yozdirish (shu sahifada to‘xtatib davom ettirsa bo‘ladi) */
+  var diktovka = 'diktovka-' + Date.now();
   joy.innerHTML = '<h2 class="bolim-yorliq">' + L('1. Ovoz yozib olish', '1. Запись голоса', '1. Record your voice') + '</h2>' + izoh(L('Yozuv faqat shu qurilmada qoladi. Brauzer mikrofonga ruxsat so‘raydi.', 'Запись остаётся только на этом устройстве. Браузер спросит доступ к микрофону.', 'The recording stays on this device. The browser will ask for the microphone.')) +
     tugma('asB', '🎙 ' + L('Yozishni boshlash', 'Начать запись', 'Start recording')) + '<audio id="asA" controls hidden></audio>' + tugma('asY', L('Yozuvni yuklab olish', 'Скачать запись', 'Download the recording'), 'ikkinchi') +
     '<h2 class="bolim-yorliq">' + L('2. Aytib yozdirish (ovozdan matn)', '2. Диктовка (голос в текст)', '2. Dictation (voice to text)') + '</h2><div class="izoh">' + L('Bu qism brauzerning o‘z xizmatidan foydalanadi: ovozingiz tanish uchun Google yoki Apple serveriga yuborilishi mumkin. O‘zbek tili hamma telefonda ishlamaydi.', 'Здесь работает служба самого браузера: голос может отправляться на серверы Google или Apple. Узбекский работает не на всех телефонах.', 'This uses the browser’s own service: your voice may be sent to Google or Apple servers. Uzbek does not work on every phone.') + '</div>' +
@@ -439,6 +441,8 @@ function ovoz(joy) {
     var b = this;
     if (yozgich && yozgich.state === 'recording') { yozgich.stop(); return; }
     if (!navigator.mediaDevices || !window.MediaRecorder) return xabar(L('Bu brauzer ovoz yozolmaydi. Chrome yoki Safari’da oching.', 'Этот браузер не записывает голос. Откройте в Chrome или Safari.', 'This browser cannot record. Open it in Chrome or Safari.'), 'yoq');
+    var yozuvKalit = 'yozuv-' + Date.now();
+    if (!H.mumkin('ovoz', yozuvKalit)) return;
     tinglashTugadi(); b.disabled = true;
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
       b.disabled = false; if (!b.isConnected) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
@@ -449,7 +453,7 @@ function ovoz(joy) {
         yozuvFayl = new Blob(q, { type: tur }); if (!b.isConnected) return;
         $('asA').src = URL.createObjectURL(yozuvFayl); $('asA').hidden = false; $('asY').hidden = false; b.textContent = '🎙 ' + L('Qaytadan yozish', 'Записать заново', 'Record again'); xabar(L('Yozib olindi. Tinglab ko‘ring.', 'Записано. Послушайте.', 'Recorded. Have a listen.'), 'ok');
       };
-      yozgich.start(); boshi = Date.now(); $('asA').hidden = true; $('asY').hidden = true; xabar('');
+      yozgich.start(); H.yozildi('ovoz', yozuvKalit); boshi = Date.now(); $('asA').hidden = true; $('asY').hidden = true; xabar('');
       var vaqt = function () { var n = Math.floor((Date.now() - boshi) / 1000); b.textContent = '■ ' + L('To‘xtatish', 'Остановить', 'Stop') + ' ' + Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); }; vaqt(); soat = setInterval(vaqt, 500);
     }, function () { b.disabled = false; xabar(L('Mikrofonga ruxsat berilmadi. Brauzer sozlamasidan ruxsat bering.', 'Нет доступа к микрофону. Разрешите его в настройках браузера.', 'Microphone access was refused. Allow it in browser settings.'), 'yoq'); });
   };
@@ -457,10 +461,11 @@ function ovoz(joy) {
   if (!SR) return;
   $('asG').onclick = function () {
     if (tinglayapti) return tinglashTugadi();
+    if (!H.mumkin('ovoz', diktovka)) return;
     if (yozgich && yozgich.state === 'recording') yozgich.stop();
     var asos = $('asM').value, bosh = Date.now();
     tanish = new SR(); tanish.lang = $('asT').value; tanish.continuous = true; tanish.interimResults = true;
-    tanish.onresult = function (e) { var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + (e.results[i].isFinal ? ' ' : ''); if ($('asM')) $('asM').value = (asos ? asos.replace(/\s*$/, ' ') : '') + t; };
+    tanish.onresult = function (e) { var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + (e.results[i].isFinal ? ' ' : ''); H.yozildi('ovoz', diktovka); if ($('asM')) $('asM').value = (asos ? asos.replace(/\s*$/, ' ') : '') + t; };
     tanish.onerror = function (e) { if (e.error === 'no-speech' || e.error === 'aborted') return; tinglashTugadi(); xabar(e.error === 'language-not-supported' ? L('Bu telefon tanlangan tilni tanimaydi. Boshqa tilni tanlang.', 'Этот телефон не распознаёт выбранный язык.', 'This phone does not recognise that language.') : e.error === 'not-allowed' ? L('Mikrofonga ruxsat berilmadi.', 'Нет доступа к микрофону.', 'Microphone access was refused.') : L('Ovoz tanilmadi. Internetni tekshirib, qayta urinib ko‘ring.', 'Не удалось распознать. Проверьте интернет.', 'Recognition failed. Check your internet.'), 'yoq'); };
     /* brauzer jimlikda o‘zi to‘xtaydi: foydalanuvchi to‘xtatmaguncha davom etadi */
     tanish.onend = function () { if (!tinglayapti) return; if (Date.now() - bosh < 1000) return tinglashTugadi(); asos = $('asM') ? $('asM').value : asos; bosh = Date.now(); try { tanish.start(); } catch (e) { tinglashTugadi(); } };
