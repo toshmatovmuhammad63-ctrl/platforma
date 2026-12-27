@@ -811,7 +811,7 @@
     var n = 0, togri = 0, xatolar = [];
     function savol() {
       var q = sav[n];
-      joy.innerHTML = '<div class="test"><div class="test-bosh"><span>' + T('{0}-savol / {1}', n + 1, sav.length) + '</span><span class="chiziq"><i style="width:' + foiz(n, sav.length) + '%"></i></span><span>✓ ' + togri + '</span></div>' +
+      joy.innerHTML = '<div class="test"><div class="test-bosh"><span>' + T('{0}-savol / {1}', n + 1, sav.length) + '</span><span class="chiziq"><i style="width:' + foiz(n, sav.length) + '%"></i></span>' + (a.imtihon ? '' : '<span>✓ ' + togri + '</span>') + '</div>' +
         '<h2 class="savol">' + q.s + '</h2>' + (q.kod ? '<pre class="kod">' + esc(q.kod) + '</pre>' : '') + '<div class="variantlar' + (a.tur === 'tf' ? ' ikki' : a.tur === 'rasm' ? ' rasmli' : a.tur === 'saralash' ? ' guruhli' : '') + '">' +
         q.v.map(function (v, i) { return '<button type="button" class="variant" data-i="' + i + '"><span class="harf">' + (a.tur === 'tf' ? (i ? '✗' : '✓') : 'ABCD'[i]) + '</span><span>' + v + '</span></button>'; }).join('') +
         '</div><div id="izoh" aria-live="polite"></div></div>';
@@ -820,6 +820,7 @@
         b.addEventListener('click', function () {
           var tan = +b.getAttribute('data-i'), ok = tan === q.j;
           if (ok) togri++; else xatolar.push(q);
+          if (a.imtihon) { n++; if (n < sav.length) savol(); else tugat(); return; } /* imtihon: javob oxirida ko‘rinadi */
           Array.prototype.forEach.call(tugmalar, function (bb, i) { bb.disabled = true; if (i === q.j) bb.classList.add('togri'); else if (i === tan) bb.classList.add('xato'); });
           document.getElementById('izoh').innerHTML = '<div class="izoh ' + (ok ? 'ok' : 'yoq') + '"><b>' + (ok ? T('To‘g‘ri!') : T('Noto‘g‘ri.')) + '</b> ' + (q.i || '') + '</div>' +
             '<button class="tugma" id="davom" type="button">' + (n < sav.length - 1 ? T('Keyingi savol →') : T('Natijani ko‘rish')) + '</button>';

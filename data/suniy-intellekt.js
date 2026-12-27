@@ -12,7 +12,7 @@ function tar(id, nomi, v) { return { id: id, tur: 'tartib', nomi: nomi, vazifala
 
 PLATFORMA.mazmun['suniy-intellekt'] = { bolimlar: [
 
-{ nomi: 'Sun’iy intellekt bilan tanishuv', mavzular: [
+{ nomi: '1-modul. Sun’iy intellekt asoslari', mavzular: [
 
 { id: 'si-nima', nomi: 'Sun’iy intellekt nima?', qisqa: 'Oddiy dastur va sun’iy intellekt farqi.',
   dars: [
@@ -49,10 +49,7 @@ PLATFORMA.mazmun['suniy-intellekt'] = { bolimlar: [
     tar('tartib', 'Vaqt chizig‘i', [{ s: 'Eng eskisidan boshlab bosing.', q: ['Tyuring savoli', 'Dartmut yig‘ilishi', 'Deep Blue g‘alabasi', 'AlphaGo g‘alabasi', 'ChatGPT chiqishi'], i: '1950, 1956, 1997, 2016, 2022.' }]),
     mos('moslash', 'Yil va voqea', [['1950', 'Tyuring savoli'], ['1956', 'Dartmut yig‘ilishi'], ['1997', 'Deep Blue – Kasparov'], ['2016', 'AlphaGo – Li Sedol'], ['2022', 'ChatGPT']]),
     mos('hayot', 'Hayotda SI', [['Spam filtri', 'Keraksiz xatlarni ajratadi'], ['Navigator', 'Yo‘l va vaqtni taxmin qiladi'], ['Tarjimon', 'Matnni boshqa tilga o‘giradi'], ['Video tavsiyasi', 'Ko‘rganlaringizga o‘xshashini taklif qiladi'], ['Ovozli yordamchi', 'Aytilgan buyruqni bajaradi']])
-  ] }
-] },
-
-{ nomi: 'Mashina qanday o‘rganadi', mavzular: [
+  ] },
 
 { id: 'si-malumot', nomi: 'Ma’lumotlar — SI ozig‘i', qisqa: 'Belgi, yorliq va sifatli ma’lumot.', yopiq: true },
 
@@ -60,7 +57,16 @@ PLATFORMA.mazmun['suniy-intellekt'] = { bolimlar: [
 
 { id: 'si-model', nomi: 'O‘rgatish va sinash', qisqa: 'Model, aniqlik va yodlab olish xatosi.', yopiq: true },
 
-{ id: 'si-neyron', nomi: 'Neyron tarmoqlar', qisqa: 'Sun’iy neyron, qatlam va vazn.', yopiq: true }
+{ id: 'si-neyron', nomi: 'Neyron tarmoqlar', qisqa: 'Sun’iy neyron, qatlam va vazn.', yopiq: true },
+
+{ id: 'si-generativ', nomi: 'Generativ SI va til modellari', qisqa: 'Matn va rasm yaratadigan SI qanday ishlaydi.', yopiq: true },
+
+{ id: 'si-yordamchi', nomi: 'SI yordamchi bilan ishlash', qisqa: 'Chatbotdan xat, reja va tushuntirish olish.', yopiq: true },
+
+{ id: 'si-xavfsiz', nomi: 'Xavfsizlik, adolat va halollik', qisqa: 'Shaxsiy ma’lumot, soxta video, o‘qishda SI.', yopiq: true },
+
+{ id: 'si-loyiha', nomi: 'Modul loyihasi: o‘z modelingizni o‘rgating', qisqa: 'Virtual laboratoriya va 1-modul yakuniy imtihoni.', yopiq: true }
+
 ] },
 
 { nomi: 'SI imkoniyatlari', mavzular: [
@@ -70,11 +76,8 @@ PLATFORMA.mazmun['suniy-intellekt'] = { bolimlar: [
 { id: 'si-chatbot', nomi: 'Chatbotlar va til modellari', qisqa: 'Matn yozadigan SI qanday ishlaydi.', yopiq: true },
 
 { id: 'si-prompt', nomi: 'Yaxshi so‘rov yozish', qisqa: 'Prompt: vazifa, sharoit, shakl.', yopiq: true }
-] },
 
-{ nomi: 'Mas’uliyat va xavfsizlik', mavzular: [
-
-{ id: 'si-xavfsiz', nomi: 'Xavfsizlik, adolat va halollik', qisqa: 'Shaxsiy ma’lumot, soxta video, o‘qishda SI.', yopiq: true }
 ] }
+
 ] };
 })();

@@ -222,3 +222,21 @@ body.ide-toliq{overflow:hidden}
 .ide-hk input.ok{border-color:#10b981}.ide-hk input.yoq{border-color:#ef4444}
 .ide-hk b{color:var(--is);font-weight:600}
 .im-tur.tartib{color:#047857}.im-tur.hisob{color:#1d4ed8}
+
+/* Dars ichidagi suhbat namunasi va prompt kartalari */
+.si-ekran{margin:14px auto;max-width:420px;border:1px solid var(--chiziq,#d8dee6);border-radius:18px;overflow:hidden;background:#fff;color:#111827;box-shadow:0 6px 20px rgba(15,23,42,.08)}
+.si-ekran-bosh{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #e5e7eb;font-size:14px}
+.si-ekran-bosh i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#2563eb)}
+.si-ekran-bosh span{margin-left:auto;color:#6b7280;font-size:12px}
+.si-ekran-tan{padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5}
+.si-ekran-tan .si-men{align-self:flex-end;max-width:85%;background:#eef2ff;border-radius:16px 16px 4px 16px;padding:9px 13px;margin:0}
+.si-ekran-tan .si-bot{align-self:flex-start;max-width:92%}
+.si-ekran-tan .si-bot p{margin:0}
+.si-ekran-yoz{display:flex;justify-content:space-between;align-items:center;margin:0 10px 10px;padding:8px 8px 8px 14px;border:1px solid #d1d5db;border-radius:22px;color:#9ca3af;font-size:13px}
+.si-ekran-yoz i{width:26px;height:26px;border-radius:50%;background:#111827;color:#fff;font-style:normal;display:grid;place-items:center}
+.si-ekran figcaption{padding:0 14px 10px;font-size:12px;color:#6b7280;text-align:center}
+.si-prompt{border-top:1px solid var(--chiziq,#d8dee6);padding-top:10px;margin-top:14px}
+.si-prompt h3{margin:0 0 6px;font-size:16px}
+.nz-m .si-prompt pre,.si-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:6px}
+.si-nusxa{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--chiziq,#d8dee6);background:transparent;color:inherit;border-radius:10px;padding:6px 12px;cursor:pointer;margin-bottom:6px}
+.si-prompt p{margin:4px 0}
