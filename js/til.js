@@ -430,6 +430,7 @@
   window.TIL = {
     tillar: TILLAR,
     get kod() { return joriy; },
+    qosh: function (o) { for (var k in o) L[k] = o[k]; },
     qoy: function (t) { if (TILLAR.indexOf(t) < 0 || t === joriy) return; joriy = t; try { localStorage.setItem(KALIT, t); } catch (e) {} document.documentElement.lang = t; document.dispatchEvent(new CustomEvent('til-ozgardi')); },
     kurs: function (k, maydon) { var i = TILLAR.indexOf(joriy) - 1, x = KURS[k.id]; return i >= 0 && x ? x[i][maydon === 'tavsif' ? 1 : 0] : k[maydon]; },
     /* Bildirishnoma matni: {uz:'..', ru:'..', en:'..'} — tanlangan til bo‘lmasa o‘zbekchasi */

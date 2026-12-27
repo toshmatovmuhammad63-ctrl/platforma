@@ -315,7 +315,7 @@
     var mv = 0, am = 0, oy = [];
     P.kurslar.forEach(function (k) { var x = kursHisob(k.id); mv += x.tayyor + x.yopiq; am += x.amaliyot; oy = oy.concat(amaliylar(k.id, ['oyin'])); });
     am = Math.max(am, QULF.amalJami || 0);
-    var h = '<section class="qahramon"><div class="q-grid"><div class="q-chap">' +
+    var h = (window.REJA ? REJA.html() : '') + '<section class="qahramon"><div class="q-grid"><div class="q-chap">' +
       '<span class="q-yorliq">' + (QULF.ochiq ? T('To‘liq platforma ochiq') : T('Bepul sinov: 1-darslar va o‘yin ochiq')) + '</span>' +
       (S !== BOSH ? '<p class="salom">' + T('Salom, <b>{0}</b>! Sizda <b>{1} XP</b>.', esc(S.ism), S.xp || 0) + '</p>' : '') +
       '<h1>' + T('Informatikani qiziqarli o‘rganing') + '</h1><p class="q-matn">' + T('Darslar, o‘yinlar, virtual kompyuter va laboratoriyalar. Javoblar darhol tekshiriladi, natijalar shu qurilmada saqlanadi.') + '</p>' +
@@ -332,6 +332,7 @@
     h += QULF.karta();
     sahifa(h, '');
     eLonChiz();
+    if (window.REJA) REJA.ula();
     Array.prototype.forEach.call(ilova.querySelectorAll('[data-bor="kurslar"]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var k = document.getElementById('kurslar'); if (k) k.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
     var inp = document.getElementById('qidir'), out = document.getElementById('topildi');
     inp.addEventListener('input', function () {
@@ -729,7 +730,7 @@
   function natijaOyna(joy, ball, jami, kalit, orqaga, qaytaFn, qoshimcha) {
     var f = foiz(ball, jami);
     var gap = T(f === 100 ? 'Ajoyib! Hammasi to‘g‘ri.' : f >= 80 ? 'Juda yaxshi natija!' : f >= 50 ? 'Yaxshi. Darsni yana bir ko‘zdan kechirib, qayta urinib ko‘ring.' : 'Darsni qaytadan o‘qib, yana urinib ko‘ring. Albatta chiqadi!');
-    joy.innerHTML = '<div class="natija"><div class="doira" style="--f:' + f + '"><span>' + ball + '/' + jami + '</span></div>' + yulduzHtml(yulduz(ball, jami)) + '<h2>' + gap + '</h2><p>' + T('Eng yaxshi natija: {0} / {1}', S.amal[kalit].eng, jami) + '</p>' + navbatXabar(kalit) + (qoshimcha || '') +
+    joy.innerHTML = '<div class="natija">' + (window.PROPI ? '<div class="propi-qator natija-propi">' + PROPI.svg(f >= 80 ? 'xursand' : 'dalda') + '<div class="propi-gap"><p>' + gap + '</p></div></div>' : '') + '<div class="doira" style="--f:' + f + '"><span>' + ball + '/' + jami + '</span></div>' + yulduzHtml(yulduz(ball, jami)) + (window.PROPI ? '' : '<h2>' + gap + '</h2>') + '<p>' + T('Eng yaxshi natija: {0} / {1}', S.amal[kalit].eng, jami) + '</p>' + navbatXabar(kalit) + (qoshimcha || '') +
       '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="qayta" type="button">' + T('Qayta urinish') + '</button><a class="tugma" href="' + orqaga + '">' + T('Mavzuga qaytish') + '</a></div></div>' + kanalHtml(kalit.split('/')[0], kalit.split('/')[1]);
     document.getElementById('qayta').addEventListener('click', qaytaFn);
   }
@@ -1244,6 +1245,7 @@
       EKRANLAR.map(function (e, i) { var r = 'rasm/ekran-' + e[0], a = i ? 'data-' : ''; /* 1-slayddan boshqalari kerak bo‘lganda yuklanadi */ return '<figure class="lk-slayd" aria-label="' + (i + 1) + ' / ' + EKRANLAR.length + '"><picture><source media="(max-width:959px)" ' + a + 'srcset="' + r + '-800.webp"><img ' + a + 'src="' + r + '.webp" alt="' + esc(T(e[1])) + '"' + (i ? '' : ' fetchpriority="high"') + ' width="1280" height="800" decoding="async"></picture><figcaption>' + esc(T(e[1])) + '</figcaption></figure>'; }).join('') +
       '</div></div><div class="lk-nuqtalar">' + EKRANLAR.map(function (e, i) { return '<button type="button" aria-label="' + esc(T(e[1])) + '" data-i="' + i + '"' + (i ? '' : ' class="faol"') + '></button>'; }).join('') + '</div></div></div></section>';
     h += lndYangi();
+    if (window.REJA) h += REJA.landing();
     h += '<section class="lnd-bolim" id="qanday"><h2 class="lnd-sarlavha">' + T('Qanday ishlaydi?') + '</h2><p class="lnd-tavsif">' + T('To‘rt qadam. Bepul sinovni hoziroq, ro‘yxatdan o‘tmasdan ochishingiz mumkin.') + '</p><ol class="qadamlar">' +
       [['Ariza qoldiring yoki botga yozing', 'Savolingiz bo‘lsa, pastdagi formani to‘ldiring yoki Telegram botga yozing. Biz siz bilan bog‘lanamiz.'],
        ['Bepul sinab ko‘ring', '«Kompyuterni 0 dan», Excel, Web (HTML), Python va Scratch/LOGO kurslarining 1-darsi hamda «Kompyuter ixtirochisi» o‘yini bepul ochiq.'],
@@ -1443,6 +1445,8 @@
     else if (q[0] === 'profil' || q[0] === 'natijalar' || q[0] === 'kabinet') { if (window.KABINET) KABINET.sahifa(); else profilSahifa(); }
     else if (q[0] === 'oqituvchi') oqituvchiSahifa();
     else if (q[0] === 'yangiliklar') yangiliklarSahifa();
+    else if (q[0] === 'lugat' && window.LUGATSAHIFA) LUGATSAHIFA(q[1]);
+    else if (q[0] === 'imtihon' && window.IMTIHON) IMTIHON.sahifa();
     else topilmadi();
   }
   /* ---------- Tepa panel: til tanlash va bildirishnomalar ---------- */
@@ -1520,6 +1524,7 @@
   window.PLATFORMA_ICH = {
     get S() { return S; }, BOSH: BOSH, DB: DB, saqla: saqla, tanla: profilTanla, sahifa: sahifa, yolak: yolak, esc: esc,
     kursHisob: kursHisob, mavzular: mavzular, kNomi: kNomi, yulduz: yulduz, yulduzHtml: yulduzHtml, foiz: foiz,
+    kursTop: kursTop, mavzuTop: mavzuTop, tayyor: tayyor, qulfli: qulfli, navbat: navbat, otdi: otdi, mavzuTugadi: mavzuTugadi, asosiyTest: asosiyTest, amalN: amalN,
     yonalt: function () { yonalt(); }, tepaYangila: tepaYangila, kirish: kirishSahifa, eskiTekshir: eskiTekshir,
     chiq: function () { DB.joriy = null; S = BOSH; keyinYol = '#/'; try { localStorage.setItem(KALIT, JSON.stringify(DB)); } catch (e) {} tepaYangila(); }
   };
