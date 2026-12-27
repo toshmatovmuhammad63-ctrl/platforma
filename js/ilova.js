@@ -730,9 +730,10 @@
   function natijaOyna(joy, ball, jami, kalit, orqaga, qaytaFn, qoshimcha) {
     var f = foiz(ball, jami);
     var gap = T(f === 100 ? 'Ajoyib! Hammasi to‘g‘ri.' : f >= 80 ? 'Juda yaxshi natija!' : f >= 50 ? 'Yaxshi. Darsni yana bir ko‘zdan kechirib, qayta urinib ko‘ring.' : 'Darsni qaytadan o‘qib, yana urinib ko‘ring. Albatta chiqadi!');
-    joy.innerHTML = '<div class="natija">' + (window.PROPI ? '<div class="propi-qator natija-propi">' + PROPI.svg(f >= 80 ? 'xursand' : 'dalda') + '<div class="propi-gap"><p>' + gap + '</p></div></div>' : '') + '<div class="doira" style="--f:' + f + '"><span>' + ball + '/' + jami + '</span></div>' + yulduzHtml(yulduz(ball, jami)) + (window.PROPI ? '' : '<h2>' + gap + '</h2>') + '<p>' + T('Eng yaxshi natija: {0} / {1}', S.amal[kalit].eng, jami) + '</p>' + navbatXabar(kalit) + (qoshimcha || '') +
+    joy.innerHTML = '<div class="natija">' + (window.PROPI ? '<div class="propi-qator natija-propi">' + PROPI.svg(f >= 80 ? 'xursand' : 'dalda') + '<div class="propi-gap"><p>' + gap + '</p></div>' + PROPI.tugma() + '</div>' : '') + '<div class="doira" style="--f:' + f + '"><span>' + ball + '/' + jami + '</span></div>' + yulduzHtml(yulduz(ball, jami)) + (window.PROPI ? '' : '<h2>' + gap + '</h2>') + '<p>' + T('Eng yaxshi natija: {0} / {1}', S.amal[kalit].eng, jami) + '</p>' + navbatXabar(kalit) + (qoshimcha || '') +
       '<div class="qadam-tugmalar"><button class="tugma ikkinchi" id="qayta" type="button">' + T('Qayta urinish') + '</button><a class="tugma" href="' + orqaga + '">' + T('Mavzuga qaytish') + '</a></div></div>' + kanalHtml(kalit.split('/')[0], kalit.split('/')[1]);
     document.getElementById('qayta').addEventListener('click', qaytaFn);
+    if (window.PROPI) PROPI.gapir(f >= 80 ? 'ajoyib' : 'yana', joy.querySelector('.natija-propi'));
   }
 
   function testIshla(joy, a, kalit, orqaga) {

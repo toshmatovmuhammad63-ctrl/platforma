@@ -175,6 +175,7 @@
     h += '<div class="qadam-tugmalar"><button type="button" class="tugma" id="imYangi">' + T('Yangi imtihon') + '</button><a class="tugma ikkinchi" href="#/">' + T('Bosh sahifaga') + '</a></div>';
     X.sahifa(h, T('Imtihon'));
     document.getElementById('imYangi').addEventListener('click', sozlash);
+    var q = document.querySelector('#ilova .propi-qator'); if (q) { q.insertAdjacentHTML('beforeend', PROPI.tugma()); PROPI.gapir(f >= 70 ? 'imtihon' : 'yana', q); }
   }
   window.IMTIHON = { sahifa: function () { if (oqi()) yurit(); else sozlash(); } };
 })();

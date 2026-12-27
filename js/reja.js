@@ -149,8 +149,9 @@
     else { gap = n - tay === 1 ? T('Bitta qoldi, deyarli tayyor!') : T('Zo‘r boshlanish! Yana {0} ta ish qoldi.', n - tay); kay = 'dalda'; }
     var sn = s && (bugun() in (S.kunlar || {})) ? T('{0} kun ketma-ket', s) : s ? T('Bugun ham bitta ish qiling — seriya uzilmasin') : T('Bugun boshlasangiz, seriya boshlanadi');
     var keyingi = -1; v.some(function (x, i) { if (!x.ok) { keyingi = i; return true; } return false; });
+    holatJumla = tay === n ? 'bajarildi' : tay === 0 ? 'salom' : n - tay === 1 ? 'bitta' : 'davom';
     return '<section class="bugun" aria-label="' + T('Bugungi reja') + '">' +
-      '<div class="bg-propi"><button type="button" class="bg-propi-tugma" id="propiBos" aria-label="' + T('Yana maslahat') + '">' + PROPI.svg(kay) + '</button><p class="bg-gap" id="propiGap" aria-live="polite">' + gap + '</p></div>' +
+      '<div class="bg-propi"><button type="button" class="bg-propi-tugma" id="propiBos" aria-label="' + T('Yana maslahat') + '">' + PROPI.svg(kay) + '</button><p class="bg-gap" id="propiGap" aria-live="polite">' + gap + '</p>' + PROPI.tugma() + '</div>' +
       '<div class="bg-seriya"><span class="bg-olov' + (s ? '' : ' sovuq') + '">' + BELGI.olov + '<b>' + s + '</b></span><span class="bg-sn">' + sn + '</span></div><div class="bg-hafta">' + hafta(S.kunlar) + '</div>' +
       '<div class="bg-reja"><div class="bg-reja-bosh"><h2>' + T('Bugungi reja') + '</h2><span>' + T('{0} / {1} bajarildi', tay, n) + '</span></div><span class="bg-chiziq"><i style="width:' + Math.round(tay * 100 / n) + '%"></i></span><ol>' +
       v.map(function (x, i) { return '<li class="' + (x.ok ? 'ok' : i === keyingi ? 'navbat' : '') + '"><a href="' + x.href + '"><i class="bg-doira">' + (x.ok ? BELGI.ok : i + 1) + '</i><span><strong>' + x.nom + '</strong><small>' + X.esc(x.past) + '</small></span><em aria-hidden="true">›</em></a></li>'; }).join('') +
@@ -159,14 +160,18 @@
       '<a class="bg-karta" href="#/lugat"><span class="bg-k-belgi">' + BELGI.lugat + '</span><strong>' + T('Kompyuter lug‘ati') + '</strong><small>' + T('{0} ta atama · 3 tilda', (window.LUGAT_MALUMOT || []).length) + '</small></a>' +
       '<a class="bg-karta imt" href="#/imtihon"><span class="bg-k-belgi">' + BELGI.soat + '</span><strong>' + T('Imtihon rejimi') + '</strong><small>' + T('Vaqt cheklangan, natija oxirida') + '</small></a></section>';
   }
+  var holatJumla = 'salom';
   function ula() {
     var b = document.getElementById('propiBos'), p = document.getElementById('propiGap'), i = 0;
     if (!b) return;
-    var l = maslahatlar(), asl = b.innerHTML;
+    /* 1-bosish — holatga mos jumla, keyingilari — maslahatlar. O‘zbekcha interfeysda ovoz bilan. */
+    var l = maslahatlar();
+    if (TIL.kod === 'uz') l = [holatJumla, 'parol', 'saqlash', 'qaytarish'].map(function (id) { return { id: id, matn: PROPI.matn(id) }; }).concat([{ matn: l[0] }]);
+    else l = l.map(function (x) { return { matn: x }; });
     b.addEventListener('click', function () {
-      p.textContent = l[i++ % l.length];
-      b.innerHTML = PROPI.svg('gapiryapti');
-      clearTimeout(b._t); b._t = setTimeout(function () { b.innerHTML = asl; }, 2600);
+      var x = l[i++ % l.length];
+      p.textContent = x.matn;
+      if (x.id) PROPI.gapir(x.id, b);
     });
   }
   /* Kirmaganlar uchun bosh sahifadagi bo‘lim */

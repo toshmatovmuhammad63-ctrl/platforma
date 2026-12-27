@@ -56,5 +56,63 @@
   function ayt(k, matn, qoshimcha) {
     return '<div class="propi-qator">' + svg(k) + '<div class="propi-gap"><p>' + matn + '</p>' + (qoshimcha || '') + '</div></div>';
   }
-  window.PROPI = { svg: svg, ayt: ayt };
+  /* ---------- Ovoz ----------
+     Bitta fayl (ovoz/propi.mp3), ichida tayyor jumlalar; har biri [boshi, oxiri (soniya), matn].
+     Muallifning klon ovozi. Faqat o‘zbekcha interfeysda, faqat foydalanuvchi ekranga tekkanidan keyin chalinadi. */
+  var FAYL = 'ovoz/propi.mp3?v=55', OCHIQ = 'platforma-propi-ovoz';
+  var JUMLA = {
+    salom: [0, 3.92, 'Salom! Men Propi. Bugungi rejani birga bajaramizmi?'],
+    davom: [3.94, 6.32, 'Zo‘r boshlanish! Davom etamiz.'],
+    bitta: [6.34, 8.64, 'Bitta qoldi, deyarli tayyor!'],
+    bajarildi: [8.66, 11.24, 'Barakalla! Bugungi reja bajarildi.'],
+    ajoyib: [11.24, 12.74, 'Ajoyib natija!'],
+    yana: [12.74, 15.96, 'Xato ham o‘rganishning bir qismi. Yana urinib ko‘ring.'],
+    imtihon: [15.96, 18.44, 'Imtihondan o‘tdingiz, tabriklayman!'],
+    parol: [18.44, 21.46, 'Parol va SMS-kodni hech kimga aytmang.'],
+    saqlash: [21.46, 24.84, 'Ishingizni Ctrl + S bilan tez-tez saqlang.'],
+    qaytarish: [24.84, 27.76, 'Adashsangiz, Ctrl + Z orqaga qaytaradi.']
+  };
+  var ctx = null, bufer = null, manba = null, tegildi = false;
+  document.addEventListener('pointerdown', function () { tegildi = true; }, true);
+  document.addEventListener('keydown', function () { tegildi = true; }, true);
+  function yoniq() { try { return localStorage.getItem(OCHIQ) !== '0'; } catch (e) { return true; } }
+  function mumkin() { return (window.AudioContext || window.webkitAudioContext) && (!window.TIL || TIL.kod === 'uz'); }
+  function toxta() { if (manba) { var m = manba; manba = null; try { m.stop(); } catch (e) {} if (m.tugadi) m.tugadi(); } }
+  /* id — jumla; quti — ichida .propi bor element (gapirayotganda og‘zi qimirlaydi) */
+  function gapir(id, quti) {
+    var j = JUMLA[id];
+    if (!j || !yoniq() || !mumkin() || !tegildi) return;
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    var tayyor = bufer || (bufer = fetch(FAYL).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(function (a) { return new Promise(function (ok, xato) { ctx.decodeAudioData(a, ok, xato); }); })
+      .catch(function (e) { bufer = null; throw e; }));
+    var navbat = ++N, joy = location.hash; gapir.oxirgi = navbat;
+    tayyor.then(function (b) {
+      if (gapir.oxirgi !== navbat || location.hash !== joy || !yoniq()) return;
+      toxta();
+      var s = ctx.createBufferSource(), eski = quti && quti.querySelector('svg.propi'), yangi = null;
+      s.buffer = b; s.connect(ctx.destination);
+      if (eski) { var t = document.createElement('div'); t.innerHTML = svg('gapiryapti'); yangi = t.firstChild; eski.parentNode.replaceChild(yangi, eski); }
+      s.tugadi = function () { if (yangi && yangi.parentNode) yangi.parentNode.replaceChild(eski, yangi); };
+      s.onended = function () { if (manba === s) { manba = null; s.tugadi(); } };
+      manba = s; s.start(0, j[0], Math.max(0.1, Math.min(j[1], b.duration) - j[0]));
+      window.PROPI.chalindi = id;
+    }).catch(function () {});
+  }
+  var KARNAY = { bor: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg>', yoq: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>' };
+  /* Ovozni yoqish/o‘chirish tugmasi */
+  function tugma() {
+    if (!mumkin()) return '';
+    var y = yoniq();
+    return '<button type="button" class="pr-ovoz" data-propi-ovoz aria-pressed="' + y + '" aria-label="Propi ovozi">' + (y ? KARNAY.bor : KARNAY.yoq) + '</button>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-propi-ovoz]'); if (!b) return;
+    var y = !yoniq(); try { localStorage.setItem(OCHIQ, y ? '1' : '0'); } catch (x) {}
+    b.setAttribute('aria-pressed', y); b.innerHTML = y ? KARNAY.bor : KARNAY.yoq;
+    if (!y) toxta();
+  });
+  window.addEventListener('hashchange', toxta);
+  window.PROPI = { svg: svg, ayt: ayt, gapir: gapir, tugma: tugma, matn: function (id) { return JUMLA[id][2]; } };
 })();
