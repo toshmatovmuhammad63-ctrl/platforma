@@ -8,7 +8,7 @@ var KUTISH = {}, KELDI = {};
 /* Qaysi kurs qaysi faylda. To‘liq platformada yopiq/data dan, bepul saytda faqat bepul sinov mavzusi. */
 var FAYL = {
   'python': ['nazariya-python', 'buyruq-python'], 'web': ['nazariya-web', 'buyruq-web'], 'kompyuter-savodxonligi': ['nazariya-ks1', 'nazariya-ks2', 'buyruq-ks', 'amal-umumiy', 'amal-ks'],
-  'kompyuter-0dan': ['nazariya-k0', 'amal-umumiy', 'amal-k0'], 'excel': ['nazariya-excel'], 'tez-yozish': ['nazariya-ty'], 'suniy-intellekt': ['nazariya-si', 'si-amaliy', 'si-modul1', 'si-modul2', 'si-mashq'],
+  'kompyuter-0dan': ['nazariya-k0', 'amal-umumiy', 'amal-k0'], 'excel': ['nazariya-excel'], 'tez-yozish': ['nazariya-ty'], 'suniy-intellekt': ['nazariya-si', 'si-amaliy', 'si-modul1', 'si-modul2', 'si-mashq', 'si-kurs', 'si-modul3', 'si-m04', 'si-m05', 'si-m06'],
   'scratch-logo': ['nazariya-scratch', 'buyruq-scratch', 'amal-umumiy', 'amal-scratch'], 'kichiklar': ['nazariya-kichiklar', 'amal-umumiy', 'amal-kichik']
 };
 var BEPUL = { 'kompyuter-0dan': ['data/nazariya-demo.js'], 'excel': ['data/nazariya-excel-demo.js'],

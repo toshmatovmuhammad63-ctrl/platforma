@@ -93,6 +93,46 @@ PLATFORMA.mazmun['suniy-intellekt'] = { bolimlar: [
 
 ] },
 
+{ nomi: "3-modul. Gemini, Claude, Copilot va Gemini Notebook", mavzular: [
+{ id: 'si3-xarita', nomi: "Vositalar xaritasi", qisqa: "Qaysi ishga qaysi yordamchi.", yopiq: true },
+{ id: 'si3-gemini', nomi: "Google Gemini", qisqa: "Rasm, fayl va Canvas bilan ishlash.", yopiq: true },
+{ id: 'si3-claude', nomi: "Claude", qisqa: "Uzun matn va fayl yaratish (18+).", yopiq: true },
+{ id: 'si3-copilot', nomi: "Microsoft Copilot", qisqa: "Suhbat, Word va Excel.", yopiq: true },
+{ id: 'si3-notebook', nomi: "Gemini Notebook", qisqa: "O‘z manbalaringiz bo‘yicha javob.", yopiq: true },
+{ id: 'si3-fayl', nomi: "Fayl va rasm bilan ishlash", qisqa: "Xulosa, jadval va ma’lumot ajratish.", yopiq: true },
+{ id: 'si3-maxfiy', nomi: "Maxfiylik va ish qoidalari", qisqa: "Nimani yubormaslik kerak.", yopiq: true },
+{ id: 'si3-loyiha', nomi: "Modul loyihasi: yordamchilarni solishtirish", qisqa: "Bitta vazifa, ikki vosita va imtihon.", yopiq: true }
+] },
+{ nomi: "4-modul. AI yordamida matn va kontent", mavzular: [
+{ id: 'si4-asos', nomi: "Kontent nima va u kimga yoziladi", qisqa: "Maqsad, auditoriya va bitta asosiy fikr.", yopiq: true },
+{ id: 'si4-tuzilma', nomi: "Matn tuzilishi: sarlavha, asos, chaqiriq", qisqa: "Diqqat, foyda, dalil va harakat.", yopiq: true },
+{ id: 'si4-post', nomi: "Ijtimoiy tarmoq postlari", qisqa: "Telegram va Instagram uchun moslash.", yopiq: true },
+{ id: 'si4-maqola', nomi: "Maqola va insho: rejadan boshlash", qisqa: "Reja, bo‘limlar, manbalar.", yopiq: true },
+{ id: 'si4-tahrir', nomi: "Tahrir: imlo, ravonlik, qisqartirish", qisqa: "SI muharrir sifatida.", yopiq: true },
+{ id: 'si4-ssenariy', nomi: "Video va podkast ssenariysi", qisqa: "Gapiriladigan matn yozish.", yopiq: true },
+{ id: 'si4-halol', nomi: "Mualliflik, haqiqat va xavfsizlik", qisqa: "Nusxa, yolg‘on va shaxsiy ma’lumot.", yopiq: true },
+{ id: 'si4-loyiha', nomi: "Modul loyihasi: 7 kunlik kontent to‘plami", qisqa: "Bitta biznes uchun tayyor paket va imtihon.", yopiq: true }
+] },
+{ nomi: "5-modul. AI yordamida rasm yaratish", mavzular: [
+{ id: 'si5-asos', nomi: "SI rasm generatori qanday ishlaydi", qisqa: "So‘zdan surat: imkoniyat va cheklov.", yopiq: true },
+{ id: 'si5-prompt', nomi: "Rasm uchun prompt tuzish", qisqa: "Narsa, joy, yorug‘lik, uslub, format.", yopiq: true },
+{ id: 'si5-tahrir', nomi: "Rasmni SI bilan tahrirlash", qisqa: "Fonni almashtirish, keraksizni olish.", yopiq: true },
+{ id: 'si5-uslub', nomi: "Uslub va brend yaxlitligi", qisqa: "Bir xil ko‘rinishdagi rasm to‘plami.", yopiq: true },
+{ id: 'si5-biznes', nomi: "Biznes uchun vizual: banner va mahsulot", qisqa: "Qayerda SI, qayerda haqiqiy surat.", yopiq: true },
+{ id: 'si5-etika', nomi: "Etika va huquq: rasm yaratishda chegaralar", qisqa: "Soxta tasvir, rozilik, mualliflik.", yopiq: true },
+{ id: 'si5-haqiqiy', nomi: "Telefon surati va SI: aralash ish", qisqa: "O‘z suratingizni kuchaytirish.", yopiq: true },
+{ id: 'si5-loyiha', nomi: "Modul loyihasi: mahsulot reklama to‘plami", qisqa: "3 rasm, 1 banner, izoh va imtihon.", yopiq: true }
+] },
+{ nomi: "6-modul. AI yordamida video yaratish", mavzular: [
+{ id: 'si6-asos', nomi: "Video ishlab chiqarish: reja, surat, montaj", qisqa: "Uch bosqich va SI o‘rni.", yopiq: true },
+{ id: 'si6-kadr', nomi: "Kadr, yorug‘lik va ovoz asoslari", qisqa: "Telefonda sifatli tasvir.", yopiq: true },
+{ id: 'si6-montaj', nomi: "Montaj: kesish, ritm, o‘tish", qisqa: "Videoni ixcham qilish.", yopiq: true },
+{ id: 'si6-subtitr', nomi: "Subtitr va ekrandagi matn", qisqa: "Ovozsiz ham tushunarli.", yopiq: true },
+{ id: 'si6-avatar', nomi: "SI ovoz, avatar va generativ video", qisqa: "Imkoniyatlar va halollik.", yopiq: true },
+{ id: 'si6-ekran', nomi: "Ekran yozuvi va o‘quv video", qisqa: "Qo‘llanma videosi tayyorlash.", yopiq: true },
+{ id: 'si6-nashr', nomi: "Nashr, muqova va natijani o‘lchash", qisqa: "Sarlavha, muqova, ko‘rsatkich.", yopiq: true },
+{ id: 'si6-loyiha', nomi: "Modul loyihasi: 45 soniyalik o‘quv video", qisqa: "Reja, surat, montaj, subtitr va imtihon.", yopiq: true }
+] },
 { nomi: "Keyingi mavzular", mavzular: [
 
 { id: 'si-korish', nomi: 'Rasm va ovozni tanish', qisqa: 'Kompyuter qanday «ko‘radi» va «eshitadi».', yopiq: true }

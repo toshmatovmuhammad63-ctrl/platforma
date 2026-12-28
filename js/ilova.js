@@ -745,7 +745,7 @@
       xotira: '<rect x="3" y="4" width="8" height="11" rx="2"/><rect x="13" y="9" width="8" height="11" rx="2"/>' };
     return '<svg viewBox="0 0 24 24">' + (d[t] || d.test) + '</svg>';
   }
-  function amalHajm(a) { var l = a.savollar || a.juftlar || a.narsalar || a.vazifalar || a.matnlar; return l ? l.length : 0; }
+  function amalHajm(a) { var l = a.savollar || a.juftlar || a.narsalar || a.vazifalar || a.matnlar; return a.soni ? Math.min(a.soni, l.length) : l ? l.length : 0; }
 
   /* ---------- Amaliyot sahifasi ---------- */
   function amaliyotSahifa(kid, mid, aid, ix) {
@@ -811,6 +811,7 @@
       return { s: q.s, v: tartib.map(function (i) { return q.v[i]; }), j: tartib.indexOf(q.j), i: q.i, kod: q.kod };
     });
     if (a.aralash !== false) sav = aralash(sav);
+    if (a.soni) sav = sav.slice(0, a.soni); /* imtihon: bankdan tasodifiy tanlov */
     var n = 0, togri = 0, xatolar = [];
     function savol() {
       var q = sav[n];
