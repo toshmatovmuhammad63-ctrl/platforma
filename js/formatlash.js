@@ -652,6 +652,186 @@
     });
   }
 
+  /* ---------- Natijani tahrirlash: matn o‘zgartirish, qo‘shish, o‘chirish (jadval va rasm joyida qoladi) ---------- */
+  function bolaklar(p) {
+    var r = [];
+    (function yur(e) {
+      for (var c = e.firstElementChild; c; c = c.nextElementSibling) {
+        var n = c.localName;
+        if (n === 'txbxContent' || n === 'del' || n === 'instrText' || n === 'pPr' || n === 'rPr') continue;
+        if (c.namespaceURI === W && n === 't') r.push({ el: c, t: c.textContent });
+        else if (c.namespaceURI === W && n === 'tab' && c.parentNode.localName === 'r') r.push({ el: c, t: '\t', belgi: true });
+        else if (c.namespaceURI === W && n === 'br' && !atr(c, 'type')) r.push({ el: c, t: '\n', belgi: true });
+        else yur(c);
+      }
+    })(p);
+    return r;
+  }
+  function matnOl(p) { return bolaklar(p).map(function (x) { return x.t; }).join(''); }
+  /* faqat o‘zgargan qism almashtiriladi: qolgan so‘zlarning qalin, qiya va boshqa ko‘rinishi saqlanadi */
+  function matnQoy(p, yangi) {
+    var doc = p.ownerDocument, l = bolaklar(p), eski = l.map(function (x) { return x.t; }).join('');
+    if (eski === yangi) return false;
+    var a = 0; while (a < eski.length && a < yangi.length && eski.charAt(a) === yangi.charAt(a)) a++;
+    var s = 0; while (s < eski.length - a && s < yangi.length - a && eski.charAt(eski.length - 1 - s) === yangi.charAt(yangi.length - 1 - s)) s++;
+    var b = eski.length - s, y = yangi.slice(a, yangi.length - s), joy = 0, nishon = null;
+    l.forEach(function (x) { x.bosh = joy; joy += x.t.length; });
+    l.forEach(function (x) { if (!x.belgi && !nishon && a >= x.bosh && a < x.bosh + x.t.length) nishon = x; });
+    if (!nishon) l.forEach(function (x) { if (!x.belgi && x.bosh + x.t.length <= a) nishon = x; });
+    if (!nishon) nishon = l.filter(function (x) { return !x.belgi; })[0] || null;
+    if (!nishon) {
+      var run = yangiEl(doc, 'r'), namuna = hamma(p, 'r')[0], rp = namuna && bola(namuna, 'rPr');
+      if (rp) run.appendChild(rp.cloneNode(true));
+      var t0 = yangiEl(doc, 't'); run.appendChild(t0); p.appendChild(run); nishon = { el: t0, t: '', bosh: a };
+      l.push(nishon);
+    }
+    l.forEach(function (x) {
+      var i = Math.max(0, a - x.bosh), j = Math.min(x.t.length, b - x.bosh);
+      if (x.belgi) { if (j > i) x.el.parentNode.removeChild(x.el); return; }
+      if (x === nishon) { var bosh = Math.max(0, Math.min(x.t.length, a - x.bosh)); x.yangi = x.t.slice(0, bosh) + y + x.t.slice(Math.max(bosh, j)); }
+      else if (j > i) x.yangi = x.t.slice(0, i) + x.t.slice(j);
+    });
+    l.forEach(function (x) {
+      if (x.yangi === undefined) return;
+      var q = x.yangi.split(/([\n\t])/), oldin = x.el;
+      oldin.textContent = q[0]; oldin.setAttribute('xml:space', 'preserve');
+      for (var i = 1; i < q.length; i += 2) {
+        var bel = yangiEl(doc, q[i] === '\n' ? 'br' : 'tab'), t = yangiEl(doc, 't'); t.setAttribute('xml:space', 'preserve'); t.textContent = q[i + 1];
+        oldin.parentNode.insertBefore(bel, oldin.nextSibling); oldin.parentNode.insertBefore(t, bel.nextSibling); oldin = t;
+      }
+    });
+    return true;
+  }
+  /* hujjatning tahrirlanadigan bo‘laklari, tartib bilan */
+  function tahrirModel(doc, st) {
+    var body = bola(doc.documentElement, 'body'), r = [], maydonda = 0;
+    function rasmli(e) { return hamma(e, 'drawing').length + hamma(e, 'pict').length + hamma(e, 'object').length > 0; }
+    for (var e = body.firstElementChild; e; e = e.nextElementSibling) {
+      var n = e.localName;
+      if (n === 'sectPr') continue;
+      if (n === 'p') {
+        var boshi = hamma(e, 'fldChar').filter(function (f) { return atr(f, 'fldCharType') === 'begin'; }).length;
+        var oxiri = hamma(e, 'fldChar').filter(function (f) { return atr(f, 'fldCharType') === 'end'; }).length;
+        var yopiq = maydonda > 0 || boshi > 0 || hamma(e, 'fldSimple').length > 0;
+        maydonda = Math.max(0, maydonda + boshi - oxiri);
+        if (yopiq) { if (!r.length || r[r.length - 1].tur !== 'mundarija') r.push({ tur: 'mundarija', el: e }); else r[r.length - 1].el = e; continue; }
+        var k = tasnif(e, st), m = matnOl(e), rasm = rasmli(e);
+        if (!m.trim() && !rasm) continue;
+        r.push({ tur: 'p', el: e, matn: m, h: k.h, rasm: rasm });
+      } else if (n === 'tbl') {
+        r.push({ tur: 'jadval', el: e, qator: bolalar(e, 'tr').map(function (tr) {
+          return bolalar(tr, 'tc').map(function (tc) { return bolalar(tc, 'p').filter(function (p, i) { return matnOl(p).trim() || i === 0; }).map(function (p) { return { el: p, matn: matnOl(p) }; }); });
+        }) });
+      } else r.push({ tur: 'blok', el: e });
+    }
+    return r;
+  }
+  /* yangi xatboshi: hujjatdagi oddiy matn yoki sarlavha ko‘rinishidan nusxa */
+  function yangiBlok(doc, model, sarlavha, matn, o, keyin) {
+    /* eng yaqin (avval yuqoridagi) mos bo‘lakdan; bo‘sh joy belgisi [..] namuna bo‘lmaydi */
+    function mos(x) { return x && x.tur === 'p' && !x.rasm && !/^\s*\[/.test(x.matn) && (sarlavha ? x.h > 0 : !x.h && x.matn.length >= 60); }
+    var namuna = null, i;
+    for (i = keyin; !namuna && i >= 0; i--) if (mos(model[i])) namuna = model[i];
+    for (i = keyin + 1; !namuna && i < model.length; i++) if (mos(model[i])) namuna = model[i];
+    var p;
+    if (namuna) {
+      p = yangiEl(doc, 'p');
+      var pr = bola(namuna.el, 'pPr');
+      if (pr) { pr = pr.cloneNode(true); ['sectPr', 'pageBreakBefore', 'numPr', 'pPrChange'].forEach(function (n) { olib(pr, n); }); p.appendChild(pr); }
+      var run = yangiEl(doc, 'r'), r0 = hamma(namuna.el, 'r').filter(function (x) { return bola(x, 't'); })[0], rp = r0 && bola(r0, 'rPr');
+      if (rp) run.appendChild(rp.cloneNode(true));
+      var t = yangiEl(doc, 't'); run.appendChild(t); p.appendChild(run);
+      matnQoy(p, matn);
+    } else {
+      var s = (o && o.soz) || {}, sz = (s.shrift || 14) * 2, line = Math.round((s.oraliq || 1.5) * 240);
+      p = sarlavha ? mini(doc, matn, { b: 1, jc: 'center', sz: sz, line: line, avval: 240, keyin: 240, ol: 0 }) : mini(doc, matn, { abzas: 709, sz: sz, line: line });
+    }
+    return p;
+  }
+  function hujjatOl(baytlar) {
+    var yoz = zipOqi(baytlar.buffer), td = new TextDecoder(), x = {};
+    yoz.forEach(function (f) { x[f.nom] = f; });
+    return Promise.all(['word/document.xml', 'word/styles.xml'].map(function (n) { return x[n] ? och(x[n]).then(function (a) { return td.decode(a); }) : Promise.resolve(''); })).then(function (a) {
+      var doc = xmlOqi(a[0]);
+      return { yoz: yoz, doc: doc, model: tahrirModel(doc, uslublar(a[1])) };
+    });
+  }
+  function hujjatYoz(h) {
+    var xml = xmlYoz(h.doc);
+    return zipYoz(h.yoz.map(function (f) { return f.nom === 'word/document.xml' ? { nom: f.nom, data: xml } : f; }));
+  }
+  /* o‘zgarishlarni qo‘llash. yangi: [{keyin: model indeksi, sarlavha, matn}] */
+  function tahrirQolla(h, o, matnlar, ochirilgan, yangi) {
+    var n = 0, m = h.model, body = bola(h.doc.documentElement, 'body');
+    matnlar.forEach(function (z) {
+      var boshJoy = /^\s*(Kalit so‘zlar:\s*)?\[/.test(matnOl(z.el));
+      if (!matnQoy(z.el, z.matn)) return;
+      n++;
+      /* bo‘sh joy o‘rniga o‘z matnini yozsa, kulrang qiya ko‘rinish olib tashlanadi */
+      if (boshJoy && z.matn.indexOf('[') < 0) hamma(z.el, 'rPr').forEach(function (rp) { ['i', 'iCs', 'color'].forEach(function (nom) { olib(rp, nom); }); });
+    });
+    var tayyor = yangi.filter(function (z) { return z.matn.trim(); }).map(function (z) { return { z: z, el: yangiBlok(h.doc, m, z.sarlavha, z.matn.trim(), o, z.keyin) }; });
+    var oxirgi = {};
+    tayyor.forEach(function (t) {
+      var oldingi = oxirgi[t.z.keyin] || (m[t.z.keyin] && m[t.z.keyin].el);
+      body.insertBefore(t.el, oldingi ? oldingi.nextSibling : bola(body, 'sectPr'));
+      oxirgi[t.z.keyin] = t.el; n++;
+    });
+    ochirilgan.forEach(function (i) {
+      var e = m[i].el, pr = e.localName === 'p' && bola(e, 'pPr');
+      /* bo‘lim chegarasi (sahifa sozlamasi) o‘chib ketmasin */
+      if (pr && bola(pr, 'sectPr')) matnQoy(e, ''); else e.parentNode.removeChild(e);
+      n++;
+    });
+    return n;
+  }
+  /* tahrirlash oynasi */
+  function tahrirOch(h, quti, ochiq) {
+    var E = I().esc, m = h.model;
+    function maydon(matn, sinf, belgi) { return '<textarea class="fl-th-matn ' + (sinf || '') + '" rows="1"' + (belgi || '') + '>' + E(matn) + '</textarea>'; }
+    function amallar(i, ochirish) {
+      return '<div class="fl-th-amal"><button type="button" data-qosh="' + i + '">+ ' + T('Matn') + '</button><button type="button" data-qosh="' + i + '" data-s="1">+ ' + T('Sarlavha') + '</button>' +
+        (ochirish ? '<button type="button" class="fl-th-ochir" data-ochir="' + i + '">🗑 ' + T('O‘chirish') + '</button>' : '') + '</div>';
+    }
+    quti.innerHTML = '<p class="mq-izoh">' + T('Matn ustiga bosib o‘zgartiring. Qo‘shish va o‘chirish tugmalari har bo‘lak ostida. Oxirida «Saqlash»ni bosing.') + '</p><div class="fl-th-royxat">' +
+      m.map(function (x, i) {
+        var ich;
+        if (x.tur === 'p') ich = (x.rasm ? '<p class="fl-th-belgi">🖼 ' + T('Rasm (joyida qoladi)') + '</p>' : '') + (x.matn || !x.rasm ? (x.h ? '<span class="fl-th-yorliq">' + T('Sarlavha') + '</span>' : '') + maydon(x.matn, x.h ? 'sarlavha' : '', ' data-p="' + i + '"') : '') + amallar(i, true);
+        else if (x.tur === 'jadval') ich = '<span class="fl-th-yorliq">' + T('Jadval') + '</span><div class="fl-th-jadval"><table>' + x.qator.map(function (q, a) { return '<tr>' + q.map(function (k, b) { return '<td>' + k.map(function (p, c) { return maydon(p.matn, '', ' data-j="' + i + '.' + a + '.' + b + '.' + c + '"'); }).join('') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>' + amallar(i, true);
+        else ich = '<p class="fl-th-belgi">' + T(x.tur === 'mundarija' ? 'Mundarija (Word’da o‘zi yangilanadi)' : 'Maxsus bo‘lak (o‘zgarmaydi)') + '</p>' + amallar(i, false);
+        return '<div class="fl-th-blok" data-blok="' + i + '">' + ich + '</div>';
+      }).join('') + '</div>';
+    function chozish(t) { t.style.height = 'auto'; if (t.scrollHeight) t.style.height = (t.scrollHeight + 2) + 'px'; else t.rows = Math.max(1, Math.ceil(t.value.length / 34)); }
+    Array.prototype.forEach.call(quti.querySelectorAll('textarea'), chozish);
+    quti.oninput = function (e) { if (e.target.tagName === 'TEXTAREA') chozish(e.target); };
+    /* obunasiz ko‘rinishdagidek: nusxa olib bo‘lmaydi */
+    quti.oncopy = quti.oncut = ochiq ? null : function (e) { e.preventDefault(); };
+    quti.onclick = function (e) {
+      var b = e.target.closest && e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-ochir')) {
+        var blok = b.closest('.fl-th-blok'), o = blok.classList.toggle('ochirilgan');
+        b.textContent = o ? '↶ ' + T('Qaytarish') : '🗑 ' + T('O‘chirish');
+      } else if (b.hasAttribute('data-qosh')) {
+        var i = b.getAttribute('data-qosh'), s = !!b.getAttribute('data-s');
+        var d = document.createElement('div'); d.className = 'fl-th-blok yangi'; d.setAttribute('data-keyin', i); if (s) d.setAttribute('data-s', '1');
+        d.innerHTML = '<span class="fl-th-yorliq">' + T(s ? 'Yangi sarlavha' : 'Yangi matn') + '</span>' + maydon('', s ? 'sarlavha' : '', ' placeholder="' + E(T('Shu yerga yozing…')) + '"') + '<div class="fl-th-amal"><button type="button" class="fl-th-ochir" data-olib>🗑 ' + T('O‘chirish') + '</button></div>';
+        /* shu bo‘lakdan keyin qo‘shilganlarning oxiriga */
+        var joy = quti.querySelector('[data-blok="' + i + '"]');
+        while (joy.nextElementSibling && joy.nextElementSibling.getAttribute('data-keyin') === i) joy = joy.nextElementSibling;
+        joy.parentNode.insertBefore(d, joy.nextElementSibling);
+        d.querySelector('textarea').focus();
+      } else if (b.hasAttribute('data-olib')) b.closest('.fl-th-blok').remove();
+    };
+    return function yig(o) {
+      var matnlar = [], ochirilgan = [], yangi = [];
+      Array.prototype.forEach.call(quti.querySelectorAll('textarea[data-p]'), function (t) { var x = m[+t.getAttribute('data-p')]; if (t.value !== x.matn) matnlar.push({ el: x.el, matn: t.value }); });
+      Array.prototype.forEach.call(quti.querySelectorAll('textarea[data-j]'), function (t) { var k = t.getAttribute('data-j').split('.'), p = m[+k[0]].qator[+k[1]][+k[2]][+k[3]]; if (t.value !== p.matn) matnlar.push({ el: p.el, matn: t.value }); });
+      Array.prototype.forEach.call(quti.querySelectorAll('.fl-th-blok.ochirilgan'), function (d) { ochirilgan.push(+d.getAttribute('data-blok')); });
+      Array.prototype.forEach.call(quti.querySelectorAll('.fl-th-blok.yangi'), function (d) { yangi.push({ keyin: +d.getAttribute('data-keyin'), sarlavha: !!d.getAttribute('data-s'), matn: d.querySelector('textarea').value }); });
+      return tahrirQolla(h, o, matnlar, ochirilgan, yangi);
+    };
+  }
+
   /* ---------- PDF natijasidan Word ---------- */
   function X(t) { return String(t).replace(/[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function wRun(r, sz) {
@@ -859,7 +1039,9 @@
       (h.yoq.length ? '<p><b>' + T('Faylda yo‘q bo‘limlar (bo‘sh joy qo‘yildi, o‘zingiz yozing)') + ':</b></p><ul class="tl-royxat">' + h.yoq.map(function (x) { return '<li>' + X_.esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       (h.sarlavhalar.length ? '<p><b>' + T('Topilgan sarlavhalar') + ' (' + h.sarlavhalar.length + '):</b></p><ul class="tl-royxat">' + h.sarlavhalar.map(function (x) { return '<li' + (x.d === 2 ? ' class="il-ich"' : '') + '>' + X_.esc(x.t) + '</li>'; }).join('') + '</ul>' : '<p>' + T('Sarlavha topilmadi: bo‘lim nomlarini Word’da sarlavha qilib belgilang yoki KIRISH, XULOSA kabi alohida qatorga yozing.') + '</p>') +
       ogoh.map(function (x) { return '<p>' + X_.esc(x) + '</p>'; }).join('') + '</details>' +
-      '<h3 class="fl-kor-bosh">👁 ' + T('Ko‘rinishi') + '</h3><div id="flKor"' + (ochiq ? '' : ' class="fl-yopiq"') + '><p class="mq-xabar">' + T('Ko‘rinish chizilmoqda…') + '</p></div>' +
+      '<h3 class="fl-kor-bosh">👁 ' + T('Ko‘rinishi') + '</h3>' +
+      '<button type="button" class="tugma katta fl-katta" id="flTahrir">✎ ' + T('Matnni tahrirlash') + '</button>' +
+      '<div id="flTahrirQuti" hidden></div><div class="fl-th-past" id="flThPast" hidden><button type="button" class="tugma" id="flThSaqla">✓ ' + T('Saqlash') + '</button><button type="button" class="tugma ikkinchi" id="flThBekor">' + T('Bekor qilish') + '</button></div><div id="flKor"' + (ochiq ? '' : ' class="fl-yopiq"') + '><p class="mq-xabar">' + T('Ko‘rinish chizilmoqda…') + '</p></div>' +
       (ochiq ? '' : '<div id="flObuna"><p class="mq-izoh">' + T('Ko‘rish bepul, yuklab olish obunada.') + '</p>' + (window.QULF ? QULF.blok() : '') + '</div>') + '</div>';
     Array.prototype.forEach.call(joy.querySelectorAll('[data-qayta]'), function (b) {
       b.addEventListener('click', function () { if (qayta) qayta(b.getAttribute('data-qayta'), !!b.getAttribute('data-majbur')); });
@@ -868,21 +1050,44 @@
     function yukla(blob, f, matn) { xabar.textContent = matn || T('Fayl tayyor: {0}', f); MAQOLA.api.faylYukla(blob, f); }
     function baytlar() { var uz = r.qismlar.reduce(function (a, x) { return a + x.length; }, 0), u = new Uint8Array(uz), j = 0; r.qismlar.forEach(function (x) { u.set(x, j); j += x.length; }); return u; }
     function yasash(kutish, ish) {
-      if (band) return; band = true; xabar.textContent = kutish;
+      if (band) return; saqla(); band = true; xabar.textContent = kutish;
       /* xabar ekranga chiqib olsin */
       setTimeout(function () { ish(baytlar()).then(function () { band = false; }, function (e) { band = false; if (window.console) console.error(e); xabar.textContent = T('Yuklab bo‘lmadi. Internetni tekshirib, qayta bosing.'); }); }, 30);
     }
     var kor = document.getElementById('flKor');
-    setTimeout(function () { if (!kor.isConnected) return; CHIQARISH.korinish(baytlar(), kor).catch(function (e) { if (window.console) console.error(e); kor.textContent = T('Ko‘rinishni chizib bo‘lmadi.'); }); }, 30);
+    function chizish() { setTimeout(function () { if (!kor.isConnected) return; CHIQARISH.korinish(baytlar(), kor).catch(function (e) { if (window.console) console.error(e); kor.textContent = T('Ko‘rinishni chizib bo‘lmadi.'); }); }, 30); }
+    chizish();
+    /* tahrirlash: saqlangach Word, PDF va taqdimot shu matndan yasaladi */
+    var tq = document.getElementById('flTahrirQuti'), past = document.getElementById('flThPast'), th = document.getElementById('flTahrir'), yig = null, hujjat = null;
+    function yopTahrir() { yig = null; hujjat = null; tq.hidden = past.hidden = true; tq.innerHTML = ''; th.hidden = false; kor.hidden = false; }
+    function saqla() {
+      if (!yig) return;
+      var n = yig(o);
+      if (n) { r.qismlar = hujjatYoz(hujjat); kor.innerHTML = '<p class="mq-xabar">' + T('Ko‘rinish chizilmoqda…') + '</p>'; }
+      yopTahrir();
+      xabar.textContent = n ? '✓ ' + T('Saqlandi. Word, PDF va taqdimot yangi matndan tayyorlanadi.') : '';
+      if (n) chizish();
+    }
+    th.addEventListener('click', function () {
+      th.disabled = true;
+      hujjatOl(baytlar()).then(function (h) {
+        th.disabled = false; if (!tq.isConnected) return;
+        hujjat = h; yig = tahrirOch(h, tq, ochiq);
+        th.hidden = true; kor.hidden = true; tq.hidden = past.hidden = false;
+        Array.prototype.forEach.call(tq.querySelectorAll('textarea'), function (t) { if (t.scrollHeight) t.style.height = (t.scrollHeight + 2) + 'px'; });
+      }, function (e) { th.disabled = false; if (window.console) console.error(e); xabar.textContent = T('Tahrirlab bo‘lmadi.'); });
+    });
+    document.getElementById('flThSaqla').addEventListener('click', function () { saqla(); if (kor.scrollIntoView) kor.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+    document.getElementById('flThBekor').addEventListener('click', yopTahrir);
     if (!ochiq) {
       Array.prototype.forEach.call(joy.querySelectorAll('[data-obuna]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var o2 = document.getElementById('flObuna'); if (o2.scrollIntoView) o2.scrollIntoView({ block: 'start', behavior: 'smooth' }); }); });
       return;
     }
     function yubor_(id, tayyorla) { var b = document.getElementById(id); if (b) A.yuborUla(b, tayyorla, xabar); }
-    yubor_('flYWord', function () { return new File([baytlar()], nom + '.docx', { type: DOCX }); });
-    yubor_('flYPdf', function () { return CHIQARISH.pdf(baytlar()).then(function (p) { return new File([p.blob], nom + '.pdf', { type: A.PDF }); }); });
-    yubor_('flYTaq', function () { return CHIQARISH.pptx(baytlar(), { m: o.m, nom: asl }).then(function (p) { return new File(p.qismlar, nom + '.pptx', { type: A.PPTX }); }); });
-    document.getElementById('flYukla').addEventListener('click', function () { yukla(new Blob(r.qismlar, { type: DOCX }), nom + '.docx'); });
+    yubor_('flYWord', function () { saqla(); return new File([baytlar()], nom + '.docx', { type: DOCX }); });
+    yubor_('flYPdf', function () { saqla(); return CHIQARISH.pdf(baytlar()).then(function (p) { return new File([p.blob], nom + '.pdf', { type: A.PDF }); }); });
+    yubor_('flYTaq', function () { saqla(); return CHIQARISH.pptx(baytlar(), { m: o.m, nom: asl }).then(function (p) { return new File(p.qismlar, nom + '.pptx', { type: A.PPTX }); }); });
+    document.getElementById('flYukla').addEventListener('click', function () { saqla(); yukla(new Blob(r.qismlar, { type: DOCX }), nom + '.docx'); });
     document.getElementById('flPdf').addEventListener('click', function () {
       yasash(T('PDF tayyorlanmoqda…'), function (u) { return CHIQARISH.pdf(u).then(function (p) { yukla(p.blob, nom + '.pdf'); }); });
     });
@@ -892,6 +1097,16 @@
   }
 
   TIL.qosh({
+    'Matnni tahrirlash': ['Редактировать текст', 'Edit the text'],
+    'Matn ustiga bosib o‘zgartiring. Qo‘shish va o‘chirish tugmalari har bo‘lak ostida. Oxirida «Saqlash»ni bosing.': ['Нажмите на текст, чтобы изменить. Кнопки добавления и удаления под каждым блоком. В конце нажмите «Сохранить».', 'Tap the text to change it. Add and delete buttons are under each block. Press “Save” at the end.'],
+    'Matn': ['Текст', 'Text'], 'Sarlavha': ['Заголовок', 'Heading'], 'Jadval': ['Таблица', 'Table'], 'O‘chirish': ['Удалить', 'Delete'], 'Qaytarish': ['Вернуть', 'Undo'],
+    'Rasm (joyida qoladi)': ['Картинка (остаётся на месте)', 'Picture (stays in place)'],
+    'Mundarija (Word’da o‘zi yangilanadi)': ['Оглавление (обновляется в Word)', 'Contents (updates in Word)'],
+    'Maxsus bo‘lak (o‘zgarmaydi)': ['Особый блок (не меняется)', 'Special block (unchanged)'],
+    'Yangi sarlavha': ['Новый заголовок', 'New heading'], 'Yangi matn': ['Новый текст', 'New text'], 'Shu yerga yozing…': ['Пишите здесь…', 'Write here…'],
+    'Saqlash': ['Сохранить', 'Save'], 'Bekor qilish': ['Отмена', 'Cancel'],
+    'Saqlandi. Word, PDF va taqdimot yangi matndan tayyorlanadi.': ['Сохранено. Word, PDF и презентация будут из нового текста.', 'Saved. Word, PDF and slides will use the new text.'],
+    'Tahrirlab bo‘lmadi.': ['Не удалось открыть редактор.', 'Could not open the editor.'],
     'Oddiy hujjat (faqat bezash)': ['Обычный документ (только оформление)', 'Plain document (formatting only)'],
     'Faylingizda «{0}» bo‘limlari topilmadi, shuning uchun oddiy hujjat qilib bezadik. Bo‘sh joy qo‘shilmadi.': ['В файле нет разделов «{0}», поэтому оформили его как обычный документ. Пустые разделы не добавлены.', 'No “{0}” sections were found, so it was formatted as a plain document. No empty sections were added.'],
     'Baribir «{0}» qolipiga solish': ['Всё равно оформить как «{0}»', 'Use the “{0}” template anyway'],
@@ -906,5 +1121,5 @@
     'Imlo lug‘ati yuklanmadi. Internetni tekshirib qayta bosing yoki belgilarni olib tashlang.': ['Словарь не загрузился. Проверьте интернет или снимите отметки.', 'The dictionary did not load. Check your connection or untick the boxes.']
   });
 
-  window.FORMATLASH = { sahifa: sahifa, formatla: formatla, TURLAR: TURLAR, ich: { natija: natija, zipOqi: zipOqi, zipYoz: zipYoz, och: och, pdfdanWord: pdfdanWord, formatDocx: formatDocx, boshSarlavha: boshSarlavha } };
+  window.FORMATLASH = { sahifa: sahifa, formatla: formatla, TURLAR: TURLAR, ich: { natija: natija, hujjatOl: hujjatOl, hujjatYoz: hujjatYoz, tahrirQolla: tahrirQolla, zipOqi: zipOqi, zipYoz: zipYoz, och: och, pdfdanWord: pdfdanWord, formatDocx: formatDocx, boshSarlavha: boshSarlavha } };
 })();

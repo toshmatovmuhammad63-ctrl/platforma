@@ -5,6 +5,15 @@
    havola — ixtiyoriy, bosilganda ochiladigan sahifa (masalan '#/k/python'). */
 window.XABARLAR = [
   {
+    id: '2026-12-28-tahrirlash', sana: '2026-12-28', havola: '#/formatlash',
+    sarlavha: { uz: 'Qolipga solingan ishni tahrirlash', ru: 'Редактирование оформленной работы', en: 'Edit your formatted work' },
+    matn: {
+      uz: '«Tayyorlash»dan keyin «Matnni tahrirlash» tugmasi: matnni o‘zgartiring, matn yoki sarlavha qo‘shing, o‘chiring. Word, PDF va taqdimot yangi matndan chiqadi. Tahrirlash va ko‘rish bepul, yuklab olish obunada.',
+      ru: 'После «Подготовить» появилась кнопка «Редактировать текст»: меняйте, добавляйте и удаляйте текст и заголовки. Word, PDF и презентация выходят из нового текста. Редактировать и смотреть бесплатно, скачивание по подписке.',
+      en: 'After “Prepare” there is now an “Edit the text” button: change, add or delete text and headings. Word, PDF and slides use the new text. Editing and preview are free; downloading needs a subscription.'
+    }
+  },
+  {
     id: '2026-12-28-si-kurs', sana: '2026-12-28', havola: '#/k/suniy-intellekt',
     sarlavha: { uz: 'Sun’iy intellekt kursi yangilandi: 6 ta modul', ru: 'Курс по искусственному интеллекту: 6 модулей', en: 'AI course update: 6 modules' },
     matn: {

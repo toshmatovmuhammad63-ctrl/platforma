@@ -122,6 +122,26 @@ label.mq-fayl{max-width:100%;overflow-wrap:anywhere}
 .fl-ich td{vertical-align:top;padding:1px 3px}
 .fl-rasm img{max-width:100%;height:auto}
 .fl-yopiq .fl-korinish,.fl-korinish.fl-yopiq{-webkit-user-select:none;user-select:none}
+/* natijani tahrirlash */
+#flTahrirQuti[hidden],.fl-th-past[hidden],#flKor[hidden],#flTahrir[hidden]{display:none}
+#flTahrir{margin-bottom:12px}
+.fl-th-blok{border:1px solid var(--chiziq);border-radius:14px;background:var(--karta);padding:10px;margin:0 0 10px}
+.fl-th-blok.yangi{border-color:#16a34a;background:#f0fdf4}
+.fl-th-blok.ochirilgan textarea,.fl-th-blok.ochirilgan table,.fl-th-blok.ochirilgan .fl-th-belgi{opacity:.4;text-decoration:line-through}
+.fl-th-matn{display:block;width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;padding:10px;font:400 16px/1.5 var(--shrift);resize:none;overflow:hidden}
+.fl-th-matn.sarlavha{font-weight:700}
+.fl-th-yorliq{display:block;font:700 12.5px var(--shrift);color:#0f766e;margin:0 0 4px}
+.fl-th-belgi{margin:0 0 6px;font-size:14px;color:var(--sus)}
+.fl-th-jadval{overflow-x:auto}
+.fl-th-jadval table{border-collapse:collapse;min-width:100%}
+.fl-th-jadval td{border:1px solid #cbd5e1;padding:2px;vertical-align:top;min-width:96px}
+.fl-th-jadval .fl-th-matn{border:0;border-radius:6px;padding:6px;font-size:15px}
+.fl-th-amal{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fl-th-amal button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid #c7d2fe;background:#eef2ff;color:#0c22a8;font:700 14px var(--shrift);cursor:pointer}
+.fl-th-amal .fl-th-ochir{margin-left:auto;background:#fff;border-color:#fecaca;color:#b91c1c}
+.fl-th-past{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;padding:10px 0;background:var(--fon,#f8fafc)}
+.fl-th-past .tugma{flex:1;justify-content:center;border:0;cursor:pointer}
+.fl-th-past .tugma.ikkinchi{border:1px solid #cbd5e1}
 .fl-kor-bosh{margin:16px 0 8px;font-size:17px}
 #kiKor:not(:empty),#flObuna{margin-top:12px}
 .fl-qulf{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
