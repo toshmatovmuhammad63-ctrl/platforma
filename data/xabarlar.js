@@ -5,6 +5,15 @@
    havola — ixtiyoriy, bosilganda ochiladigan sahifa (masalan '#/k/python'). */
 window.XABARLAR = [
   {
+    id: '2026-12-28-kirish', sana: '2026-12-28',
+    sarlavha: { uz: 'Kod bilan kirish osonlashdi', ru: 'Вход по коду стал проще', en: 'Signing in with a code is easier' },
+    matn: {
+      uz: 'Kodingizning qurilma joylari to‘lgan bo‘lsa ham, endi yangi qurilmada kira olasiz. Eng eski kirish o‘zi yopiladi.',
+      ru: 'Даже если все места для устройств заняты, теперь можно войти на новом устройстве. Самый старый вход закроется сам.',
+      en: 'Even if all device slots are taken, you can now sign in on a new device. The oldest sign-in closes on its own.'
+    }
+  },
+  {
     id: '2026-12-28-tahrirlash', sana: '2026-12-28', havola: '#/formatlash',
     sarlavha: { uz: 'Qolipga solingan ishni tahrirlash', ru: 'Редактирование оформленной работы', en: 'Edit your formatted work' },
     matn: {
