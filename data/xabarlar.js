@@ -5,6 +5,15 @@
    havola — ixtiyoriy, bosilganda ochiladigan sahifa (masalan '#/k/python'). */
 window.XABARLAR = [
   {
+    id: '2026-12-28-si-kurs', sana: '2026-12-28', havola: '#/k/suniy-intellekt',
+    sarlavha: { uz: 'Sun’iy intellekt kursi yangilandi: 6 ta modul', ru: 'Курс по искусственному интеллекту: 6 модулей', en: 'AI course update: 6 modules' },
+    matn: {
+      uz: 'To‘liq platformada 52 ta dars: SI asoslari, ChatGPT va prompt, Gemini, Claude va Copilot, matn, rasm va video. Har darsda virtual mashq va test. Darslar o‘zbek tilida. Keyingi modullar qo‘shib boriladi.',
+      ru: 'В полной платформе 52 урока: основы ИИ, ChatGPT и промпты, Gemini, Claude и Copilot, тексты, изображения и видео. В каждом уроке виртуальное упражнение и тест. Уроки на узбекском языке.',
+      en: '52 lessons on the full platform: AI basics, ChatGPT and prompts, Gemini, Claude and Copilot, text, images and video. Every lesson has a virtual exercise and a test. Lessons are in Uzbek.'
+    }
+  },
+  {
     id: '2026-12-27-hisobot', sana: '2026-12-27', havola: '#/asboblar/hisobot',
     sarlavha: { uz: 'Yangi vosita: jadvaldan hisobot', ru: 'Новый инструмент: отчет из таблицы', en: 'New tool: a report from a table' },
     matn: {
