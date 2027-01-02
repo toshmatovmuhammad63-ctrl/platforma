@@ -5,6 +5,16 @@
    havola — ixtiyoriy, bosilganda ochiladigan sahifa (masalan '#/k/python'). */
 window.XABARLAR = [
   {
+    id: '2027-01-02-scratch-test', sana: '2027-01-02',
+    sarlavha: { uz: 'Scratch bilimlar testi', ru: 'Тест по Scratch', en: 'Scratch quiz' },
+    matn: {
+      uz: '20 ta savol, bloklar rasmi bilan. Imtihon va mashq rejimi bor. Bosib oching.',
+      ru: '20 вопросов с картинками блоков. Есть режимы экзамена и тренировки (на узбекском).',
+      en: '20 questions with block pictures. Exam and practice modes (in Uzbek).'
+    },
+    havola: 'scratch-test.html'
+  },
+  {
     id: '2026-12-28-kirish', sana: '2026-12-28',
     sarlavha: { uz: 'Kod bilan kirish osonlashdi', ru: 'Вход по коду стал проще', en: 'Signing in with a code is easier' },
     matn: {
