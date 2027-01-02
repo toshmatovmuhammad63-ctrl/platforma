@@ -1565,6 +1565,7 @@
     var h = String(x.havola || '');
     if (/^#\//.test(h)) return '<a class="' + cls + '" href="' + esc(h) + '">' + ich + '</a>';
     if (/^https?:\/\//.test(h)) return '<a class="' + cls + '" href="' + esc(h) + '" target="_blank" rel="noopener">' + ich + '</a>';
+    if (/^[\w-]+\.html$/.test(h)) return '<a class="' + cls + '" href="' + h + '">' + ich + '</a>'; /* saytdagi alohida sahifa */
     return '';
   }
   /* Bot orqali qo‘shilgan e’lonlar (/pxabar) — internet bo‘lsa olinadi */
